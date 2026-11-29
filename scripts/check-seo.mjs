@@ -9,7 +9,7 @@ const slugsFor = (locale) => [...readFileSync(new URL(`../src/data/projects.${lo
     .matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
 const slugs = slugsFor("en");
 assert.deepEqual(slugsFor("tr"), slugs, "Project translations must have matching slugs");
-const paths = locales.flatMap((locale) => ["", "/projects", ...slugs.map((slug) => `/projects/${slug}`)]
+const paths = locales.flatMap((locale) => ["", "/projects", ...slugs.map((slug) => `/projects/${slug}`), "/privacy"]
     .map((path) => `/${locale}${path}`));
 
 function decode(value) {

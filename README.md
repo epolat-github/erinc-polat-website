@@ -31,7 +31,7 @@ Siteyi `http://localhost:3000/en` veya `http://localhost:3000/tr` adresinde aç�
 | `yarn dev` | Geliştirme sunucusu |
 | `yarn lint` | ESLint denetimi |
 | `yarn tsc --noEmit` | TypeScript denetimi |
-| `yarn test:seo` | Çalışan localhost:3000 üzerinde 18 sayfanın SEO HTTP/HTML sözleşmelerini denetler; farklı adres için `yarn test:seo http://localhost:3001` |
+| `yarn test:seo` | Çalışan localhost:3000 üzerinde 20 sayfanın SEO HTTP/HTML sözleşmelerini denetler; farklı adres için `yarn test:seo http://localhost:3001` |
 | `yarn test:brand` | Marka renklerinin testleri |
 | `yarn test:brand-assets` | Marka görsellerinin doğrulanması |
 | `yarn brand:assets` | Marka görsellerini yeniden renklendirir; dosyaları değiştirir |

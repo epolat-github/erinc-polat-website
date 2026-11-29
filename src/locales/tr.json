@@ -112,7 +112,8 @@
     "footer": {
         "text": "Gelin beraber projenizi hayata geçirelim!",
         "copyright": "Copyright © {year} - Erinç Polat - Tüm Hakları Saklıdır",
-        "cookie_settings": "Çerez ayarları"
+        "cookie_settings": "Çerez ayarları",
+        "privacy": "Gizlilik politikası"
     },
     "project_details": {
         "visit_project": "Proje sitesine gidin"
@@ -122,6 +123,78 @@
         "message": "Sitenin nasıl kullanıldığını anlamak için Google Analytics çerezleri kullanıyorum. Bu çerezler yalnızca kabul ederseniz kaydedilir. <link>Gizlilik politikası</link>",
         "accept": "Kabul et",
         "reject": "Reddet"
+    },
+    "privacy": {
+        "metadata_title": "Gizlilik Politikası | Erinç Polat",
+        "metadata_description": "erincpolat.com'da hangi kişisel verilerin neden işlendiği, analitik çerezler, veri aktarımları ve KVKK ile GDPR kapsamındaki haklarınız.",
+        "title": "Gizlilik Politikası",
+        "updated": "Son güncelleme: 29 Kasım 2026",
+        "intro": "Bu metin, erincpolat.com'u ziyaret ettiğinizde ve iletişim formunu kullandığınızda hangi kişisel verilerin, hangi amaçla ve nasıl işlendiğini açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni olarak ve uygulanabildiği ölçüde AB Genel Veri Koruma Tüzüğü (GDPR) kapsamında hazırlanmıştır.",
+        "sections": [
+            {
+                "title": "Veri sorumlusu",
+                "paragraphs": [
+                    "Bu site Erinç Polat tarafından işletilir. Aşağıda açıklanan kişisel verilerin veri sorumlusu Erinç Polat'tır."
+                ]
+            },
+            {
+                "title": "İletişim formu",
+                "paragraphs": [
+                    "İletişim formunu gönderdiğinizde adınız, e-posta adresiniz ve mesajınız işlenir. Bu veriler yalnızca mesajınızı yanıtlamak ve olası bir iş birliğini görüşmek için kullanılır.",
+                    "Hukuki sebep, talebiniz üzerine bir sözleşmenin kurulmasıyla doğrudan ilgili olması ve mesajınıza yanıt vermedeki meşru menfaattir (KVKK m. 5/2-c ve 5/2-f; GDPR m. 6/1-b ve 6/1-f).",
+                    "Form içeriği Resend e-posta hizmeti aracılığıyla Erinç Polat'ın e-posta kutusuna iletilir; sitede ayrı bir veritabanında saklanmaz. Yazışmalar, amacın gerektirdiği süre boyunca saklanır."
+                ]
+            },
+            {
+                "title": "Analitik çerezler",
+                "paragraphs": [
+                    "Sitenin nasıl kullanıldığını anlamak için Google Analytics 4 kullanılır. Google Analytics çerezleri (_ga, _ga_*) yalnızca çerez panelinde \"Kabul et\"i seçerseniz kaydedilir.",
+                    "Onay verirseniz ziyaret edilen sayfalar, tıklanan proje ve iletişim bağlantıları, formun başarıyla gönderilip gönderilmediği, cihaz ve tarayıcı bilgileri ile yaklaşık konum gibi veriler Google'a iletilir. Form alanlarının içeriği hiçbir zaman analitiğe gönderilmez.",
+                    "Onay vermezseniz Google Consent Mode nedeniyle çerez kaydedilmeden, sizi tanımlamayan sınırlı ölçüm sinyalleri gönderilebilir.",
+                    "Analitik çerezlerin hukuki sebebi açık rızanızdır (KVKK m. 5/1; GDPR m. 6/1-a). Rızanızı dilediğiniz zaman sayfanın altındaki \"Çerez ayarları\" bağlantısından geri alabilirsiniz."
+                ]
+            },
+            {
+                "title": "Tarayıcınızda saklanan tercih",
+                "paragraphs": [
+                    "Çerez tercihiniz, paneli her ziyarette tekrar göstermemek için tarayıcınızın yerel depolamasında (localStorage, \"analytics_consent\" anahtarıyla) saklanır. Bu kayıt yalnızca tercihinizi içerir ve sunucuya gönderilmez."
+                ]
+            },
+            {
+                "title": "Barındırma",
+                "paragraphs": [
+                    "Site Vercel üzerinde barındırılır. Sayfaları sunabilmek ve güvenliği sağlamak için IP adresi, tarayıcı bilgisi ve istek zamanı gibi teknik veriler Vercel'in sunucu kayıtlarında işlenebilir. Hukuki sebep, sitenin güvenli şekilde çalışmasındaki meşru menfaattir (KVKK m. 5/2-f; GDPR m. 6/1-f)."
+                ]
+            },
+            {
+                "title": "Yurt dışına aktarım",
+                "paragraphs": [
+                    "Google, Resend ve Vercel hizmetleri verileri Türkiye ve Avrupa Birliği dışında, özellikle Amerika Birleşik Devletleri'nde bulunan sunucularda işleyebilir. Analitik verilerinin aktarımı açık rızanıza dayanır."
+                ]
+            },
+            {
+                "title": "Haklarınız",
+                "paragraphs": [
+                    "KVKK m. 11 ve uygulanabildiği ölçüde GDPR kapsamında şu haklara sahipsiniz:"
+                ],
+                "items": [
+                    "Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse bilgi talep etme",
+                    "İşleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme",
+                    "Verilerin aktarıldığı üçüncü kişileri öğrenme",
+                    "Eksik veya yanlış işlenmiş verilerin düzeltilmesini ve verilerin silinmesini isteme",
+                    "İşlemeye itiraz etme ve verdiğiniz rızayı geri alma",
+                    "Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme",
+                    "Kişisel Verileri Koruma Kurumu'na veya yetkili veri koruma otoritesine şikâyette bulunma"
+                ]
+            },
+            {
+                "title": "Değişiklikler",
+                "paragraphs": [
+                    "Bu metin, sitede veya kullanılan hizmetlerde değişiklik olduğunda güncellenir. Güncel sürüm her zaman bu sayfada yer alır."
+                ]
+            }
+        ],
+        "contact_line": "Sorularınız ve başvurularınız için: <email>erinc.polat@gmail.com</email>"
     },
     "structured_data": {
         "job_title": "Freelance Yazılım Geliştirici",

@@ -1,6 +1,7 @@
 "use client";
 
-import { ButtonBase, Stack, Typography } from "@mui/material";
+import { ButtonBase, Link as MuiLink, Stack, Typography } from "@mui/material";
+import { Link } from "@/i18n/routing";
 import { openConsentSettings } from "@/utils/consent";
 
 import spacing from "@/utils/spacing";
@@ -135,6 +136,23 @@ const Footer = () => {
                     >
                         {t("cookie_settings")}
                     </ButtonBase>
+                    <MuiLink
+                        component={Link}
+                        href="/privacy"
+                        sx={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            minHeight: 44,
+                            px: 1,
+                            color: colors.background,
+                            fontSize: "0.875rem",
+                            fontWeight: 500,
+                            textDecorationColor: "currentColor",
+                            textUnderlineOffset: "3px",
+                        }}
+                    >
+                        {t("privacy")}
+                    </MuiLink>
                 </Stack>
             </Stack>
         </Stack>
