@@ -13,7 +13,7 @@ const projects: Project[] = [
                 alt: "FitNLit uygulamasından ekranlar",
             },
         ],
-        tags: ["React Native", "IOS", "Android", "Özel Dizayn"],
+        tags: ["React Native", "iOS", "Android", "Özel Tasarım"],
         paragraphs: [
             "FitNLit ile ihtiyaçlarınıza göre hazırlanmış günlük yemek planlarının yanı sıra, fitness programlarını kolayca satın alabilir ve takip edebilirsiniz. Tariflere, doğru porsiyonlara ve makro besin değerlerine erişerek beslenmenizi zahmetsizce yönetebilirsiniz. İlerlemenizi takip etmek için motivasyonunuzu artıran bildirimlerle hedeflerinize odaklanabilirsiniz.",
             "Spor salonunda, antrenmanlarınızı, size rehberlik edecek videolar ve gerçek zamanlı sayaçlarla yapabilirsiniz. Fotoğraflar ve grafiklerle ilerlemenizi görsel olarak takip ederek zaman içinde ne kadar geliştiğinizi görmek daha kolay hale gelir. Bu uygulama, her adımda sizi desteklemek ve motive etmek için tasarlandı, böylece fitness hedeflerinize ulaşmanıza yardımcı olur.",
@@ -103,7 +103,7 @@ const projects: Project[] = [
         ],
         tags: [
             "React Native",
-            "IOS",
+            "iOS",
             "Android",
             "Çevrimdışı Desteği",
             "Push Notifikasyon",
@@ -170,14 +170,14 @@ const projects: Project[] = [
         ],
         tags: [
             "React Native",
-            "IOS",
+            "iOS",
             "Android",
-            "Özel Dizayn",
+            "Özel Tasarım",
             "Akıllı Cihazlar",
             "Güvenlik ve Kilit",
         ],
         paragraphs: [
-            "Quartiers, akıllı tesis yönetimi uygulaması, evinizi zahmetsizce yönetmenizi sağlar. Tesis yönetimine sorun bildirerek bilet açabilir veya fotoğraf yükleyebilir, akıllı ev cihazlarınızı senaryolar oluşturarak ve planlayarak kontrol edebilirsiniz. Ayrıca, bu senaryoları bağlı sensörler aracılığıyla tetikleyebilir, sorunsuz bir otomasyon sağlar.",
+            "Quartiers, akıllı tesis yönetimi uygulaması, evinizi zahmetsizce yönetmenizi sağlar. Tesis yönetimine sorun bildirerek destek talebi oluşturabilir veya fotoğraf yükleyebilir, akıllı ev cihazlarınızı senaryolar oluşturarak ve planlayarak kontrol edebilirsiniz. Ayrıca, bu senaryoları bağlı sensörler aracılığıyla tetikleyebilir, sorunsuz bir otomasyon sağlar.",
             "Aylık enerji kullanımınızı detaylı grafiklerle takip edebilir ve temizlikçi veya kuaför gibi hizmet sağlayıcıları uygulama üzerinden kiralayabilirsiniz. Akıllı kilitlerinizi yöneterek geçici veya kalıcı erişim verebilir ve tek bir platformdan birden fazla evi kolayca kontrol edebilirsiniz.",
         ],
         assetRows: [
@@ -232,7 +232,7 @@ const projects: Project[] = [
         tags: ["React", "NodeJS", "MongoDB", "Dahua", "Instar"],
         paragraphs: [
             "Bu proje, Almanya’daki inşaat sahaları için Dahua ve Instar kameralarını OpenWeather verileriyle entegre eden bir gözetim sistemidir. Thelen Holding bünyesindeki SV Gebäudeautomation ve connect2 ile iş birliği içinde geliştirilen sistem, güvenliği ve operasyonel verimliliği artırır. Kullanıcılar, inşaat alanlarını sisteme ekleyerek beş günlük hava tahminlerini görüntüleyebilir ve çalışma koşullarını buna göre planlayabilirler.",
-            "Sistem, günlük hava durumu verilerini kaydederek işçi koşullarının ve şantiye durumunun izlenmesine olanak tanır. Zaman çizelgesi özelliği, geçmiş kamera kayıtlarının görüntülenmesini ve indirilmesini sağlarken, konum bazlı hava durumu verileri Excel formatında dışa aktarılabilir. Ayrıca, gözetim kulelerinden gelen alarm bildirimlerinden oluşturulan biletler takip edilip indirilebilir, böylece güvenlik olaylarının düzgün şekilde belgelenmesi sağlanır.",
+            "Sistem, günlük hava durumu verilerini kaydederek işçi koşullarının ve şantiye durumunun izlenmesine olanak tanır. Zaman çizelgesi özelliği, geçmiş kamera kayıtlarının görüntülenmesini ve indirilmesini sağlarken, konum bazlı hava durumu verileri Excel formatında dışa aktarılabilir. Ayrıca, gözetim kulelerinden gelen alarm bildirimlerinden oluşturulan kayıtlar takip edilip indirilebilir, böylece güvenlik olaylarının düzgün şekilde belgelenmesi sağlanır.",
         ],
         assetRows: [
             {

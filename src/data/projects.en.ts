@@ -13,7 +13,7 @@ const projects: Project[] = [
                 alt: "Screens from the FitNLit app",
             },
         ],
-        tags: ["React Native", "IOS", "Android", "Custom Design"],
+        tags: ["React Native", "iOS", "Android", "Custom Design"],
         paragraphs: [
             "With FitNLit, you can easily purchase and follow fitness programs, along with daily meal plans tailored to your needs. Access recipes, correct portion sizes, and macro breakdowns to manage your nutrition effortlessly. Stay motivated with push notifications to keep you on track.",
             "At the gym, use helpful videos and real-time timers to guide your workouts. Track your progress visually through photos and graphs, making it easier to see your improvements over time. This app is designed to support and motivate you at every step, helping you achieve your fitness goals.",
@@ -103,7 +103,7 @@ const projects: Project[] = [
         ],
         tags: [
             "React Native",
-            "IOS",
+            "iOS",
             "Android",
             "Offline Support",
             "Push Notifications",
@@ -170,7 +170,7 @@ const projects: Project[] = [
         ],
         tags: [
             "React Native",
-            "IOS",
+            "iOS",
             "Android",
             "Custom Design",
             "Smart Devices",
@@ -221,7 +221,7 @@ const projects: Project[] = [
         seoDescription: "Explore a construction surveillance system integrating Dahua and Instar cameras with OpenWeather data, recordings, and alarm tracking.",
         title: "Construction Area Surveillance System",
         summary:
-            "A surveillance system that utilizes Dahua and Instar cameras with OpenWeather data for the construction areas in Germany. A collab project with SV Gebaudeautomation and connect2, companies of Thelen Holding.",
+            "A surveillance system that utilizes Dahua and Instar cameras with OpenWeather data for the construction areas in Germany. A collab project with SV Gebäudeautomation and connect2, companies of Thelen Holding.",
         projectUrl: "https://surveillance.svg-solutions.com",
         featuredImages: [
             {
@@ -344,7 +344,7 @@ const projects: Project[] = [
         tags: ["NextJS", "Website", "Custom Design"],
         paragraphs: [
             "A personal website of Psychotherapist Zeynep Dikdüş. Specifically designed for her, with her own drawings and illustrations. A small CMS system supports the data, so that it can be changed and edited easily.",
-            "Built with Next.js, is designed to maximize visibility through effective SEO optimization.",
+            "Built with Next.js, the site is designed to maximize visibility through effective SEO optimization.",
         ],
         assetRows: [
             {
