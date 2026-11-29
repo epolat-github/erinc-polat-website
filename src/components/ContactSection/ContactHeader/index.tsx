@@ -1,4 +1,4 @@
-import { Container, Stack, Typography } from "@mui/material";
+import { Box, Container, Stack, Typography } from "@mui/material";
 import colors from "@/utils/colors";
 import React from "react";
 import { motion, MotionValue, useTransform } from "framer-motion";
@@ -55,29 +55,35 @@ const ContactHeader: React.FC<ContactHeaderType> = ({ scrollYProgress }) => {
                     y: translateY,
                 }}
             >
-                <Typography
-                    color={colors.primaryText}
-                    sx={{
-                        fontSize: "1.3rem",
-                    }}
-                >
-                    {t("small_title")}
-                </Typography>
-                <Typography
-                    color={colors.header}
-                    component="h2"
-                    sx={{
-                        letterSpacing: 2,
-                        textTransform: "uppercase",
-                        fontSize: {
-                            xs: "2rem",
-                            md: "3rem",
-                        },
-                        fontWeight: 600,
-                    }}
-                >
-                    {t("title")}
-                </Typography>
+                {/* Both lines form one sentence, so the heading holds both; each keeps its own look. */}
+                <Box component="h2" sx={{ m: 0 }}>
+                    <Typography
+                        component="span"
+                        display="block"
+                        color={colors.primaryText}
+                        sx={{
+                            fontSize: "1.3rem",
+                        }}
+                    >
+                        {t("small_title")}
+                    </Typography>
+                    <Typography
+                        component="span"
+                        display="block"
+                        color={colors.header}
+                        sx={{
+                            letterSpacing: 2,
+                            textTransform: "uppercase",
+                            fontSize: {
+                                xs: "2rem",
+                                md: "3rem",
+                            },
+                            fontWeight: 600,
+                        }}
+                    >
+                        {t("title")}
+                    </Typography>
+                </Box>
                 <Typography
                     color={colors.gray}
                     sx={{
