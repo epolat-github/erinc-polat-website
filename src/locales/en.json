@@ -14,7 +14,7 @@
         "secondary_button_text": "About me",
         "fitnlit_alt": "FitNLit app screenshot",
         "actio_alt": "Actio app screenshot",
-        "ihrhaus_alt": "IhrHaus website screenshot",
+        "ihrhaus_alt": "Smart lock access portal screenshot",
         "zeynep_alt": "Zeynep Dikdüş website screenshot"
     },
     "who_am_i_section": {
@@ -45,7 +45,7 @@
         "improvement_card_alt": "Logos of different technologies"
     },
     "my_works_section": {
-        "title": "Creative Works & Projects",
+        "title": "Selected Projects",
         "description": "Here are some projects I've worked on.",
         "cta_button_text": "View all projects"
     },

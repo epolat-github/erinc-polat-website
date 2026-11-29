@@ -14,7 +14,7 @@
         "secondary_button_text": "Hakkımda",
         "fitnlit_alt": "FitNLit uygulamasının ekran görüntüsü",
         "actio_alt": "Actio uygulamasının ekran görüntüsü",
-        "ihrhaus_alt": "IhrHaus web sitesinin ekran görüntüsü",
+        "ihrhaus_alt": "Akıllı kilit erişim portalının ekran görüntüsü",
         "zeynep_alt": "Zeynep Dikdüş web sitesinin ekran görüntüsü"
     },
     "who_am_i_section": {
@@ -45,7 +45,7 @@
         "improvement_card_alt": "Farklı teknolojilerin logoları"
     },
     "my_works_section": {
-        "title": "Yaratıcı İşler & Projeler",
+        "title": "Seçili Projeler",
         "description": "İşte üzerinde çalıştığım projelerden bazıları.",
         "cta_button_text": "Tüm projeleri inceleyin"
     },
