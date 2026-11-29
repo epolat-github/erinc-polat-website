@@ -7,6 +7,9 @@ import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const MIN_FILL_TIME_MS = 3000;
+// erincpolat.com is a verified Resend domain; any local part on it can send.
+const SENDER = "Erinç Polat Website <contact@erincpolat.com>";
+const RECIPIENT = "erinc.polat@gmail.com";
 
 type SendEmailResult =
     | { data: { id: string; filtered?: true }; error?: never }
@@ -39,11 +42,14 @@ export const sendEmail = async (
         return { error: { name: "validation_error" } };
     }
 
+    // One line, bounded length: the visitor's name only labels the inbox entry.
+    const subjectName = name.replace(/\s+/g, " ").trim().slice(0, 80);
+
     try {
         const { data, error } = await resend.emails.send({
-            from: "test@erincpolat.com",
-            to: ["erinc.polat@gmail.com"],
-            subject: "New Contact Email from Website",
+            from: SENDER,
+            to: [RECIPIENT],
+            subject: `Website message from ${subjectName}`,
             replyTo: email,
             react: createElement(ContactEmailTemplate, { name, email, message }),
         });

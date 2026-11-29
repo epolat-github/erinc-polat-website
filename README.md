@@ -16,7 +16,7 @@ Proje kökünde `.env.local` oluşturun:
 RESEND_API_KEY=your_resend_api_key
 ```
 
-Gerçek anahtarları kaynak dosyalarına veya sürüm kontrolüne eklemeyin. İletişim formu Resend kullanır; `src/app/actions/sendEmail.ts` içindeki gönderici adresinin ilgili Resend hesabında doğrulanmış olması gerekir. Alıcı adresi de aynı dosyada tanımlıdır.
+Gerçek anahtarları kaynak dosyalarına veya sürüm kontrolüne eklemeyin. İletişim formu Resend kullanır; gönderici (`SENDER`, `contact@erincpolat.com`) ve alıcı (`RECIPIENT`) `src/app/actions/sendEmail.ts` içindedir. Gönderici alan adı (`erincpolat.com`) Resend hesabında doğrulanmış olmalıdır. Konu satırı ziyaretçinin adını içerir ("Website message from …"); yanıtlar `replyTo` ile ziyaretçiye gider.
 
 ```bash
 yarn dev
