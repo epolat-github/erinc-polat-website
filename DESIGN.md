@@ -187,6 +187,46 @@ Cards and form fields use soft 12–16px corners. Project image surfaces use 16p
 - **MyWorkCard analytics:** Optional `analyticsLocation` (`"home_works" | "project_list"`, default `"home_works"`) identifies the card placement; `project_slug` comes from the required project `href`. Usage: `<MyWorkCard title={title} description={summary} images={images} href="/projects/fitnlit" analyticsLocation="project_list" />`.
 - **ContactForm analytics:** `generate_lead` fires only after the server returns success; `contact_form_error` carries only `error_type` (`client_validation`, `validation_error`, `delivery_error`, or `unexpected_error`). The old pre-result `contact_email` event is removed. No additional configuration props.
 
+### ConsentBanner
+
+- **Path / import:** `src/components/ConsentBanner/index.tsx` / `@/components/ConsentBanner` (default export). Helpers in `src/utils/consent.ts`.
+- **Purpose:** Google Consent Mode v2 choice for analytics cookies. No props; usage: `<ConsentBanner />`, mounted once in the locale layout after the page content. `consentDefaultScript` runs as a `beforeInteractive` script before `GoogleAnalytics`, setting `analytics_storage`, `ad_storage`, `ad_user_data` and `ad_personalization` to `denied` (or restoring a stored `granted` analytics choice), so GA writes no cookies before the visitor accepts.
+- **Behavior:** Shown when `localStorage["analytics_consent"]` is unset. Accept/Reject store `granted`/`denied` and push `gtag("consent", "update", { analytics_storage })` through `sendGAEvent`. `openConsentSettings()` dispatches `open-consent-settings` to reopen it; the Footer's "Cookie settings" control uses this. Storage failures are ignored and the choice applies to the current page view.
+- **Appearance:** Fixed bottom-left panel (16px insets below 600px; 24px insets and 480px max width above). It uses the navbar's translucent glass: 90% white with a 24px backdrop blur, a 1px Field Border at 80% alpha, a 16px radius, and the Menu Lift shadow (`0 10px 24px -3px` ink at 12%) to separate it from the page. A 40px rounded tile (12px radius, green at 12% alpha) holds a cookie icon beside a 16px semibold title (`consent_banner.label`) and 14px muted message.
+- **Buttons:** Equal-width, 44px pill buttons with no shadow. Reject uses the navbar pill surface (Soft Surface at 80%, Field Border at 60%). Accept is primary green.
+- **Motion:** Enters and exits with a 16px rise and fade over 320ms, using `AnimatePresence`. Reduced motion uses a 150ms fade without movement.
+- **Privacy link:** `consent_banner.message` ends with a `<link>` rich-text tag that `t.rich` renders as an MUI `Link` with the locale-aware `@/i18n/routing` `Link` to `/privacy`. It uses semibold ink text and an underline at 35% alpha that becomes solid on hover. The panel stays open on the privacy page until the visitor chooses.
+- **Accessibility:** A `section` labelled by its visible title (a paragraph, so it adds no heading to the page outline). It does not trap focus. Copy lives under matching `consent_banner` keys in both locales.
+
+```tsx
+import ConsentBanner from "@/components/ConsentBanner";
+import { openConsentSettings } from "@/utils/consent";
+
+<ConsentBanner />
+<ButtonBase onClick={openConsentSettings}>{t("cookie_settings")}</ButtonBase>
+```
+
+### JsonLd
+
+- **Path / import:** `src/components/JsonLd/index.tsx` / `@/components/JsonLd` (default export). Data builders in `src/utils/structuredData.ts`.
+- **Purpose:** Server-rendered schema.org JSON-LD `<script>`; `<` is escaped. Prop: `data` (object).
+- **Current usage:** Home renders `homeStructuredData(locale, jobTitle)` (`Person`, `WebSite`, `ProfilePage` in one `@graph`); project details render `projectStructuredData({ locale, project, homeLabel, projectsLabel })` (`CreativeWork` + `BreadcrumbList`). `jobTitle` and the breadcrumb home label come from `structured_data` keys in both locales; the projects label reuses `projects.title`. `Person.sameAs` must stay in sync with the ContactForm profile links, and `knowsAbout` mirrors only services shown on the site.
+
+```tsx
+<JsonLd data={homeStructuredData(locale, t("job_title"))} />
+```
+
+### ContactClosing
+
+- **Path / import:** `src/components/ContactClosing/index.tsx` / `@/components/ContactClosing` (default export, async server component).
+- **Purpose:** "Working on a similar product?" closing section: Oswald H2, muted paragraph and an `AnimatedTextLink` to `/${locale}/#contact` with `contact_cta_click` analytics. Copy reuses `projects.contact_title`, `contact_description` and `contact_cta`.
+- **Props:** `locale`; `analyticsLocation` (the `contact_cta_click` location, also used to build the unique heading id `${analyticsLocation}-contact-title`).
+- **Current usage:** Projects listing (`projects_closing`) and project details (`project_detail_closing`).
+
+```tsx
+<ContactClosing locale={locale} analyticsLocation="project_detail_closing" />
+```
+
 ### Buttons
 
 - **Elevation:** No box shadows in any state. MUI buttons use `disableElevation` by default; component-level styles must not reintroduce shadows.
@@ -274,7 +314,8 @@ Reuse these wrappers rather than duplicating their animation behavior:
 ### Footer
 
 - **Path / import:** `src/components/Footer/index.tsx` / `@/components/Footer` (default export).
-- **Purpose:** Localized closing statement and copyright over decorative artwork. No props; usage: `<Footer />`. Reused by the home page and projects listing; the listing renders it after its `main` landmark and contact closing, at full page width.
+- **Purpose:** Localized closing statement and copyright, followed by two underlined white controls with 44px hit areas. "Cookie settings" (`footer.cookie_settings`) reopens `ConsentBanner` via `openConsentSettings()`. "Privacy policy" (`footer.privacy`) is a locale-aware link to `/privacy`. The copyright and controls stack below 600px and sit in a row above.
+- **Usage:** No props; `<Footer />`. Used by the home page, projects listing, project details and privacy page. Every page except home renders it after its `main` landmark, at full page width.
 - **Motion:** Fixed 5% horizontal and 36px vertical padding keeps layout and text stable. Only the artwork scales horizontally from full width to its inset frame on scroll; reduced motion keeps it at its final scale. The closing statement and copyright render as paragraphs while retaining their existing typography. The closing statement reuses `FadeInItem`, including its delay-free 150ms reduced-motion fade.
 - **Global motion:** `src/app/global.css` disables smooth scrolling and `.scale-on-hover` enlargement under `prefers-reduced-motion: reduce`. Programmatic home navigation uses CSS-controlled scroll behavior.
 
@@ -302,7 +343,15 @@ Home and project detail routes each render one `main` and one H1. WelcomeSection
 
 - **Projects listing introduction** — `src/app/[locale]/projects/page.tsx`: server-rendered page header with a large Oswald H1 and introductory paragraph stacked at every viewport, separated by a 16px gap. Title sizes are 48px below 600px, 64px from 600px and 80px from 1200px, with weight 600, line-height 1.1 and -0.02em tracking; this is a page-specific heading treatment. Paragraph sizes are 18px / 20px / 22px at xs / sm / md, with a 48ch maximum width, line-height 1.5 and semanticColors.textMuted. No category row is rendered. Page top padding is 112px below 600px and 128px above, clearing the fixed navbar. The project grid follows with a 32px gap. No new reusable component or props; usage is built into Projects. Copy uses projects.title and projects.subtitle in both locales. Both texts reuse `RevealItem`: the title starts immediately (20px travel), the subtitle follows after 160ms (16px travel), each lasting 500ms. Listing cards use `entranceDelay={0.32}` to follow the text stagger after their existing viewport trigger. Reduced motion removes text translation and stagger delays, uses the shared 150ms text fade, and shows cards immediately.
 
-- **Projects listing contact closing** — `src/app/[locale]/projects/page.tsx`: server-rendered section after the project grid; no new component or props. A named section landmark (`aria-labelledby="projects-contact-title"`) contains an Oswald H2, short localized paragraph and the existing AnimatedTextLink pointing to `/${locale}/#contact`. Usage is built into the Projects page. A quiet semantic border separates it from the list; content stacks below 900px and becomes a text/action row above. Heading sizes are 32px / 40px at xs / md; the link retains its 44px minimum height, shared focus and reduced-motion behavior. Copy lives under matching `projects.contact_title`, `contact_description` and `contact_cta` keys in both locales. The page container uses 32px bottom padding below 900px and 96px above; combined with the footer’s 36px top padding, the closing-to-artwork gap is 68px on mobile and 132px on desktop.
+- **Project details navigation and closing** — `src/app/[locale]/projects/[slug]/page.tsx`: an `AnimatedTextLink` back to `/${locale}/projects` (`project_details.back_to_projects`, decorative `←`, no trailing icon) sits above the H1. The sticky details column uses `minHeight: 80vh` on desktop so long copy grows instead of overflowing. After the gallery, a right-aligned `AnimatedTextLink` points to the next project in data order, wrapping to the first (`project_details.next_project` with `{title}`; `project_click` with location `project_detail_next`), followed by `ContactClosing` (`project_detail_closing`) and `<Footer />` outside `main`.
+
+- **Projects listing contact closing** — `src/app/[locale]/projects/page.tsx`: rendered by the shared `ContactClosing` component (see above) after the project grid.
+
+- **Privacy page** — `src/app/[locale]/privacy/page.tsx`: a server-rendered KVKK/GDPR notice. No new component or props.
+  - **Structure:** An `md` Container with the same top padding as the projects listing. The header holds an Oswald H1 (40px below 600px, 56px above), a muted "last updated" line and the intro. Each section follows as a `section` with a top border, a 24px bold H2, paragraphs and an optional bullet list. A closing line links the email as `mailto:`. Text is capped at 70ch with 1.7 line-height. `<Footer />` follows `main`.
+  - **Content:** Lives under `privacy` in both locales. `sections` is an array of `{ title, paragraphs, items? }` read with `t.raw`, and `contact_line` uses an `<email>` rich-text tag.
+  - **Updating:** When analytics, email or hosting services change, update the text and the `updated` date in both locales.
+  - **Indexing:** The page is in the sitemap and covered by `yarn test:seo`. A named section landmark (`aria-labelledby="projects-contact-title"`) contains an Oswald H2, short localized paragraph and the existing AnimatedTextLink pointing to `/${locale}/#contact`. Usage is built into the Projects page. A quiet semantic border separates it from the list; content stacks below 900px and becomes a text/action row above. Heading sizes are 32px / 40px at xs / md; the link retains its 44px minimum height, shared focus and reduced-motion behavior. Copy lives under matching `projects.contact_title`, `contact_description` and `contact_cta` keys in both locales. The page container uses 32px bottom padding below 900px and 96px above; combined with the footer’s 36px top padding, the closing-to-artwork gap is 68px on mobile and 132px on desktop.
 
 - **ProcessSection** — `src/components/ProcessSection/index.tsx`: server-rendered H2 process heading and card layout with H3 ProcessCard titles with `getTranslations`. No props; usage: `<ProcessSection />`. `ProcessCard` also stays on the server.
 - **WhoAmISection** — `src/components/WhoAmISection/index.tsx`: server-rendered, localized introduction for prospective clients. No props; usage: `<WhoAmISection />`. A two-part `h2`, short introduction, project anchor link, and portrait precede three open, divider-led service columns: end-to-end development, AI-powered products/automation, and agentic coding with human engineering oversight. No individual project examples or metrics appear here. Desktop uses a flexible text column and 320px square portrait; below 900px the portrait follows the introduction and project action, and service columns stack. The portrait caps at 360px on mobile. The sole action reuses `AnimatedTextLink` to link to `#works`, with a section-specific `semanticColors.actionSecondary` override for 16px semibold brick text, a 20px right arrow, and a 44px minimum height. A 2px underline scales from left to right over 280ms on hover or keyboard focus; the arrow moves 3px horizontally and back in a repeating 1600ms ease-in-out cycle during the same interaction. Leaving hover/focus returns it to rest. Reduced motion makes the underline immediate and disables arrow movement. The link retains a visible focus outline, intrinsic width and an unfilled surface. The contact CTA is omitted from this section. The section retains `id="about"`, adds a named section landmark and 96px anchor offset, and uses semantic color tokens. Entrance and portrait motion stay in the existing `FadeInItem` and `RevealItem` client components; `FlowPattern` supplies a full-section square grid fading toward all edges, with paired heartbeat pulses traveling left-to-right and top-to-bottom along grid lines, paused offscreen/in hidden tabs and static for reduced motion, replacing the portrait-local DotPattern; CTA interaction styles live in `AnimatedTextLink`; service copy is visible without entrance animation. Copy lives under matching `who_am_i_section` keys in both locale files.
