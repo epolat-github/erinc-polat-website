@@ -13,6 +13,9 @@ import { getMessages } from "next-intl/server";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { siteUrl } from "@/utils/seo";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import ConsentBanner from "@/components/ConsentBanner";
+import Script from "next/script";
+import { consentDefaultScript } from "@/utils/consent";
 
 export const viewport: Viewport = {
     width: "device-width",
@@ -63,6 +66,10 @@ const RootLayout = async ({
                     background: colors.background,
                 }}
             >
+                {/* Consent Mode default must run before the Google tag's config call. */}
+                <Script id="consent-default" strategy="beforeInteractive">
+                    {consentDefaultScript}
+                </Script>
                 <GoogleAnalytics gaId="G-JTWXYNF41H" />
                 <NextIntlClientProvider messages={messages}>
                     <AnalyticsTracker />
@@ -71,6 +78,7 @@ const RootLayout = async ({
                             <CssBaseline />
                             <Navbar />
                             {children}
+                            <ConsentBanner />
                         </ThemeProvider>
                     </AppRouterCacheProvider>
                 </NextIntlClientProvider>

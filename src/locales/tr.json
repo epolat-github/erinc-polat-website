@@ -111,10 +111,17 @@
     },
     "footer": {
         "text": "Gelin beraber projenizi hayata geçirelim!",
-        "copyright": "Copyright © {year} - Erinç Polat - Tüm Hakları Saklıdır"
+        "copyright": "Copyright © {year} - Erinç Polat - Tüm Hakları Saklıdır",
+        "cookie_settings": "Çerez ayarları"
     },
     "project_details": {
         "visit_project": "Proje sitesine gidin"
+    },
+    "consent_banner": {
+        "label": "Çerez tercihi",
+        "message": "Sitenin nasıl kullanıldığını anlamak için Google Analytics çerezleri kullanıyorum. Bu çerezler yalnızca kabul ederseniz kaydedilir. <link>Gizlilik politikası</link>",
+        "accept": "Kabul et",
+        "reject": "Reddet"
     },
     "structured_data": {
         "job_title": "Freelance Yazılım Geliştirici",

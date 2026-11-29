@@ -111,10 +111,17 @@
     },
     "footer": {
         "text": "Let's bring your project to life together!",
-        "copyright": "Copyright © {year} - Erinç Polat - All Rights Reserved"
+        "copyright": "Copyright © {year} - Erinç Polat - All Rights Reserved",
+        "cookie_settings": "Cookie settings"
     },
     "project_details": {
         "visit_project": "Visit project website"
+    },
+    "consent_banner": {
+        "label": "Cookie consent",
+        "message": "I use Google Analytics cookies to understand how this site is used. They are stored only if you accept. <link>Privacy policy</link>",
+        "accept": "Accept",
+        "reject": "Reject"
     },
     "structured_data": {
         "job_title": "Freelance Software Developer",
