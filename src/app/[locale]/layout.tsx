@@ -30,6 +30,9 @@ export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
 };
 
+// Only the live Vercel production deployment reports to GA; localhost and previews stay out of the data.
+const analyticsEnabled = process.env.VERCEL_ENV === "production";
+
 const RootLayout = async ({
     children,
     params,
@@ -52,11 +55,15 @@ const RootLayout = async ({
                     background: colors.background,
                 }}
             >
-                {/* Consent Mode default must run before the Google tag's config call. */}
-                <Script id="consent-default" strategy="beforeInteractive">
-                    {consentDefaultScript}
-                </Script>
-                <GoogleAnalytics gaId="G-JTWXYNF41H" />
+                {analyticsEnabled && (
+                    <>
+                        {/* Consent Mode default must run before the Google tag's config call. */}
+                        <Script id="consent-default" strategy="beforeInteractive">
+                            {consentDefaultScript}
+                        </Script>
+                        <GoogleAnalytics gaId="G-JTWXYNF41H" />
+                    </>
+                )}
                 <NextIntlClientProvider messages={messages}>
                     <AnalyticsTracker />
                     <AppRouterCacheProvider>

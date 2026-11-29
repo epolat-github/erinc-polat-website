@@ -61,7 +61,7 @@ Arayüz Next.js App Router, React, TypeScript, MUI, Framer Motion ve next-intl k
 - Aktif portfolyo kodunda `any` ve TypeScript hata bastırmaları ESLint ile engellenir. Eski AR/3B uygulaması (`marifet-ar`, `Spinner3d`) bu P3 temizliğinin kapsamı dışındadır ve ayrı değerlendirilir.
 - Kullanılmayan importları ve yorumlanmış eski uygulamaları temizleyin; davranışın nedenini açıklayan yorumları ve lisans atıflarını koruyun.
 
-Google Analytics yapılandırması yerelleştirilmiş layout içinde bulunur. Anahtarlar ve kullanıcı mesajları loglama ya da analitik olaylarına eklenmemelidir.
+Google Analytics yapılandırması yerelleştirilmiş layout içinde bulunur. GA ve Consent Mode varsayılan betiği yalnızca `VERCEL_ENV=production` olduğunda yüklenir; localhost, `yarn start` ve Vercel preview ortamları veri göndermez. Anahtarlar ve kullanıcı mesajları loglama ya da analitik olaylarına eklenmemelidir.
 
 ## SEO yapılandırması
 
