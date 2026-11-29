@@ -24,23 +24,9 @@ export const viewport: Viewport = {
     themeColor: colors.background,
 };
 
+// Fallback only: every indexable page sets its own localized title and description.
 export const metadata: Metadata = {
-    title: "Erinç Polat, Freelance Software Developer",
-    description:
-        "Hello, I'm Erinç Polat. I build websites and mobile applications with special designs. You can find detailed information in my website.",
-    keywords: [
-        "Erinç",
-        "Tuna",
-        "Polat",
-        "Erinç Tuna Polat",
-        "mobile",
-        "application",
-        "development",
-        "website",
-        "engineer",
-        "software",
-        "developer",
-    ],
+    title: "Erinç Polat",
     metadataBase: new URL(siteUrl),
 };
 
