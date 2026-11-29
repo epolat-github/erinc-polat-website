@@ -6,8 +6,10 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const MIN_FILL_TIME_MS = 3000;
+
 type SendEmailResult =
-    | { data: { id: string }; error?: never }
+    | { data: { id: string; filtered?: true }; error?: never }
     | { error: { name: "validation_error" | "delivery_error" }; data?: never };
 
 export const sendEmail = async (
@@ -16,6 +18,18 @@ export const sendEmail = async (
     const name = formData.get("name");
     const email = formData.get("email");
     const message = formData.get("message");
+    const honeypot = formData.get("website");
+    const elapsedMs = Number(formData.get("elapsed_ms"));
+
+    // Likely bot: honeypot filled, or sent faster than a person can type (missing value included).
+    // Answer like a success so bots get no signal; the client skips generate_lead for these.
+    if (
+        (typeof honeypot === "string" && honeypot.trim() !== "") ||
+        !Number.isFinite(elapsedMs) ||
+        elapsedMs < MIN_FILL_TIME_MS
+    ) {
+        return { data: { id: "", filtered: true } };
+    }
 
     if (
         typeof name !== "string" || !name.trim() ||
