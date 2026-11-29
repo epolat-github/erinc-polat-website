@@ -12,7 +12,9 @@
     "brand:assets": "node scripts/recolor-brand-assets.mjs",
     "test:brand-assets": "node scripts/verify-brand-assets.mjs",
     "images:metadata": "node scripts/generate-project-image-dimensions.mjs",
-    "predev": "node scripts/generate-project-image-dimensions.mjs",
+    "images:share": "node scripts/generate-share-images.mjs",
+    "content:dates": "node scripts/generate-content-dates.mjs",
+    "predev": "node scripts/generate-project-image-dimensions.mjs && node scripts/generate-content-dates.mjs",
     "prebuild": "node scripts/generate-project-image-dimensions.mjs"
   },
   "dependencies": {

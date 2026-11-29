@@ -11,7 +11,7 @@ import { notFound } from "next/navigation";
 import SubdirectoryArrowRightIcon from "@mui/icons-material/SubdirectoryArrowRight";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { createPageMetadata } from "@/utils/seo";
+import { createPageMetadata, projectShareImage } from "@/utils/seo";
 import AnimatedTextLink from "@/components/AnimatedTextLink";
 import ContactClosing from "@/components/ContactClosing";
 import Footer from "@/components/Footer";
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: ProjectDetailsType) {
         path: `/projects/${project.slug}`,
         title: `${project.title} | Erinç Polat`,
         description: project.seoDescription,
-        image: project.featuredImages[0],
+        image: projectShareImage(project.featuredImages[0]),
     });
 }
 

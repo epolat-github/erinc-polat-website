@@ -18,6 +18,14 @@ export function languageAlternates(path = "") {
     };
 }
 
+/** 1200×630 card built by `yarn images:share` next to the project's first featured image. */
+export function projectShareImage(featuredImage: AssetImage): AssetImage {
+    return {
+        url: featuredImage.url.replace(/[^/]+$/, "share.jpg"),
+        alt: featuredImage.alt,
+    };
+}
+
 interface PageMetadataOptions {
     locale: string;
     path?: string;
