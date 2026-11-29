@@ -47,7 +47,7 @@ const ContactClosing = async ({ locale, analyticsLocation }: ContactClosingProps
                         {t("contact_description")}
                     </Typography>
                 </Stack>
-                <AnimatedTextLink href={`/${locale}/#contact`}
+                <AnimatedTextLink href={`/${locale}#contact`}
                     data-analytics-event="contact_cta_click"
                     data-analytics-location={analyticsLocation}
                     sx={{ flexShrink: 0 }}>
