@@ -12,6 +12,9 @@ import SubdirectoryArrowRightIcon from "@mui/icons-material/SubdirectoryArrowRig
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { createPageMetadata } from "@/utils/seo";
+import AnimatedTextLink from "@/components/AnimatedTextLink";
+import ContactClosing from "@/components/ContactClosing";
+import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { projectStructuredData } from "@/utils/structuredData";
 
@@ -67,12 +70,14 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
 
     const projectsWithLocale = locale === "en" ? projectsEn : projectsTr;
 
-    const project = projectsWithLocale.find((project) => project.slug === slug);
+    const projectIndex = projectsWithLocale.findIndex((project) => project.slug === slug);
 
-    if (!project) {
+    if (projectIndex === -1) {
         notFound();
     }
 
+    const project = projectsWithLocale[projectIndex];
+    const nextProject = projectsWithLocale[(projectIndex + 1) % projectsWithLocale.length];
     const { title, paragraphs, assetRows, tags, projectUrl } = project;
 
     return (
@@ -118,7 +123,8 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                             maxWidth: {
                                 md: "25vw",
                             },
-                            height: {
+                            // minHeight lets long copy grow instead of overflowing into the closing section.
+                            minHeight: {
                                 md: "80vh",
                             },
                             position: {
@@ -137,6 +143,14 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                         gap={spacing.small}
                     >
                         <Stack spacing={spacing.tiny}>
+                            <AnimatedTextLink
+                                href={`/${locale}/projects`}
+                                icon={null}
+                                sx={{ alignSelf: "flex-start" }}
+                            >
+                                <span aria-hidden="true">←</span>
+                                {t("back_to_projects")}
+                            </AnimatedTextLink>
                             <Typography
                                 variant="h3"
                                 component="h1"
@@ -189,8 +203,25 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                     {/* Project assets column */}
                     <ImageGallery key={slug} assetRows={assetRows} />
                 </Stack>
+
+                {nextProject.slug !== slug && (
+                    <AnimatedTextLink
+                        href={`/${locale}/projects/${nextProject.slug}`}
+                        data-analytics-event="project_click"
+                        data-analytics-project={nextProject.slug}
+                        data-analytics-location="project_detail_next"
+                        sx={{ alignSelf: "flex-end" }}
+                    >
+                        {t("next_project", { title: nextProject.title })}
+                    </AnimatedTextLink>
+                )}
+
+                <Box sx={{ pb: { xs: spacing.small, md: spacing.big } }}>
+                    <ContactClosing locale={locale} analyticsLocation="project_detail_closing" />
+                </Box>
             </Container>
         </Box>
+        <Footer />
         </>
     );
 };

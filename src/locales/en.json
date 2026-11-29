@@ -116,7 +116,9 @@
         "privacy": "Privacy policy"
     },
     "project_details": {
-        "visit_project": "Visit project website"
+        "visit_project": "Visit project website",
+        "back_to_projects": "All projects",
+        "next_project": "Next project: {title}"
     },
     "consent_banner": {
         "label": "Cookie consent",

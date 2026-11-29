@@ -116,7 +116,9 @@
         "privacy": "Gizlilik politikası"
     },
     "project_details": {
-        "visit_project": "Proje sitesine gidin"
+        "visit_project": "Proje sitesine gidin",
+        "back_to_projects": "Tüm projeler",
+        "next_project": "Sonraki proje: {title}"
     },
     "consent_banner": {
         "label": "Çerez tercihi",
