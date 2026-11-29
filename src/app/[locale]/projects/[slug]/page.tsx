@@ -12,6 +12,8 @@ import SubdirectoryArrowRightIcon from "@mui/icons-material/SubdirectoryArrowRig
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { createPageMetadata } from "@/utils/seo";
+import JsonLd from "@/components/JsonLd";
+import { projectStructuredData } from "@/utils/structuredData";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -57,7 +59,11 @@ export async function generateMetadata({ params }: ProjectDetailsType) {
 
 const ProjectDetails = async ({ params }: ProjectDetailsType) => {
     const { locale, slug } = await params;
-    const t = await getTranslations({ locale, namespace: "project_details" });
+    const [t, tProjects, tStructured] = await Promise.all([
+        getTranslations({ locale, namespace: "project_details" }),
+        getTranslations({ locale, namespace: "projects" }),
+        getTranslations({ locale, namespace: "structured_data" }),
+    ]);
 
     const projectsWithLocale = locale === "en" ? projectsEn : projectsTr;
 
@@ -70,6 +76,13 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
     const { title, paragraphs, assetRows, tags, projectUrl } = project;
 
     return (
+        <>
+        <JsonLd data={projectStructuredData({
+            locale,
+            project,
+            homeLabel: tStructured("breadcrumb_home"),
+            projectsLabel: tProjects("title"),
+        })} />
         <Box
             component="main"
             sx={{
@@ -178,6 +191,7 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                 </Stack>
             </Container>
         </Box>
+        </>
     );
 };
 

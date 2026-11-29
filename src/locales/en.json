@@ -115,5 +115,9 @@
     },
     "project_details": {
         "visit_project": "Visit project website"
+    },
+    "structured_data": {
+        "job_title": "Freelance Software Developer",
+        "breadcrumb_home": "Home"
     }
 }

@@ -115,5 +115,9 @@
     },
     "project_details": {
         "visit_project": "Proje sitesine gidin"
+    },
+    "structured_data": {
+        "job_title": "Freelance Yazılım Geliştirici",
+        "breadcrumb_home": "Ana sayfa"
     }
 }
