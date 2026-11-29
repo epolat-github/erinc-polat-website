@@ -93,7 +93,7 @@ const projects: Project[] = [
         seoDescription: "Explore the Actio event management app: React Native development with offline QR check-in, notifications, surveys, and event sharing.",
         title: "Actio - Event Management",
         summary:
-            "Your event companion! Easily join events, stay organized with reminders, and engage with posts and surveys for a seamless event experience!",
+            "An event app for joining events, getting reminders, and taking part in posts and surveys.",
         projectUrl: "https://actioevents.com",
         featuredImages: [
             {
@@ -110,7 +110,7 @@ const projects: Project[] = [
             "QR Code",
         ],
         paragraphs: [
-            "Actio is a comprehensive event management system designed to professionally handle your corporate event memories. It offers seamless event viewing, registration, and participation with calendar integration, reminders, and notifications.",
+            "Actio is an event management system for corporate events. Users can browse events, register and attend, with calendar integration, reminders and notifications.",
             "Users can share posts with photos, documents, and information during the event and engage with surveys and information forms before, during, and after the event. The system also allows for event check-ins via QR code, even in offline settings, and lets users follow their favorite organizers to stay updated on upcoming events.",
         ],
         assetRows: [
@@ -161,7 +161,7 @@ const projects: Project[] = [
         seoDescription: "Explore the Quartiers smart facility management project: mobile IoT device control, energy tracking, smart locks, and access management.",
         title: "Quartiers - Smart Facility Management",
         summary:
-            "Your smart home assistant! Effortlessly manage devices, track energy usage, and streamline services for a more connected living experience!",
+            "A smart home and facility app for controlling devices, tracking energy use and requesting services.",
         featuredImages: [
             {
                 url: "/projects/quartiers/Quartiers Multiple.webp",
@@ -177,7 +177,7 @@ const projects: Project[] = [
             "Security and Locks",
         ],
         paragraphs: [
-            "Quartiers, smart facility management app allows you to manage your home effortlessly. You can report issues to facility management by opening tickets or uploading photos and control your smart home devices by creating and scheduling scenarios. Additionally, you can trigger these scenarios through connected sensors, ensuring seamless automation.",
+            "Quartiers is a smart facility management app for managing your home. You can report issues to facility management by opening tickets or uploading photos, and control your smart home devices by creating and scheduling scenarios. Scenarios can also be triggered by connected sensors.",
             "Track your monthly energy usage with detailed graphs and hire service providers like cleaners or hairstylists through the app. Manage your smart locks by granting temporary or permanent access and control multiple homes with ease, all from a single platform.",
         ],
         assetRows: [
@@ -406,7 +406,7 @@ const projects: Project[] = [
         tags: ["Gatsby", "Strapi", "CMS System"],
         paragraphs: [
             "The “Atölye Ankara” project, supported by the Ankara Development Agency, aims to empower young individuals by providing advanced technology education and free access to FabLab services. This initiative allows the people of Ankara to transform their ideas into prototypes, fostering innovation and creativity within the community.",
-            "Designed and developed the website for this project using Gatsby and Strapi, ensuring a seamless and user-friendly experience. By leveraging these technologies, I was able to create a dynamic platform that allows users to submit workshop requests and participate in various events effectively.",
+            "I designed and developed the website with Gatsby and Strapi. Visitors can submit workshop requests and sign up for events.",
         ],
         assetRows: [
             {

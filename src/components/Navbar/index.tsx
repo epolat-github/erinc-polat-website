@@ -57,7 +57,6 @@ const MotionMenuLink = motion.create(Link);
 
 const Navbar = () => {
     const t = useTranslations("navbar");
-    const welcomeT = useTranslations("welcome_section");
     const pathname = usePathname();
     const isScrolled = useScrollTrigger({
         disableHysteresis: true,
@@ -110,7 +109,7 @@ const Navbar = () => {
                 minHeight: { xs: 44, md: 36 },
             }}
         >
-            {welcomeT("cta_button_text")}
+            {t("cta_button_text")}
         </InteractiveHoverButton>
     );
 

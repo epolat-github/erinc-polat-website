@@ -93,7 +93,7 @@ const projects: Project[] = [
         seoDescription: "Actio etkinlik yönetimi uygulamasını inceleyin: React Native, QR kod ile çevrimdışı giriş, bildirimler, anketler ve etkinlik paylaşımları.",
         title: "Actio - Etkinlik Yönetimi",
         summary:
-            "Cebinizdeki etkinlik arkadaşınızı keşfedin! Etkinliklere kolayca katılın, hatırlatıcılarla takipte kalın ve paylaşımlar ile anketlere katılarak etkinlik deneyiminizi kusursuz hale getirin!",
+            "Etkinliklere katılmak, hatırlatma almak, paylaşım ve anketlere katılmak için bir etkinlik uygulaması.",
         projectUrl: "https://actioevents.com",
         featuredImages: [
             {
@@ -110,7 +110,7 @@ const projects: Project[] = [
             "QR Kod",
         ],
         paragraphs: [
-            "Actio, kurumsal etkinlik anılarınızı profesyonelce yönetmek için tasarlanmış kapsamlı bir etkinlik yönetim sistemidir. Etkinlikleri takvim entegrasyonu, hatırlatıcılar ve bildirimlerle sorunsuz bir şekilde görüntülemenizi, kaydolmanızı ve katılmanızı sağlar.",
+            "Actio, kurumsal etkinlikler için bir etkinlik yönetim sistemidir. Kullanıcılar etkinlikleri görüntüleyebilir, kaydolabilir ve katılabilir; takvim entegrasyonu, hatırlatıcılar ve bildirimler de bulunur.",
             "Kullanıcılar, etkinlik sırasında fotoğraf, belge ve bilgi içeren paylaşımlar yapabilir, etkinlik öncesi, sırasında ve sonrasında anketler ve bilgi formları ile etkileşime girebilir. Sistem, internet olmayan ortamlarda bile etkinlik girişlerini QR kod ile yapmanızı sağlar ve kullanıcıların favori organizatörlerini takip ederek gelecek etkinliklerden haberdar olmalarını sağlar.",
         ],
         assetRows: [
@@ -161,7 +161,7 @@ const projects: Project[] = [
         seoDescription: "Quartiers akıllı tesis yönetimi projesini inceleyin: mobil uygulamada IoT cihaz kontrolü, enerji takibi, akıllı kilitler ve erişim yönetimi.",
         title: "Quartiers - Akıllı Tesis Yönetimi",
         summary:
-            "Akıllı ev asistanınız! Cihazları zahmetsizce yönetin, enerji kullanımını takip edin ve hizmetleri daha bağlantılı bir yaşam deneyimi için kolaylaştırın!",
+            "Cihazları kontrol etmek, enerji kullanımını takip etmek ve hizmet talep etmek için bir akıllı ev ve tesis uygulaması.",
         featuredImages: [
             {
                 url: "/projects/quartiers/Quartiers Multiple.webp",
@@ -177,7 +177,7 @@ const projects: Project[] = [
             "Güvenlik ve Kilit",
         ],
         paragraphs: [
-            "Quartiers, akıllı tesis yönetimi uygulaması, evinizi zahmetsizce yönetmenizi sağlar. Tesis yönetimine sorun bildirerek destek talebi oluşturabilir veya fotoğraf yükleyebilir, akıllı ev cihazlarınızı senaryolar oluşturarak ve planlayarak kontrol edebilirsiniz. Ayrıca, bu senaryoları bağlı sensörler aracılığıyla tetikleyebilir, sorunsuz bir otomasyon sağlar.",
+            "Quartiers, evinizi yönetmeniz için geliştirilmiş bir akıllı tesis yönetimi uygulamasıdır. Tesis yönetimine sorun bildirerek destek talebi oluşturabilir veya fotoğraf yükleyebilir, akıllı ev cihazlarınızı senaryolar oluşturarak ve planlayarak kontrol edebilirsiniz. Senaryolar bağlı sensörlerle de tetiklenebilir.",
             "Aylık enerji kullanımınızı detaylı grafiklerle takip edebilir ve temizlikçi veya kuaför gibi hizmet sağlayıcıları uygulama üzerinden kiralayabilirsiniz. Akıllı kilitlerinizi yöneterek geçici veya kalıcı erişim verebilir ve tek bir platformdan birden fazla evi kolayca kontrol edebilirsiniz.",
         ],
         assetRows: [
@@ -406,7 +406,7 @@ const projects: Project[] = [
         tags: ["Gatsby", "Strapi", "CMS Sistemi"],
         paragraphs: [
             "Ankara Kalkınma Ajansı tarafından desteklenen “Atölye Ankara” projesi, gençleri güçlendirmek için ileri teknoloji eğitimi sunarak ve FabLab hizmetlerine ücretsiz erişim sağlayarak inovasyonu teşvik etmeyi amaçlamaktadır. Bu girişim, Ankaralıların fikirlerini prototiplere dönüştürmesine olanak tanıyarak topluluk içinde yaratıcılığı ve inovasyonu desteklemektedir.",
-            "Bu proje için Gatsby ve Strapi kullanarak web sitesini tasarlayıp geliştirdim ve kullanıcı dostu, kesintisiz bir deneyim sağladım. Bu teknolojiler sayesinde, kullanıcıların atölye taleplerinde bulunmasını ve çeşitli etkinliklere katılmasını kolaylaştıran dinamik bir platform oluşturdum.",
+            "Web sitesini Gatsby ve Strapi ile tasarlayıp geliştirdim. Ziyaretçiler atölye talebi gönderebiliyor ve etkinliklere kaydolabiliyor.",
         ],
         assetRows: [
             {

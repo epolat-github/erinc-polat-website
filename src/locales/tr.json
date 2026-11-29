@@ -10,7 +10,7 @@
         "websites_text": "İhtiyaçlarınıza özel web siteleri",
         "mobile_text": "iOS ve Android için mobil uygulamalar",
         "backend_text": "Backend geliştirme ve sistem entegrasyonları",
-        "cta_button_text": "İletişime geçin",
+        "cta_button_text": "Projenizi anlatın",
         "secondary_button_text": "Hakkımda",
         "fitnlit_alt": "FitNLit uygulamasının ekran görüntüsü",
         "actio_alt": "Actio uygulamasının ekran görüntüsü",
@@ -20,9 +20,9 @@
     "who_am_i_section": {
         "title": "Fikrinizden çalışan ürüne.",
         "title_emphasis": "İşinizin ihtiyaçlarına göre.",
-        "introduction": "İş hedeflerinize uygun web ve mobil ürünler tasarlıyor, geliştiriyor ve yayına alıyorum. Yeni ürün geliştirmeden mevcut platformların iyileştirilmesine kadar kullanıcı ihtiyaçlarını, teknik gereksinimleri ve mevcut sistemlerinizle entegrasyonu birlikte ele alıyorum.",
+        "introduction": "İş hedeflerinize uygun web ve mobil ürünler tasarlıyor, geliştiriyor ve yayına alıyorum. Yeni ürünler geliştiriyor, mevcut platformları iyileştiriyorum; bunu yaparken kullanıcı ihtiyaçlarını, teknik gereksinimleri ve mevcut sistemlerinizi birlikte ele alıyorum.",
         "development_title": "Uçtan uca geliştirme",
-        "development_description": "Tasarımdan uygulamaya, sunucu altyapısından yayına kadar ürününüzü bir bütün olarak ele alıyorum. Yayından sonra da bakım ve yeni özelliklerle destek oluyorum.",
+        "development_description": "Tasarım, geliştirme, sunucu kurulumu ve yayını üstleniyor; yayından sonra da bakım ve yeni özelliklerle destek oluyorum.",
         "ai_products_title": "AI destekli ürünler ve otomasyonlar",
         "ai_products_description": "Yapay zekâyı ürününüze entegre ederek kullanıcıların işini kolaylaştıran özellikler ve tekrarlayan işleri azaltan akışlar geliştiriyorum.",
         "agentic_coding_title": "Agentic coding ile geliştirme",
@@ -56,16 +56,16 @@
         "background_title": "İletişim",
         "small_title": "Birlikte",
         "title": "Projeniz hakkında konuşalım.",
-        "subtitle": "Fikrinizi ve ihtiyaçlarınızı paylaşın. Nasıl yardımcı olabileceğimi birlikte değerlendirelim."
+        "subtitle": "Fikrinizi ve ihtiyaçlarınızı paylaşın, size nasıl yardımcı olabileceğimi anlatayım."
     },
     "contact_form": {
-        "form_title": "İletişime geçin",
+        "form_title": "Bana yazın",
         "name_label": "İsim",
         "name_placeholder": "İsminiz",
         "email_label": "E-posta adresi",
         "email_placeholder": "E-posta adresiniz",
         "message_label": "Mesaj",
-        "message_placeholder": "Nasıl yardımcı olabilirim?",
+        "message_placeholder": "Ne geliştiriyorsunuz, hangi konuda desteğe ihtiyacınız var?",
         "name_required_error": "İsminizi girin.",
         "email_required_error": "E-posta adresinizi girin.",
         "email_invalid_error": "Geçerli bir e-posta adresi girin.",
@@ -75,13 +75,14 @@
         "generic_error_message": "Mesajınız gönderilemedi. Lütfen tekrar deneyin veya benimle e-posta yoluyla iletişime geçin.",
         "success_message": "Mesajınızı aldım. En kısa sürede size dönüş yapacağım.",
         "contact_info_title": "İletişim bilgileri",
-        "contact_info_subtitle": "Birlikte konuşalım.",
+        "contact_info_subtitle": "E-posta",
         "resume_text": "Özgeçmişim",
         "linkedin_text": "LinkedIn'de bağlantı kurun",
         "instagram_text": "Instagram'da takip edin",
         "github_text": "GitHub'da takip edin"
     },
     "navbar": {
+        "cta_button_text": "Projenizi anlatın",
         "about": "Hakkımda",
         "works": "Projeler",
         "process": "Süreç",
@@ -104,13 +105,13 @@
         "metadata_title": "Projeler | Erinç Polat",
         "metadata_description": "Erinç Polat’ın projelerini inceleyin: React Native mobil uygulamalar, Next.js ve Gatsby web siteleri, IoT, akıllı kilit ve kamera sistemi entegrasyonları.",
         "title": "Projeler",
-        "subtitle": "Mobil uygulamalardan kurumsal entegrasyonlara, üzerinde çalıştığım ürünler ve sistemlerden bir seçki.",
+        "subtitle": "Üzerinde çalıştığım mobil uygulamalar, web siteleri ve kurumsal entegrasyonlar.",
         "contact_title": "Benzer bir ürün üzerinde mi çalışıyorsunuz?",
-        "contact_description": "Fikrinizi ve ihtiyaçlarınızı paylaşın. Nasıl yardımcı olabileceğimi birlikte değerlendirelim.",
-        "contact_cta": "Projenizi konuşalım"
+        "contact_description": "Fikrinizi ve ihtiyaçlarınızı paylaşın, size nasıl yardımcı olabileceğimi anlatayım.",
+        "contact_cta": "Projenizi anlatın"
     },
     "footer": {
-        "text": "Gelin beraber projenizi hayata geçirelim!",
+        "text": "Aklınızda bir proje mi var? Bana yazın.",
         "copyright": "Copyright © {year} - Erinç Polat - Tüm Hakları Saklıdır",
         "cookie_settings": "Çerez ayarları",
         "privacy": "Gizlilik politikası"

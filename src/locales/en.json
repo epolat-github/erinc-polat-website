@@ -10,7 +10,7 @@
         "websites_text": "Websites tailored to your needs",
         "mobile_text": "Mobile apps for iOS and Android",
         "backend_text": "Backend development and system integrations",
-        "cta_button_text": "Get in touch",
+        "cta_button_text": "Tell me about your project",
         "secondary_button_text": "About me",
         "fitnlit_alt": "FitNLit app screenshot",
         "actio_alt": "Actio app screenshot",
@@ -20,9 +20,9 @@
     "who_am_i_section": {
         "title": "From your idea to a working product.",
         "title_emphasis": "Built around your business.",
-        "introduction": "I design, develop, and launch web and mobile products aligned with your business goals. From new product development to the evolution of existing platforms, my approach brings together user needs, technical requirements, and integration with your existing systems.",
+        "introduction": "I design, develop, and launch web and mobile products aligned with your business goals. I build new products and improve existing platforms, taking user needs, technical requirements and your existing systems into account.",
         "development_title": "End-to-end development",
-        "development_description": "From design and application development to infrastructure and launch, I treat your product as a whole. After launch, I continue to support it with maintenance and new features.",
+        "development_description": "I cover design, development, server setup and launch, and keep supporting the product with maintenance and new features after launch.",
         "ai_products_title": "AI-powered products and automation",
         "ai_products_description": "I integrate AI into your product to build features that help your users and workflows that reduce repetitive work.",
         "agentic_coding_title": "Development with agentic coding",
@@ -56,16 +56,16 @@
         "background_title": "Contact",
         "small_title": "Let's",
         "title": "talk about your project.",
-        "subtitle": "Share your idea and what you need. Let's explore how I can help."
+        "subtitle": "Share your idea and what you need, and I'll get back to you with how I can help."
     },
     "contact_form": {
-        "form_title": "Get in touch",
+        "form_title": "Write to me",
         "name_label": "Name",
         "name_placeholder": "Your name",
         "email_label": "Email address",
         "email_placeholder": "Your email address",
         "message_label": "Message",
-        "message_placeholder": "How can I help?",
+        "message_placeholder": "What are you building, and where do you need help?",
         "name_required_error": "Enter your name.",
         "email_required_error": "Enter your email address.",
         "email_invalid_error": "Enter a valid email address.",
@@ -75,13 +75,14 @@
         "generic_error_message": "Your message could not be sent. Please try again or contact me by email.",
         "success_message": "I've received your message. I'll get back to you as soon as I can.",
         "contact_info_title": "Contact information",
-        "contact_info_subtitle": "Let's talk.",
+        "contact_info_subtitle": "Email",
         "resume_text": "My resume",
         "linkedin_text": "Connect on LinkedIn",
         "instagram_text": "Follow on Instagram",
         "github_text": "Follow on GitHub"
     },
     "navbar": {
+        "cta_button_text": "Start a project",
         "about": "About",
         "works": "Works",
         "process": "Process",
@@ -104,13 +105,13 @@
         "metadata_title": "Projects | Erinç Polat",
         "metadata_description": "Explore Erinç Polat’s projects: React Native mobile apps, Next.js and Gatsby websites, plus IoT, smart lock and camera system integrations.",
         "title": "Projects",
-        "subtitle": "From mobile apps to enterprise integrations, a selection of products and systems I’ve worked on.",
+        "subtitle": "Mobile apps, websites and enterprise integrations I’ve worked on.",
         "contact_title": "Working on a similar product?",
-        "contact_description": "Share your idea and what you need. Let’s explore how I can help.",
-        "contact_cta": "Let’s talk about your project"
+        "contact_description": "Share your idea and what you need, and I’ll get back to you with how I can help.",
+        "contact_cta": "Tell me about your project"
     },
     "footer": {
-        "text": "Let's bring your project to life together!",
+        "text": "Have a project in mind? Write to me.",
         "copyright": "Copyright © {year} - Erinç Polat - All Rights Reserved",
         "cookie_settings": "Cookie settings",
         "privacy": "Privacy policy"
