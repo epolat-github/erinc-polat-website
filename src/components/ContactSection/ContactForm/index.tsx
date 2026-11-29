@@ -6,6 +6,7 @@ import {
     ButtonBase,
     Container,
     Grid2,
+    Link as MuiLink,
     Stack,
     Typography,
 } from "@mui/material";
@@ -367,7 +368,23 @@ const ContactForm = forwardRef<HTMLDivElement>((props, ref) => {
                             <Typography fontWeight="bold">
                                 {t("contact_info_subtitle")}
                             </Typography>
-                            <Typography sx={{ overflowWrap: "anywhere" }}>erinc.polat@gmail.com</Typography>
+                            <MuiLink
+                                href="mailto:erinc.polat@gmail.com"
+                                data-analytics-event="contact_cta_click"
+                                data-analytics-location="contact_email"
+                                sx={{
+                                    alignSelf: "flex-start",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    minHeight: 44,
+                                    color: semanticColors.textPrimary,
+                                    overflowWrap: "anywhere",
+                                    textDecorationColor: "currentColor",
+                                    textUnderlineOffset: "3px",
+                                }}
+                            >
+                                erinc.polat@gmail.com
+                            </MuiLink>
                         </Stack>
 
                         <Grid2 container rowSpacing={spacing.tiny}>
