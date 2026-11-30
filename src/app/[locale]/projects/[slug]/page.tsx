@@ -16,6 +16,7 @@ import AnimatedTextLink from "@/components/AnimatedTextLink";
 import ContactClosing from "@/components/ContactClosing";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import StickyColumn from "@/components/StickyColumn";
 import { projectStructuredData } from "@/utils/structuredData";
 
 const inter = Inter({
@@ -117,13 +118,18 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                     }}
                 >
                     {/* Project details column */}
-                    <Stack
+                    <StickyColumn
                         sx={{
                             zIndex: 1,
                             maxWidth: {
                                 md: "25vw",
                             },
                             // minHeight lets long copy grow instead of overflowing into the closing section.
+                            // Without flex-start the row stretches the column to the gallery's full height,
+                            // pushing the copy below every image and disabling sticky.
+                            alignSelf: {
+                                md: "flex-start",
+                            },
                             minHeight: {
                                 md: "80vh",
                             },
@@ -198,7 +204,7 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                                 </Link>
                             )}
                         </Stack>
-                    </Stack>
+                    </StickyColumn>
 
                     {/* Project assets column */}
                     <ImageGallery key={slug} assetRows={assetRows} />
