@@ -20,7 +20,8 @@ import StickyColumn from "@/components/StickyColumn";
 import { projectStructuredData } from "@/utils/structuredData";
 
 const inter = Inter({
-    subsets: ["latin"],
+    // latin-ext carries Turkish ğ, ş, İ; preloading it avoids a fallback-font flash on TR pages.
+    subsets: ["latin", "latin-ext"],
     weight: "500",
     style: "normal",
 });
@@ -124,12 +125,12 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                             maxWidth: {
                                 md: "25vw",
                             },
-                            // minHeight lets long copy grow instead of overflowing into the closing section.
                             // Without flex-start the row stretches the column to the gallery's full height,
                             // pushing the copy below every image and disabling sticky.
                             alignSelf: {
                                 md: "flex-start",
                             },
+                            // minHeight lets long copy grow instead of overflowing into the closing section.
                             minHeight: {
                                 md: "80vh",
                             },
