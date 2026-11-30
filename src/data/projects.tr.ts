@@ -17,6 +17,7 @@ const projects: Project[] = [
         paragraphs: [
             "FitNLit ile ihtiyaçlarınıza göre hazırlanmış günlük yemek planlarının yanı sıra, fitness programlarını kolayca satın alabilir ve takip edebilirsiniz. Tariflere, doğru porsiyonlara ve makro besin değerlerine erişerek beslenmenizi zahmetsizce yönetebilirsiniz. İlerlemenizi takip etmek için motivasyonunuzu artıran bildirimlerle hedeflerinize odaklanabilirsiniz.",
             "Spor salonunda, antrenmanlarınızı, size rehberlik edecek videolar ve gerçek zamanlı sayaçlarla yapabilirsiniz. Fotoğraflar ve grafiklerle ilerlemenizi görsel olarak takip ederek zaman içinde ne kadar geliştiğinizi görmek daha kolay hale gelir. Bu uygulama, her adımda sizi desteklemek ve motive etmek için tasarlandı, böylece fitness hedeflerinize ulaşmanıza yardımcı olur.",
+            "FitNLit’i React Native, Expo ve TypeScript ile sıfırdan tasarlayıp geliştirdim; uygulama içi satın alma ve bildirimler dahil tüm UI/UX ve mobil geliştirme bendeydi.",
         ],
         assetRows: [
             {
@@ -89,6 +90,66 @@ const projects: Project[] = [
         ],
     },
     {
+        slug: "jourlay",
+        seoDescription: "700'den fazla ilanı olan çok dilli villa kiralama ve rezervasyon platformu Jourlay'i inceleyin: Next.js, Payload CMS, PostgreSQL ve Redis.",
+        title: "Jourlay - Villa Kiralama ve Rezervasyon Platformu",
+        summary:
+            "İlanları aramak, müsaitliği görmek ve kartla ya da taksitle çevrimiçi rezervasyon yapmak için çok dilli bir villa kiralama platformu.",
+        projectUrl: "https://www.jourlay.com",
+        featuredImages: [
+            {
+                url: "/projects/jourlay/jourlay-home.webp",
+                alt: "Villa aramalı Jourlay ana sayfası",
+            },
+        ],
+        tags: ["NextJS", "Payload CMS", "PostgreSQL", "Redis", "Website"],
+        paragraphs: [
+            "Jourlay; Kaş, Kalkan ve Fethiye'deki villa tatilleri için çok dilli bir konaklama ve rezervasyon platformudur. Ziyaretçiler villaları konuma, tarihe ve kişi sayısına göre arayabilir, bütçe ve hizmetlere göre filtreleyebilir ve çevrimiçi rezervasyon yapabilir.",
+            "Jourlay'i uçtan uca tasarlayıp geliştirdim: Next.js arayüzü ve PostgreSQL ile Redis kullanan özel bir Payload CMS altyapısı; dinamik fiyatlandırma, müsaitlik yönetimi ve rezervasyon akışları da buna dahil. Platform 700'den fazla ilanı destekliyor.",
+            "Kredi kartı ve taksitli ödeme akışlarını, müşteri hesaplarını ve rezervasyon sorgulamayı, Cloudflare Images üzerinde çalışan görsel altyapısını ve container tabanlı canlı ortam altyapısını da ben geliştirdim.",
+        ],
+        assetRows: [
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-home.webp",
+                    alt: "Villa aramalı Jourlay ana sayfası",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-search.webp",
+                    alt: "Filtreli Jourlay konaklama arama sonuçları",
+                },
+            },
+            {
+                type: "MULTIPLE",
+                images: [
+                    {
+                        url: "/projects/jourlay/jourlay-mobile-home.webp",
+                        alt: "Jourlay mobil ana sayfa",
+                    },
+                    {
+                        url: "/projects/jourlay/jourlay-mobile-search.webp",
+                        alt: "Jourlay mobil arama sonuçları",
+                    },
+                    {
+                        url: "/projects/jourlay/jourlay-mobile-villa.webp",
+                        alt: "Jourlay mobil villa sayfası",
+                    },
+                ],
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-villa.webp",
+                    alt: "Fotoğraf galerili Jourlay villa detay sayfası",
+                },
+            },
+        ],
+    },
+    {
         slug: "actio",
         seoDescription: "Actio etkinlik yönetimi uygulamasını inceleyin: React Native, QR kod ile çevrimdışı giriş, bildirimler, anketler ve etkinlik paylaşımları.",
         title: "Actio - Etkinlik Yönetimi",
@@ -112,6 +173,7 @@ const projects: Project[] = [
         paragraphs: [
             "Actio, kurumsal etkinlikler için bir etkinlik yönetim sistemidir. Kullanıcılar etkinlikleri görüntüleyebilir, kaydolabilir ve katılabilir; takvim entegrasyonu, hatırlatıcılar ve bildirimler de bulunur.",
             "Kullanıcılar, etkinlik sırasında fotoğraf, belge ve bilgi içeren paylaşımlar yapabilir, etkinlik öncesi, sırasında ve sonrasında anketler ve bilgi formları ile etkileşime girebilir. Sistem, internet olmayan ortamlarda bile etkinlik girişlerini QR kod ile yapmanızı sağlar ve kullanıcıların favori organizatörlerini takip ederek gelecek etkinliklerden haberdar olmalarını sağlar.",
+            "Actio’yu React Native, Expo ve TypeScript ile uçtan uca tasarlayıp geliştirdim; SQLite ile çevrimdışı çalışma, Sentry ve EAS ile izleme ve yayın süreçleri de bu kapsamdaydı. Uygulama 100’den fazla etkinlikte kullanıldı ve 4.000 katılımcıya kadar etkinlikleri destekledi.",
         ],
         assetRows: [
             {
@@ -179,6 +241,7 @@ const projects: Project[] = [
         paragraphs: [
             "Quartiers, evinizi yönetmeniz için geliştirilmiş bir akıllı tesis yönetimi uygulamasıdır. Tesis yönetimine sorun bildirerek destek talebi oluşturabilir veya fotoğraf yükleyebilir, akıllı ev cihazlarınızı senaryolar oluşturarak ve planlayarak kontrol edebilirsiniz. Senaryolar bağlı sensörlerle de tetiklenebilir.",
             "Aylık enerji kullanımınızı detaylı grafiklerle takip edebilir ve temizlikçi veya kuaför gibi hizmet sağlayıcıları uygulama üzerinden kiralayabilirsiniz. Akıllı kilitlerinizi yöneterek geçici veya kalıcı erişim verebilir ve tek bir platformdan birden fazla evi kolayca kontrol edebilirsiniz.",
+            "Quartiers’i uçtan uca tasarlayıp geliştirdim: React Native ve Expo uygulaması, Docker üzerinde çalışan Node.js mikroservisleri, App Store ve Google Play yayınları ve OTA güncellemeleri.",
         ],
         assetRows: [
             {
@@ -233,6 +296,7 @@ const projects: Project[] = [
         paragraphs: [
             "Bu proje, Almanya’daki inşaat sahaları için Dahua ve Instar kameralarını OpenWeather verileriyle entegre eden bir gözetim sistemidir. Thelen Holding bünyesindeki SV Gebäudeautomation ve connect2 ile iş birliği içinde geliştirilen sistem, güvenliği ve operasyonel verimliliği artırır. Kullanıcılar, inşaat alanlarını sisteme ekleyerek beş günlük hava tahminlerini görüntüleyebilir ve çalışma koşullarını buna göre planlayabilirler.",
             "Sistem, günlük hava durumu verilerini kaydederek işçi koşullarının ve şantiye durumunun izlenmesine olanak tanır. Zaman çizelgesi özelliği, geçmiş kamera kayıtlarının görüntülenmesini ve indirilmesini sağlarken, konum bazlı hava durumu verileri Excel formatında dışa aktarılabilir. Ayrıca, gözetim kulelerinden gelen alarm bildirimlerinden oluşturulan kayıtlar takip edilip indirilebilir, böylece güvenlik olaylarının düzgün şekilde belgelenmesi sağlanır.",
+            "Platformu uçtan uca geliştirip yayına aldım. Sistem hâlâ 50’den fazla lokasyonda, 200 kamerayla kullanılıyor.",
         ],
         assetRows: [
             {
@@ -289,6 +353,7 @@ const projects: Project[] = [
         paragraphs: [
             "Bu sistem, PlanRadar’ın bina sorun bildirim platformunu EVVA’nın akıllı kilitleriyle entegre ederek, sorunların ve atanan personelin gerçek zamanlı takibini sağlar. Erişim izinleri, özel kapı yapılandırmasına göre dinamik olarak verilir ve yalnızca yetkili teknisyenlerin belirlenen alanlara girişine izin verilir. Sorun çözüldüğünde erişim otomatik olarak iptal edilir.",
             "Teknisyenler, kapıları telefon veya RFID çipi kullanarak açabilir, bu da güvenliği ve verimliliği artırır. SV Gebäudeautomation, EVVA GmbH ve PlanRadar ile iş birliği içinde geliştirilen sistem, kullanım kredilerini yönetmek için Stripe destekli çevrimiçi ödeme entegrasyonuna sahiptir.",
+            "Bu sistem, SV Gebäudeautomation için React, Node.js, MongoDB ve EVVA AirKey ile tasarlayıp teslim ettiğim erişim yönetimi platformlarından biridir. Bu platformlar birlikte 3.000’den fazla kullanıcıyı ve 300 bağlı kilidi destekliyor. Bu süreçte 3 ila 10 kişilik ekiplere liderlik ettim; sunucu kurulumu, yayın süreçleri ve canlı ortam operasyonları da bendeydi.",
         ],
         assetRows: [
             {

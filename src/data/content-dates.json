@@ -1,30 +1,34 @@
 {
   "": {
-    "hash": "2d97c6b0bec079cf",
+    "hash": "cb0b984ae94e6baf",
     "updatedAt": "2026-11-30"
   },
   "/projects": {
-    "hash": "71373b72fb81e6a2",
+    "hash": "20313f789b408413",
     "updatedAt": "2026-11-30"
   },
   "/projects/fitnlit": {
-    "hash": "6195f019ffc1d09f",
+    "hash": "2aacaef1b8de57cb",
+    "updatedAt": "2026-11-30"
+  },
+  "/projects/jourlay": {
+    "hash": "108b05b05a381f38",
     "updatedAt": "2026-11-30"
   },
   "/projects/actio": {
-    "hash": "edb6de36f459730b",
+    "hash": "27b8ea23c71bc19e",
     "updatedAt": "2026-11-30"
   },
   "/projects/quartiers": {
-    "hash": "acc6e863f33f3819",
+    "hash": "b445e8aecd958220",
     "updatedAt": "2026-11-30"
   },
   "/projects/construction-surveillance": {
-    "hash": "27acf82c7afbcf11",
+    "hash": "89870ddafadd28da",
     "updatedAt": "2026-11-30"
   },
   "/projects/building-deficiency-management": {
-    "hash": "9e5c1388d1db575e",
+    "hash": "49175325eefab7ee",
     "updatedAt": "2026-11-30"
   },
   "/projects/zeynep-dikdus-website": {

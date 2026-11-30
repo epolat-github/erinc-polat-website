@@ -17,6 +17,7 @@ const projects: Project[] = [
         paragraphs: [
             "With FitNLit, you can easily purchase and follow fitness programs, along with daily meal plans tailored to your needs. Access recipes, correct portion sizes, and macro breakdowns to manage your nutrition effortlessly. Stay motivated with push notifications to keep you on track.",
             "At the gym, use helpful videos and real-time timers to guide your workouts. Track your progress visually through photos and graphs, making it easier to see your improvements over time. This app is designed to support and motivate you at every step, helping you achieve your fitness goals.",
+            "I designed and developed FitNLit from the ground up with React Native, Expo and TypeScript, owning the complete UI/UX and the mobile implementation, including in-app purchases and push notifications.",
         ],
         assetRows: [
             {
@@ -89,6 +90,66 @@ const projects: Project[] = [
         ],
     },
     {
+        slug: "jourlay",
+        seoDescription: "Explore Jourlay, a multilingual villa rental and booking platform with 700+ listings, built with Next.js, Payload CMS, PostgreSQL and Redis.",
+        title: "Jourlay - Villa Rental and Booking Platform",
+        summary:
+            "A multilingual villa rental platform for searching listings, checking availability and booking online with card or installment payments.",
+        projectUrl: "https://www.jourlay.com",
+        featuredImages: [
+            {
+                url: "/projects/jourlay/jourlay-home.webp",
+                alt: "Jourlay home page with villa search",
+            },
+        ],
+        tags: ["NextJS", "Payload CMS", "PostgreSQL", "Redis", "Website"],
+        paragraphs: [
+            "Jourlay is a multilingual accommodation and booking platform for villa holidays in Kaş, Kalkan and Fethiye. Visitors can search villas by location, dates and number of guests, filter by budget and services, and book online.",
+            "I designed and built Jourlay end to end: a Next.js frontend and a custom Payload CMS backend with PostgreSQL and Redis, including dynamic pricing, availability management and reservation flows. The platform supports more than 700 listings.",
+            "I also implemented the credit card and installment payment workflows, customer accounts and reservation lookup, a media pipeline on Cloudflare Images, and the containerized production infrastructure.",
+        ],
+        assetRows: [
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-home.webp",
+                    alt: "Jourlay home page with villa search",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-search.webp",
+                    alt: "Jourlay accommodation search results with filters",
+                },
+            },
+            {
+                type: "MULTIPLE",
+                images: [
+                    {
+                        url: "/projects/jourlay/jourlay-mobile-home.webp",
+                        alt: "Jourlay mobile home page",
+                    },
+                    {
+                        url: "/projects/jourlay/jourlay-mobile-search.webp",
+                        alt: "Jourlay mobile search results",
+                    },
+                    {
+                        url: "/projects/jourlay/jourlay-mobile-villa.webp",
+                        alt: "Jourlay mobile villa page",
+                    },
+                ],
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-villa.webp",
+                    alt: "Jourlay villa detail page with photo gallery",
+                },
+            },
+        ],
+    },
+    {
         slug: "actio",
         seoDescription: "Explore the Actio event management app: React Native development with offline QR check-in, notifications, surveys, and event sharing.",
         title: "Actio - Event Management",
@@ -112,6 +173,7 @@ const projects: Project[] = [
         paragraphs: [
             "Actio is an event management system for corporate events. Users can browse events, register and attend, with calendar integration, reminders and notifications.",
             "Users can share posts with photos, documents, and information during the event and engage with surveys and information forms before, during, and after the event. The system also allows for event check-ins via QR code, even in offline settings, and lets users follow their favorite organizers to stay updated on upcoming events.",
+            "I designed and developed Actio end to end with React Native, Expo and TypeScript, including offline support with SQLite and monitoring and releases with Sentry and EAS. The app has been used at more than 100 events, including events with up to 4,000 attendees.",
         ],
         assetRows: [
             {
@@ -179,6 +241,7 @@ const projects: Project[] = [
         paragraphs: [
             "Quartiers is a smart facility management app for managing your home. You can report issues to facility management by opening tickets or uploading photos, and control your smart home devices by creating and scheduling scenarios. Scenarios can also be triggered by connected sensors.",
             "Track your monthly energy usage with detailed graphs and hire service providers like cleaners or hairstylists through the app. Manage your smart locks by granting temporary or permanent access and control multiple homes with ease, all from a single platform.",
+            "I designed and developed Quartiers end to end: the React Native and Expo app, its Node.js microservices running in Docker, App Store and Google Play submissions, and over-the-air updates.",
         ],
         assetRows: [
             {
@@ -233,6 +296,7 @@ const projects: Project[] = [
         paragraphs: [
             "This project is a surveillance system that integrates Dahua and Instar cameras with OpenWeather data for construction sites in Germany. Developed in collaboration with SV Gebäudeautomation and connect2 under Thelen Holding, the system enhances security and operational efficiency. Users can add construction locations to view five-day weather forecasts and plan work conditions accordingly.",
             "The system stores daily weather snapshots, allowing monitoring of worker conditions and site status. The timeline feature enables viewing and downloading past camera footage, while location-based weather data can be exported in Excel format. Additionally, tickets generated from surveillance tower alarms can be tracked and downloaded, ensuring proper documentation of security incidents.",
+            "I built and deployed the platform end to end. It is still in production at more than 50 locations with 200 cameras.",
         ],
         assetRows: [
             {
@@ -289,6 +353,7 @@ const projects: Project[] = [
         paragraphs: [
             "This system integrates PlanRadar’s building issue reporting platform with EVVA’s smart locks, allowing real-time tracking of issues and assigned personnel. Access permissions are dynamically granted based on a custom door configuration, ensuring only authorized technicians can enter designated areas. Once the issue is resolved, access is automatically revoked.",
             "Technicians can unlock doors using a phone or RFID chip, enhancing security and efficiency. Developed with SV Gebäudeautomation, EVVA GmbH, and PlanRadar, the system includes a Stripe-powered online payment integration for managing usage credits.",
+            "This system is one of several access-management platforms I architected and delivered for SV Gebäudeautomation with React, Node.js, MongoDB and EVVA AirKey. Together they support more than 3,000 users and 300 connected locks. Across this work, I led teams of 3 to 10 people and handled server setup, deployment pipelines and production operations.",
         ],
         assetRows: [
             {
