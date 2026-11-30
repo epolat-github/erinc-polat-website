@@ -51,7 +51,7 @@ const SingleImageRow: React.FC<SingleImageRowType> = (props) => {
                     <Image
                         src={imageUrl}
                         data-project-image-url={imageUrl}
-                        quality={50}
+                        quality={90}
                         alt={alt}
                         fill
                         sizes={getProjectImageSizes(imageUrl)}

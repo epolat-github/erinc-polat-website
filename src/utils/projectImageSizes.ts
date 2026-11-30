@@ -28,11 +28,14 @@ export function getProjectImageSizes(imageUrl: string, columns = 1, multiple = f
     ].join(", ");
 }
 
+/** Fullscreen viewer width cap; the dialog paper uses the same value. */
+export const MODAL_MAX_WIDTH = 1600;
+
 export function getModalImageSizes(imageUrl: string, controlsHeight = 0): string {
     const ratio = getProjectImageRatio(imageUrl);
     return ratio
-        ? `min(900px, calc(100vw - 64px), calc(${90 * ratio}vh - ${controlsHeight * ratio}px), calc(${100 * ratio}dvh - ${(64 + controlsHeight) * ratio}px))`
-        : "(min-width: 964px) 900px, calc(100vw - 64px)";
+        ? `min(${MODAL_MAX_WIDTH}px, calc(100vw - 64px), calc(${90 * ratio}vh - ${controlsHeight * ratio}px), calc(${100 * ratio}dvh - ${(64 + controlsHeight) * ratio}px))`
+        : `(min-width: ${MODAL_MAX_WIDTH + 64}px) ${MODAL_MAX_WIDTH}px, calc(100vw - 64px)`;
 }
 
 /** Reuse the exact already-decoded resource, rather than requesting another thumbnail. */

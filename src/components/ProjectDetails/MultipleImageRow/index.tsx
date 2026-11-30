@@ -70,7 +70,7 @@ const MultipleImageRow: React.FC<MultipleImageRowType> = (props) => {
                                 src={image.url}
                                 data-project-image-url={image.url}
                                 alt={image.alt}
-                                quality={50}
+                                quality={90}
                                 fill
                                 sizes={getProjectImageSizes(image.url, images.length, true)}
                                 style={{

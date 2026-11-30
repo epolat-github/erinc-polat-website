@@ -15,7 +15,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import spacing from "@/utils/spacing";
 import { useState } from "react";
-import { getModalImageSizes } from "@/utils/projectImageSizes";
+import { getModalImageSizes, MODAL_MAX_WIDTH } from "@/utils/projectImageSizes";
 
 const navigationButtonSx = {
     color: "white",
@@ -109,9 +109,12 @@ const FullScreenImageModal: React.FC<FullScreenImageModalType> = (props) => {
                 }
             }}
             fullWidth
-            maxWidth="md"
+            // Wider than any gallery slot so opening an image actually enlarges it (MODAL_MAX_WIDTH).
+            maxWidth={false}
             PaperProps={{
                 sx: {
+                    width: `min(${MODAL_MAX_WIDTH}px, calc(100vw - 64px))`,
+                    maxWidth: "none",
                     backgroundColor: "transparent",
                     boxShadow: "none",
                 },
