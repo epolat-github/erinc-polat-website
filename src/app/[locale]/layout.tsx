@@ -14,6 +14,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { siteUrl } from "@/utils/seo";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import ConsentBanner from "@/components/ConsentBanner";
+import SmoothAnchorScroll from "@/components/SmoothAnchorScroll";
 import Script from "next/script";
 import { consentDefaultScript } from "@/utils/consent";
 
@@ -66,6 +67,7 @@ const RootLayout = async ({
                 )}
                 <NextIntlClientProvider messages={messages}>
                     <AnalyticsTracker />
+                    <SmoothAnchorScroll />
                     <AppRouterCacheProvider>
                         <ThemeProvider theme={theme}>
                             <CssBaseline />

@@ -1,6 +1,5 @@
-html {
-    scroll-behavior: smooth;
-}
+/* No `scroll-behavior: smooth` on <html>: it would also animate Next.js's scroll reset on page
+   changes and the browser's scroll restore on Back. In-page anchors glide via SmoothAnchorScroll. */
 
 .scale-on-hover {
     transition: transform 0.3s ease-in-out;
@@ -11,10 +10,6 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     .scale-on-hover {
         transition: none;
     }

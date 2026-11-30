@@ -23,6 +23,7 @@ import spacing from "@/utils/spacing";
 import Image from "next/image";
 import logo from "../../../public/logo.webp";
 import { Link, usePathname } from "@/i18n/routing";
+import { glideToTop } from "@/utils/scroll";
 import { useTranslations } from "next-intl";
 import LanguageSelector from "../LanguageSelector";
 import colors from "@/utils/colors";
@@ -88,12 +89,7 @@ const Navbar = () => {
         if (pathname === "/" && event.button === 0 && !event.metaKey
             && !event.ctrlKey && !event.shiftKey && !event.altKey) {
             event.preventDefault();
-            window.scroll({
-                top: 0,
-                left: 0,
-                // Let global CSS honor the user's reduced-motion preference.
-                behavior: "auto",
-            });
+            glideToTop();
         }
     };
 
