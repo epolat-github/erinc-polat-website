@@ -101,7 +101,8 @@
         "switch_to_english": "Switch to English",
         "project_image": "Project image",
         "play_video": "Play video: {label}",
-        "pause_video": "Pause video: {label}"
+        "pause_video": "Pause video: {label}",
+        "fullscreen_video": "Watch full screen: {label}"
     },
     "projects": {
         "metadata_title": "Projects | Erinç Polat",
