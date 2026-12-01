@@ -118,6 +118,13 @@ const projects: Project[] = [
             "I also implemented the credit card and installment payment workflows, customer accounts and reservation lookup, a media pipeline on Cloudflare Images, and the containerized production infrastructure.",
         ],
         assetRows: [
+            {
+                type: "VIDEO",
+                video: {
+                    url: "/projects/jourlay/jourlay-showcase.mp4",
+                    poster: "/projects/jourlay/jourlay-showcase-poster.webp",
+                    label: "Jourlay walkthrough: villa search sorted by price, the Villa Nova page with its availability calendar and map, picking dates, the reservation form and the About page",
+                },
             },
             {
                 type: "SINGLE",

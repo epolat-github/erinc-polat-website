@@ -99,7 +99,9 @@
         "close_image": "Görseli kapatın",
         "switch_to_turkish": "Türkçeye geçin",
         "switch_to_english": "İngilizceye geçin",
-        "project_image": "Proje görseli"
+        "project_image": "Proje görseli",
+        "play_video": "Videoyu oynat: {label}",
+        "pause_video": "Videoyu duraklat: {label}"
     },
     "projects": {
         "metadata_title": "Projeler | Erinç Polat",

@@ -3,8 +3,17 @@ export interface AssetImage {
     alt: string;
 }
 
+export interface AssetVideo {
+    /** MP4 (H.264) under public/, e.g. "/projects/jourlay/jourlay-showcase.mp4". */
+    url: string;
+    /** Still image shown before the video plays. */
+    poster: string;
+    /** Accessible label describing what the video shows. */
+    label: string;
+}
+
 interface AssetRowBase {
-    type: "SINGLE" | "MULTIPLE";
+    type: "SINGLE" | "MULTIPLE" | "VIDEO";
 }
 
 interface AssetRowSingle extends AssetRowBase {
@@ -17,7 +26,12 @@ interface AssetRowMultiple extends AssetRowBase {
     images: AssetImage[];
 }
 
-export type AssetRow = AssetRowSingle | AssetRowMultiple;
+interface AssetRowVideo extends AssetRowBase {
+    type: "VIDEO";
+    video: AssetVideo;
+}
+
+export type AssetRow = AssetRowSingle | AssetRowMultiple | AssetRowVideo;
 
 export interface Project {
     slug: string;

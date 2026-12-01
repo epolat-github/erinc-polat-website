@@ -118,6 +118,13 @@ const projects: Project[] = [
             "Kredi kartı ve taksitli ödeme akışlarını, müşteri hesaplarını ve rezervasyon sorgulamayı, Cloudflare Images üzerinde çalışan görsel altyapısını ve container tabanlı canlı ortam altyapısını da ben geliştirdim.",
         ],
         assetRows: [
+            {
+                type: "VIDEO",
+                video: {
+                    url: "/projects/jourlay/jourlay-showcase.mp4",
+                    poster: "/projects/jourlay/jourlay-showcase-poster.webp",
+                    label: "Jourlay tanıtım videosu: fiyata göre sıralanan villa araması, müsaitlik takvimi ve haritasıyla Villa Nova sayfası, tarih seçimi, rezervasyon formu ve Hakkımızda sayfası",
+                },
             },
             {
                 type: "SINGLE",
