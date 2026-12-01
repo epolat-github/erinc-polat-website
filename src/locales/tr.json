@@ -5,24 +5,24 @@
     },
     "welcome_section": {
         "top_text": "Merhaba, ben",
-        "title": "Yazılım Geliştirici.",
-        "description": "Web ve mobil ürünler tasarlıyor, geliştiriyor ve yayına alıyorum.",
+        "title": "Freelance Yazılım Geliştirici.",
+        "description": "Web ve mobil ürünleri tasarlıyor, geliştiriyor, yayına alıyor ve yayından sonra da destek olmaya devam ediyorum.",
         "websites_text": "İhtiyaçlarınıza özel web siteleri",
         "mobile_text": "iOS ve Android için mobil uygulamalar",
         "backend_text": "Backend geliştirme ve sistem entegrasyonları",
-        "cta_button_text": "İletişime geçin",
+        "cta_button_text": "Projenizi anlatın",
         "secondary_button_text": "Hakkımda",
         "fitnlit_alt": "FitNLit uygulamasının ekran görüntüsü",
         "actio_alt": "Actio uygulamasının ekran görüntüsü",
-        "ihrhaus_alt": "IhrHaus web sitesinin ekran görüntüsü",
-        "zeynep_alt": "Zeynep Dikdüş web sitesinin ekran görüntüsü"
+        "ihrhaus_alt": "Akıllı kilit erişim portalının ekran görüntüsü",
+        "jourlay_alt": "Jourlay villa kiralama sitesinin ekran görüntüsü"
     },
     "who_am_i_section": {
         "title": "Fikrinizden çalışan ürüne.",
         "title_emphasis": "İşinizin ihtiyaçlarına göre.",
-        "introduction": "İş hedeflerinize uygun web ve mobil ürünler tasarlıyor, geliştiriyor ve yayına alıyorum. Yeni ürün geliştirmeden mevcut platformların iyileştirilmesine kadar kullanıcı ihtiyaçlarını, teknik gereksinimleri ve mevcut sistemlerinizle entegrasyonu birlikte ele alıyorum.",
+        "introduction": "İş hedeflerinize uygun web ve mobil ürünler tasarlıyor, geliştiriyor ve yayına alıyorum. Yeni ürünler geliştiriyor, mevcut platformları iyileştiriyorum; bunu yaparken kullanıcı ihtiyaçlarını, teknik gereksinimleri ve mevcut sistemlerinizi birlikte ele alıyorum.",
         "development_title": "Uçtan uca geliştirme",
-        "development_description": "Tasarımdan uygulamaya, sunucu altyapısından yayına kadar ürününüzü bir bütün olarak ele alıyorum. Yayından sonra da bakım ve yeni özelliklerle destek oluyorum.",
+        "development_description": "Tasarım, geliştirme, sunucu kurulumu ve yayını üstleniyor; yayından sonra da bakım ve yeni özelliklerle destek oluyorum.",
         "ai_products_title": "AI destekli ürünler ve otomasyonlar",
         "ai_products_description": "Yapay zekâyı ürününüze entegre ederek kullanıcıların işini kolaylaştıran özellikler ve tekrarlayan işleri azaltan akışlar geliştiriyorum.",
         "agentic_coding_title": "Agentic coding ile geliştirme",
@@ -45,8 +45,8 @@
         "improvement_card_alt": "Farklı teknolojilerin logoları"
     },
     "my_works_section": {
-        "title": "Yaratıcı İşler & Projeler",
-        "description": "İşte üzerinde çalıştığım projelerden bazıları",
+        "title": "Seçili Projeler",
+        "description": "İşte üzerinde çalıştığım projelerden bazıları.",
         "cta_button_text": "Tüm projeleri inceleyin"
     },
     "my_work_card": {
@@ -56,16 +56,16 @@
         "background_title": "İletişim",
         "small_title": "Birlikte",
         "title": "Projeniz hakkında konuşalım.",
-        "subtitle": "Fikrinizi ve ihtiyaçlarınızı paylaşın. Nasıl yardımcı olabileceğimi birlikte değerlendirelim."
+        "subtitle": "Fikrinizi ve ihtiyaçlarınızı paylaşın, size nasıl yardımcı olabileceğimi anlatayım."
     },
     "contact_form": {
-        "form_title": "İletişime geçin",
+        "form_title": "Bana yazın",
         "name_label": "İsim",
         "name_placeholder": "İsminiz",
         "email_label": "E-posta adresi",
         "email_placeholder": "E-posta adresiniz",
         "message_label": "Mesaj",
-        "message_placeholder": "Nasıl yardımcı olabilirim?",
+        "message_placeholder": "Ne geliştiriyorsunuz, hangi konuda desteğe ihtiyacınız var?",
         "name_required_error": "İsminizi girin.",
         "email_required_error": "E-posta adresinizi girin.",
         "email_invalid_error": "Geçerli bir e-posta adresi girin.",
@@ -75,13 +75,14 @@
         "generic_error_message": "Mesajınız gönderilemedi. Lütfen tekrar deneyin veya benimle e-posta yoluyla iletişime geçin.",
         "success_message": "Mesajınızı aldım. En kısa sürede size dönüş yapacağım.",
         "contact_info_title": "İletişim bilgileri",
-        "contact_info_subtitle": "Birlikte konuşalım.",
+        "contact_info_subtitle": "E-posta",
         "resume_text": "Özgeçmişim",
         "linkedin_text": "LinkedIn'de bağlantı kurun",
         "instagram_text": "Instagram'da takip edin",
         "github_text": "GitHub'da takip edin"
     },
     "navbar": {
+        "cta_button_text": "Projenizi anlatın",
         "about": "Hakkımda",
         "works": "Projeler",
         "process": "Süreç",
@@ -98,22 +99,108 @@
         "close_image": "Görseli kapatın",
         "switch_to_turkish": "Türkçeye geçin",
         "switch_to_english": "İngilizceye geçin",
-        "project_image": "Proje görseli"
+        "project_image": "Proje görseli",
+        "play_video": "Videoyu oynat: {label}",
+        "pause_video": "Videoyu duraklat: {label}",
+        "fullscreen_video": "Tam ekran izle: {label}"
     },
     "projects": {
         "metadata_title": "Projeler | Erinç Polat",
-        "metadata_description": "Erinç Polat’ın mobil uygulama, web sitesi ve sistem entegrasyonu projelerini inceleyin.",
+        "metadata_description": "Erinç Polat’ın projelerini inceleyin: React Native mobil uygulamalar, Next.js ve Gatsby web siteleri, IoT, akıllı kilit ve kamera sistemi entegrasyonları.",
         "title": "Projeler",
-        "subtitle": "Mobil uygulamalardan kurumsal entegrasyonlara, üzerinde çalıştığım ürünler ve sistemlerden bir seçki.",
-        "contact_title": "Benzer bir ürün üzerinde mi çalışıyorsunuz?",
-        "contact_description": "Fikrinizi ve ihtiyaçlarınızı paylaşın. Nasıl yardımcı olabileceğimi birlikte değerlendirelim.",
-        "contact_cta": "Projenizi konuşalım"
+        "subtitle": "Üzerinde çalıştığım mobil uygulamalar, web siteleri ve kurumsal entegrasyonlar."
     },
     "footer": {
-        "text": "Gelin beraber projenizi hayata geçirelim!",
-        "copyright": "Copyright © {year} - Erinç Polat - Tüm Hakları Saklıdır"
+        "text": "Aklınızda bir proje mi var? Bana yazın.",
+        "copyright": "Copyright © {year} - Erinç Polat - Tüm Hakları Saklıdır",
+        "cookie_settings": "Çerez ayarları",
+        "privacy": "Gizlilik politikası"
     },
     "project_details": {
-        "visit_project": "Proje sitesine gidin"
+        "visit_project": "Proje sitesine gidin",
+        "back_to_projects": "Tüm projeler",
+        "next_project": "Sonraki proje: {title}"
+    },
+    "consent_banner": {
+        "label": "Çerez tercihi",
+        "message": "Sitenin nasıl kullanıldığını anlamak için Google Analytics çerezleri kullanıyorum. Bu çerezler yalnızca kabul ederseniz kaydedilir. <link>Gizlilik politikası</link>",
+        "accept": "Kabul et",
+        "reject": "Reddet"
+    },
+    "privacy": {
+        "metadata_title": "Gizlilik Politikası | Erinç Polat",
+        "metadata_description": "erincpolat.com'da hangi kişisel verilerin neden işlendiği, analitik çerezler, veri aktarımları ve KVKK ile GDPR kapsamındaki haklarınız.",
+        "title": "Gizlilik Politikası",
+        "updated": "Son güncelleme: 29 Kasım 2026",
+        "intro": "Bu metin, erincpolat.com'u ziyaret ettiğinizde ve iletişim formunu kullandığınızda hangi kişisel verilerin, hangi amaçla ve nasıl işlendiğini açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni olarak ve uygulanabildiği ölçüde AB Genel Veri Koruma Tüzüğü (GDPR) kapsamında hazırlanmıştır.",
+        "sections": [
+            {
+                "title": "Veri sorumlusu",
+                "paragraphs": [
+                    "Bu site Erinç Polat tarafından işletilir. Aşağıda açıklanan kişisel verilerin veri sorumlusu Erinç Polat'tır."
+                ]
+            },
+            {
+                "title": "İletişim formu",
+                "paragraphs": [
+                    "İletişim formunu gönderdiğinizde adınız, e-posta adresiniz ve mesajınız işlenir. Bu veriler yalnızca mesajınızı yanıtlamak ve olası bir iş birliğini görüşmek için kullanılır.",
+                    "Hukuki sebep, talebiniz üzerine bir sözleşmenin kurulmasıyla doğrudan ilgili olması ve mesajınıza yanıt vermedeki meşru menfaattir (KVKK m. 5/2-c ve 5/2-f; GDPR m. 6/1-b ve 6/1-f).",
+                    "Form içeriği Resend e-posta hizmeti aracılığıyla Erinç Polat'ın e-posta kutusuna iletilir; sitede ayrı bir veritabanında saklanmaz. Yazışmalar, amacın gerektirdiği süre boyunca saklanır."
+                ]
+            },
+            {
+                "title": "Analitik çerezler",
+                "paragraphs": [
+                    "Sitenin nasıl kullanıldığını anlamak için Google Analytics 4 kullanılır. Google Analytics çerezleri (_ga, _ga_*) yalnızca çerez panelinde \"Kabul et\"i seçerseniz kaydedilir.",
+                    "Onay verirseniz ziyaret edilen sayfalar, tıklanan proje ve iletişim bağlantıları, formun başarıyla gönderilip gönderilmediği, cihaz ve tarayıcı bilgileri ile yaklaşık konum gibi veriler Google'a iletilir. Form alanlarının içeriği hiçbir zaman analitiğe gönderilmez.",
+                    "Onay vermezseniz Google Consent Mode nedeniyle çerez kaydedilmeden, sizi tanımlamayan sınırlı ölçüm sinyalleri gönderilebilir.",
+                    "Analitik çerezlerin hukuki sebebi açık rızanızdır (KVKK m. 5/1; GDPR m. 6/1-a). Rızanızı dilediğiniz zaman sayfanın altındaki \"Çerez ayarları\" bağlantısından geri alabilirsiniz."
+                ]
+            },
+            {
+                "title": "Tarayıcınızda saklanan tercih",
+                "paragraphs": [
+                    "Çerez tercihiniz, paneli her ziyarette tekrar göstermemek için tarayıcınızın yerel depolamasında (localStorage, \"analytics_consent\" anahtarıyla) saklanır. Bu kayıt yalnızca tercihinizi içerir ve sunucuya gönderilmez."
+                ]
+            },
+            {
+                "title": "Barındırma",
+                "paragraphs": [
+                    "Site Vercel üzerinde barındırılır. Sayfaları sunabilmek ve güvenliği sağlamak için IP adresi, tarayıcı bilgisi ve istek zamanı gibi teknik veriler Vercel'in sunucu kayıtlarında işlenebilir. Hukuki sebep, sitenin güvenli şekilde çalışmasındaki meşru menfaattir (KVKK m. 5/2-f; GDPR m. 6/1-f)."
+                ]
+            },
+            {
+                "title": "Yurt dışına aktarım",
+                "paragraphs": [
+                    "Google, Resend ve Vercel hizmetleri verileri Türkiye ve Avrupa Birliği dışında, özellikle Amerika Birleşik Devletleri'nde bulunan sunucularda işleyebilir. Analitik verilerinin aktarımı açık rızanıza dayanır."
+                ]
+            },
+            {
+                "title": "Haklarınız",
+                "paragraphs": [
+                    "KVKK m. 11 ve uygulanabildiği ölçüde GDPR kapsamında şu haklara sahipsiniz:"
+                ],
+                "items": [
+                    "Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse bilgi talep etme",
+                    "İşleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme",
+                    "Verilerin aktarıldığı üçüncü kişileri öğrenme",
+                    "Eksik veya yanlış işlenmiş verilerin düzeltilmesini ve verilerin silinmesini isteme",
+                    "İşlemeye itiraz etme ve verdiğiniz rızayı geri alma",
+                    "Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme",
+                    "Kişisel Verileri Koruma Kurumu'na veya yetkili veri koruma otoritesine şikâyette bulunma"
+                ]
+            },
+            {
+                "title": "Değişiklikler",
+                "paragraphs": [
+                    "Bu metin, sitede veya kullanılan hizmetlerde değişiklik olduğunda güncellenir. Güncel sürüm her zaman bu sayfada yer alır."
+                ]
+            }
+        ],
+        "contact_line": "Sorularınız ve başvurularınız için: <email>erinc.polat@gmail.com</email>"
+    },
+    "structured_data": {
+        "job_title": "Freelance Yazılım Geliştirici",
+        "breadcrumb_home": "Ana sayfa"
     }
 }

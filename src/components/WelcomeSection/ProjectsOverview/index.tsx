@@ -115,12 +115,12 @@ const ProjectsOverview = () => {
                     style={{ position: "relative" }}
                     delay={0.3}
                     floatDuration={10}
-                    src="/welcomeSectionAssets/zeynepdikdus.webp"
+                    src="/welcomeSectionAssets/jourlay.webp"
                     width={1282}
                     height={857}
                     imageStyle={{ width: "100%", height: "auto" }}
                     sizes="(max-width: 381px) calc(100vw - 32px), 350px"
-                    alt={t("zeynep_alt")}
+                    alt={t("jourlay_alt")}
                 />
             </Box>
         </Stack>

@@ -13,6 +13,10 @@ import { getMessages } from "next-intl/server";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { siteUrl } from "@/utils/seo";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import ConsentBanner from "@/components/ConsentBanner";
+import SmoothAnchorScroll from "@/components/SmoothAnchorScroll";
+import Script from "next/script";
+import { consentDefaultScript } from "@/utils/consent";
 
 export const viewport: Viewport = {
     width: "device-width",
@@ -21,25 +25,14 @@ export const viewport: Viewport = {
     themeColor: colors.background,
 };
 
+// Fallback only: every indexable page sets its own localized title and description.
 export const metadata: Metadata = {
-    title: "Erinç Polat, Freelance Software Developer",
-    description:
-        "Hello, I'm Erinç Polat. I build websites and mobile applications with special designs. You can find detailed information in my website.",
-    keywords: [
-        "Erinç",
-        "Tuna",
-        "Polat",
-        "Erinç Tuna Polat",
-        "mobile",
-        "application",
-        "development",
-        "website",
-        "engineer",
-        "software",
-        "developer",
-    ],
+    title: "Erinç Polat",
     metadataBase: new URL(siteUrl),
 };
+
+// Only the live Vercel production deployment reports to GA; localhost and previews stay out of the data.
+const analyticsEnabled = process.env.VERCEL_ENV === "production";
 
 const RootLayout = async ({
     children,
@@ -63,14 +56,24 @@ const RootLayout = async ({
                     background: colors.background,
                 }}
             >
-                <GoogleAnalytics gaId="G-JTWXYNF41H" />
+                {analyticsEnabled && (
+                    <>
+                        {/* Consent Mode default must run before the Google tag's config call. */}
+                        <Script id="consent-default" strategy="beforeInteractive">
+                            {consentDefaultScript}
+                        </Script>
+                        <GoogleAnalytics gaId="G-JTWXYNF41H" />
+                    </>
+                )}
                 <NextIntlClientProvider messages={messages}>
                     <AnalyticsTracker />
+                    <SmoothAnchorScroll />
                     <AppRouterCacheProvider>
                         <ThemeProvider theme={theme}>
                             <CssBaseline />
                             <Navbar />
                             {children}
+                            <ConsentBanner />
                         </ThemeProvider>
                     </AppRouterCacheProvider>
                 </NextIntlClientProvider>

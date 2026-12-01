@@ -1,0 +1,46 @@
+{
+  "": {
+    "hash": "79955ce1324e74df",
+    "updatedAt": "2026-12-01"
+  },
+  "/projects": {
+    "hash": "7cb0406b87a87f11",
+    "updatedAt": "2026-12-01"
+  },
+  "/projects/fitnlit": {
+    "hash": "901734115db891d9",
+    "updatedAt": "2026-11-30"
+  },
+  "/projects/jourlay": {
+    "hash": "ec69f4211ca83b92",
+    "updatedAt": "2026-12-01"
+  },
+  "/projects/actio": {
+    "hash": "329db2db3e36c8e1",
+    "updatedAt": "2026-11-30"
+  },
+  "/projects/quartiers": {
+    "hash": "deaae92b6dea82ec",
+    "updatedAt": "2026-11-30"
+  },
+  "/projects/construction-surveillance": {
+    "hash": "1e0b8cbb2bffd30c",
+    "updatedAt": "2026-11-30"
+  },
+  "/projects/building-deficiency-management": {
+    "hash": "9e1caba8e642e283",
+    "updatedAt": "2026-11-30"
+  },
+  "/projects/zeynep-dikdus-website": {
+    "hash": "a5d453000167f6c2",
+    "updatedAt": "2026-11-30"
+  },
+  "/projects/atolye-ankara-website": {
+    "hash": "12805af8b51009f7",
+    "updatedAt": "2026-11-30"
+  },
+  "/privacy": {
+    "hash": "109777ec157ba403",
+    "updatedAt": "2026-11-30"
+  }
+}

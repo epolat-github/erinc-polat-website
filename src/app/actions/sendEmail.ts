@@ -6,8 +6,13 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const MIN_FILL_TIME_MS = 3000;
+// erincpolat.com is a verified Resend domain; any local part on it can send.
+const SENDER = "Erinç Polat Website <contact@erincpolat.com>";
+const RECIPIENT = "erinc.polat@gmail.com";
+
 type SendEmailResult =
-    | { data: { id: string }; error?: never }
+    | { data: { id: string; filtered?: true }; error?: never }
     | { error: { name: "validation_error" | "delivery_error" }; data?: never };
 
 export const sendEmail = async (
@@ -16,6 +21,18 @@ export const sendEmail = async (
     const name = formData.get("name");
     const email = formData.get("email");
     const message = formData.get("message");
+    const honeypot = formData.get("website");
+    const elapsedMs = Number(formData.get("elapsed_ms"));
+
+    // Likely bot: honeypot filled, or sent faster than a person can type (missing value included).
+    // Answer like a success so bots get no signal; the client skips generate_lead for these.
+    if (
+        (typeof honeypot === "string" && honeypot.trim() !== "") ||
+        !Number.isFinite(elapsedMs) ||
+        elapsedMs < MIN_FILL_TIME_MS
+    ) {
+        return { data: { id: "", filtered: true } };
+    }
 
     if (
         typeof name !== "string" || !name.trim() ||
@@ -25,11 +42,14 @@ export const sendEmail = async (
         return { error: { name: "validation_error" } };
     }
 
+    // One line, bounded length: the visitor's name only labels the inbox entry.
+    const subjectName = name.replace(/\s+/g, " ").trim().slice(0, 80);
+
     try {
         const { data, error } = await resend.emails.send({
-            from: "test@erincpolat.com",
-            to: ["erinc.polat@gmail.com"],
-            subject: "New Contact Email from Website",
+            from: SENDER,
+            to: [RECIPIENT],
+            subject: `Website message from ${subjectName}`,
             replyTo: email,
             react: createElement(ContactEmailTemplate, { name, email, message }),
         });

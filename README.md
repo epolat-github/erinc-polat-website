@@ -16,7 +16,7 @@ Proje kökünde `.env.local` oluşturun:
 RESEND_API_KEY=your_resend_api_key
 ```
 
-Gerçek anahtarları kaynak dosyalarına veya sürüm kontrolüne eklemeyin. İletişim formu Resend kullanır; `src/app/actions/sendEmail.ts` içindeki gönderici adresinin ilgili Resend hesabında doğrulanmış olması gerekir. Alıcı adresi de aynı dosyada tanımlıdır.
+Gerçek anahtarları kaynak dosyalarına veya sürüm kontrolüne eklemeyin. İletişim formu Resend kullanır; gönderici (`SENDER`, `contact@erincpolat.com`) ve alıcı (`RECIPIENT`) `src/app/actions/sendEmail.ts` içindedir. Gönderici alan adı (`erincpolat.com`) Resend hesabında doğrulanmış olmalıdır. Konu satırı ziyaretçinin adını içerir ("Website message from …"); yanıtlar `replyTo` ile ziyaretçiye gider.
 
 ```bash
 yarn dev
@@ -31,9 +31,11 @@ Siteyi `http://localhost:3000/en` veya `http://localhost:3000/tr` adresinde aç�
 | `yarn dev` | Geliştirme sunucusu |
 | `yarn lint` | ESLint denetimi |
 | `yarn tsc --noEmit` | TypeScript denetimi |
-| `yarn test:seo` | Çalışan localhost:3000 üzerinde 18 sayfanın SEO HTTP/HTML sözleşmelerini denetler; farklı adres için `yarn test:seo http://localhost:3001` |
+| `yarn test:seo` | Çalışan localhost:3000 üzerinde 22 sayfanın SEO HTTP/HTML sözleşmelerini ve sitemap tarihlerinin güncelliğini denetler; farklı adres için `yarn test:seo http://localhost:3001` |
 | `yarn test:brand` | Marka renklerinin testleri |
 | `yarn test:brand-assets` | Marka görsellerinin doğrulanması |
+| `yarn images:share` | Proje paylaşım görsellerini (1200×630 `share.jpg`) yeniden üretir; dosyaları değiştirir |
+| `yarn content:dates` | Sitemap tarihlerini içerik parmak izlerine göre günceller; `yarn dev` öncesinde otomatik çalışır |
 | `yarn brand:assets` | Marka görsellerini yeniden renklendirir; dosyaları değiştirir |
 | `yarn build` | Üretim derlemesi |
 | `yarn start` | Derlenmiş uygulamanın sunucusu |
@@ -61,10 +63,10 @@ Arayüz Next.js App Router, React, TypeScript, MUI, Framer Motion ve next-intl k
 - Aktif portfolyo kodunda `any` ve TypeScript hata bastırmaları ESLint ile engellenir. Eski AR/3B uygulaması (`marifet-ar`, `Spinner3d`) bu P3 temizliğinin kapsamı dışındadır ve ayrı değerlendirilir.
 - Kullanılmayan importları ve yorumlanmış eski uygulamaları temizleyin; davranışın nedenini açıklayan yorumları ve lisans atıflarını koruyun.
 
-Google Analytics yapılandırması yerelleştirilmiş layout içinde bulunur. Anahtarlar ve kullanıcı mesajları loglama ya da analitik olaylarına eklenmemelidir.
+Google Analytics yapılandırması yerelleştirilmiş layout içinde bulunur. GA ve Consent Mode varsayılan betiği yalnızca `VERCEL_ENV=production` olduğunda yüklenir; localhost, `yarn start` ve Vercel preview ortamları veri göndermez. Anahtarlar ve kullanıcı mesajları loglama ya da analitik olaylarına eklenmemelidir.
 
 ## SEO yapılandırması
 
-`src/utils/seo.ts` canonical, EN/TR/x-default alternatifleri ve Open Graph/Twitter alanlarını aynı sayfa yolundan üretir. Ana sayfa metadata metinleri yerel mesaj dosyalarında, proje açıklamaları `projects.en.ts` / `projects.tr.ts` içindeki `seoDescription` alanındadır. Proje paylaşım görselleri mevcut ilk `featuredImages` girdisinden alınır. `src/proxy.ts` otomatik HTTP hreflang başlıklarını kapatır; alternatifler sayfa HTML’inde ve sitemap içinde tanımlanır. x-default aynı sayfanın İngilizce sürümüdür.
+`src/utils/seo.ts` canonical, EN/TR/x-default alternatifleri ve Open Graph/Twitter alanlarını aynı sayfa yolundan üretir. Ana sayfa metadata metinleri yerel mesaj dosyalarında, proje açıklamaları `projects.en.ts` / `projects.tr.ts` içindeki `seoDescription` alanındadır. Proje paylaşım görselleri, ilk `featuredImages` görselinin klasöründeki 1200×630 `share.jpg` dosyasıdır; `yarn images:share` bu dosyaları ilk featured görselden yeniden üretir. Proje görseli değişirse komut tekrar çalıştırılmalıdır. `src/proxy.ts` otomatik HTTP hreflang başlıklarını kapatır; alternatifler sayfa HTML’inde ve sitemap içinde tanımlanır. x-default aynı sayfanın İngilizce sürümüdür.
 
-`src/app/sitemap.ts` iki dilde ana sayfa, proje listesi ve proje detaylarını listeler; Marifet/AR bu portfolyo sitemap kapsamının dışındadır. `src/app/robots.ts` taramaya izin verir ve sitemap adresini bildirir; Marifet/AR için ayrıca bir indeksleme engeli eklemez. Yeni bir portfolyo sayfası eklenirken metadata ve sitemap kapsamı birlikte güncellenmelidir. Üretim alan adı `siteUrl` sabitinde tutulur.
+`src/app/sitemap.ts` iki dilde ana sayfa, proje listesi ve proje detaylarını listeler; Marifet/AR bu portfolyo sitemap kapsamının dışındadır. `src/app/robots.ts` taramaya izin verir ve sitemap adresini bildirir; Marifet/AR rotaları kendi `layout.tsx` dosyalarında `noindex, nofollow` döner. Sitemap'teki `lastModified` tarihleri `src/data/content-dates.json` dosyasından gelir. `yarn content:dates` her sayfanın içeriğinden (yerel metinler ve proje verisi; navbar/footer gibi ortak parçalar hariç) bir parmak izi çıkarır ve yalnızca parmak izi değişen sayfanın tarihini bugüne çeker. Komut `yarn dev` başlarken otomatik çalışır; güncellenen JSON dosyası değişiklikle birlikte commit edilmelidir. `yarn test:seo` dosya güncel değilse ve sitemap tarihleri dosyayla uyuşmuyorsa hata verir. Yeni bir portfolyo sayfası eklenirken metadata ve sitemap kapsamı birlikte güncellenmelidir. Üretim alan adı `siteUrl` sabitinde tutulur.

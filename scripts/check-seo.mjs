@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 // Run against a running dev/production server: npm run test:seo -- http://localhost:3000
@@ -9,8 +10,16 @@ const slugsFor = (locale) => [...readFileSync(new URL(`../src/data/projects.${lo
     .matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
 const slugs = slugsFor("en");
 assert.deepEqual(slugsFor("tr"), slugs, "Project translations must have matching slugs");
-const paths = locales.flatMap((locale) => ["", "/projects", ...slugs.map((slug) => `/projects/${slug}`)]
+const paths = locales.flatMap((locale) => ["", "/projects", ...slugs.map((slug) => `/projects/${slug}`), "/privacy"]
     .map((path) => `/${locale}${path}`));
+
+// Sitemap dates must match the current content; the script prints which paths are stale.
+try {
+    execFileSync(process.execPath, [new URL("./generate-content-dates.mjs", import.meta.url).pathname, "--check"], { stdio: "pipe" });
+} catch (error) {
+    assert.fail(error.stderr?.toString().trim() || "Content dates check failed");
+}
+const contentDates = JSON.parse(readFileSync(new URL("../src/data/content-dates.json", import.meta.url), "utf8"));
 
 function decode(value) {
     return value.replace(/&(?:amp|quot|apos|lt|gt|#\d+|#x[\da-f]+);/gi, (entity) => {
@@ -105,6 +114,8 @@ for (const entry of entries) {
         assert.equal(alternates.find((link) => link.hreflang === lang)?.href,
             `${origin}/${lang === "x-default" ? "en" : lang}${suffix}`, `${path}: sitemap ${lang}`);
     }
+    assert.equal(entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.slice(0, 10), contentDates[suffix]?.updatedAt,
+        `${path}: sitemap lastmod matches content date`);
 }
 const robots = await get("/robots.txt");
 assert.equal(robots.status, 200, "Robots HTTP");

@@ -10,10 +10,17 @@ import { semanticColors } from "@/utils/colors";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useRef } from "react";
+import ChipRow from "@/components/ProjectDetails/ChipRow";
 
 interface MyWorkCardType {
     title: string;
     description: string;
+    /** The owner's role; shown under the title with `highlight`. */
+    role?: string;
+    /** One verified result, emphasized after the role. */
+    highlight?: string;
+    /** Two or three main technologies, shown as small chips next to the CTA. */
+    stack?: string[];
     images: AssetImage[];
     href: string;
     animationDirection?: "left" | "right";
@@ -27,6 +34,9 @@ const MyWorkCard: React.FC<MyWorkCardType> = (props) => {
     const {
         title,
         description,
+        role,
+        highlight,
+        stack,
         images,
         href,
         animationDirection = "left",
@@ -157,33 +167,76 @@ const MyWorkCard: React.FC<MyWorkCardType> = (props) => {
                             }}
                         >
                             <Stack gap={spacing.tiny} p={spacing.tiny}>
-                                <Typography
-                                    variant="h5"
-                                    component={titleComponent}
-                                    fontWeight="bold"
-                                    textAlign="start"
-                                >
-                                    {title}
-                                </Typography>
+                                <Stack gap={0.5}>
+                                    <Typography
+                                        variant="h5"
+                                        component={titleComponent}
+                                        fontWeight="bold"
+                                        textAlign="start"
+                                    >
+                                        {title}
+                                    </Typography>
+                                    {(role || highlight) && (
+                                        <Typography
+                                            component="p"
+                                            textAlign="start"
+                                            sx={{
+                                                color: semanticColors.textMuted,
+                                                fontSize: 15,
+                                                lineHeight: 1.5,
+                                            }}
+                                        >
+                                            {role}
+                                            {role && highlight && (
+                                                <Box component="span" sx={{ mx: 0.75 }}>·</Box>
+                                            )}
+                                            {highlight && (
+                                                <Box
+                                                    component="span"
+                                                    sx={{ color: semanticColors.textPrimary, fontWeight: 600, whiteSpace: "nowrap" }}
+                                                >
+                                                    {highlight}
+                                                </Box>
+                                            )}
+                                        </Typography>
+                                    )}
+                                </Stack>
                                 <Divider sx={{ opacity: 0.6 }} />
-                                <Typography textAlign="start">
+                                <Typography
+                                    textAlign="start"
+                                    sx={{
+                                        // Keeps card heights even; the full text is on the project page.
+                                        display: "-webkit-box",
+                                        WebkitLineClamp: 3,
+                                        WebkitBoxOrient: "vertical",
+                                        overflow: "hidden",
+                                    }}
+                                >
                                     {description}
                                 </Typography>
                             </Stack>
 
                             <Stack
+                                direction="row"
+                                alignItems="center"
+                                justifyContent="space-between"
+                                flexWrap="wrap"
+                                gap={1}
                                 sx={{
-                                    alignItems: "flex-end",
-                                    pr: spacing.tiny,
+                                    px: spacing.tiny,
                                     mb: spacing.tiny / 3,
                                 }}
                             >
+                                {stack && stack.length > 0 && (
+                                    <ChipRow labels={stack} chipProps={{ size: "small" }} />
+                                )}
                                 <Stack
                                     component="span"
                                     direction="row"
                                     alignItems="center"
                                     gap={1}
                                     sx={{
+                                        ml: "auto",
                                         minHeight: 44,
                                         color: semanticColors.actionPrimaryText,
                                         fontSize: 16,

@@ -9,6 +9,12 @@ import projectsTr from "@/data/projects.tr";
 import { oswald } from "@/utils/fonts";
 import { getLocale, getTranslations } from "next-intl/server";
 
+// Home cards are chosen by slug, so reordering the projects list does not change the home page.
+const HOME_PROJECTS = {
+    left: ["fitnlit", "quartiers"],
+    right: ["actio", "jourlay"],
+} as const;
+
 const MyWorksSection = async () => {
     const [t, locale] = await Promise.all([
         getTranslations("my_works_section"),
@@ -16,6 +22,24 @@ const MyWorksSection = async () => {
     ]);
 
     const projectsWithLocale = locale === "en" ? projectsEn : projectsTr;
+    const cards = (slugs: readonly string[], animationDirection: "left" | "right") =>
+        slugs.map((slug) => {
+            const project = projectsWithLocale.find((item) => item.slug === slug);
+            if (!project) throw new Error(`Home project not found: ${slug}`);
+            return (
+                <MyWorkCard
+                    key={project.slug}
+                    title={project.name}
+                    description={project.summary}
+                    role={project.role}
+                    highlight={project.highlight}
+                    stack={project.stack}
+                    images={project.featuredImages}
+                    href={`/projects/${project.slug}`}
+                    animationDirection={animationDirection}
+                />
+            );
+        });
 
     return (
         <Box
@@ -84,20 +108,7 @@ const MyWorksSection = async () => {
                             </Stack>
                         </Stack>
 
-                        <MyWorkCard
-                            title={projectsWithLocale[0].title}
-                            description={projectsWithLocale[0].summary}
-                            images={projectsWithLocale[0].featuredImages}
-                            href={`/projects/${projectsWithLocale[0].slug}`}
-                            animationDirection="left"
-                        />
-                        <MyWorkCard
-                            title={projectsWithLocale[2].title}
-                            description={projectsWithLocale[2].summary}
-                            images={projectsWithLocale[2].featuredImages}
-                            href={`/projects/${projectsWithLocale[2].slug}`}
-                            animationDirection="left"
-                        />
+                        {cards(HOME_PROJECTS.left, "left")}
                     </Stack>
 
                     {/* RIGHT COLUMN */}
@@ -108,20 +119,7 @@ const MyWorksSection = async () => {
                             md: 0.5,
                         }}
                     >
-                        <MyWorkCard
-                            title={projectsWithLocale[1].title}
-                            description={projectsWithLocale[1].summary}
-                            images={projectsWithLocale[1].featuredImages}
-                            href={`/projects/${projectsWithLocale[1].slug}`}
-                            animationDirection="right"
-                        />
-                        <MyWorkCard
-                            title={projectsWithLocale[3].title}
-                            description={projectsWithLocale[3].summary}
-                            images={projectsWithLocale[3].featuredImages}
-                            href={`/projects/${projectsWithLocale[3].slug}`}
-                            animationDirection="right"
-                        />
+                        {cards(HOME_PROJECTS.right, "right")}
                     </Stack>
                 </Stack>
             </Container>

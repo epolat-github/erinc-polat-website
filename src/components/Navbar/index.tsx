@@ -23,6 +23,7 @@ import spacing from "@/utils/spacing";
 import Image from "next/image";
 import logo from "../../../public/logo.webp";
 import { Link, usePathname } from "@/i18n/routing";
+import { glideToTop } from "@/utils/scroll";
 import { useTranslations } from "next-intl";
 import LanguageSelector from "../LanguageSelector";
 import colors from "@/utils/colors";
@@ -57,7 +58,6 @@ const MotionMenuLink = motion.create(Link);
 
 const Navbar = () => {
     const t = useTranslations("navbar");
-    const welcomeT = useTranslations("welcome_section");
     const pathname = usePathname();
     const isScrolled = useScrollTrigger({
         disableHysteresis: true,
@@ -89,12 +89,7 @@ const Navbar = () => {
         if (pathname === "/" && event.button === 0 && !event.metaKey
             && !event.ctrlKey && !event.shiftKey && !event.altKey) {
             event.preventDefault();
-            window.scroll({
-                top: 0,
-                left: 0,
-                // Let global CSS honor the user's reduced-motion preference.
-                behavior: "auto",
-            });
+            glideToTop();
         }
     };
 
@@ -110,7 +105,7 @@ const Navbar = () => {
                 minHeight: { xs: 44, md: 36 },
             }}
         >
-            {welcomeT("cta_button_text")}
+            {t("cta_button_text")}
         </InteractiveHoverButton>
     );
 

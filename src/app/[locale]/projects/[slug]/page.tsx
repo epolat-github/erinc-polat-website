@@ -11,10 +11,16 @@ import { notFound } from "next/navigation";
 import SubdirectoryArrowRightIcon from "@mui/icons-material/SubdirectoryArrowRight";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { createPageMetadata } from "@/utils/seo";
+import { createPageMetadata, projectShareImage } from "@/utils/seo";
+import AnimatedTextLink from "@/components/AnimatedTextLink";
+import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import StickyColumn from "@/components/StickyColumn";
+import { projectStructuredData } from "@/utils/structuredData";
 
 const inter = Inter({
-    subsets: ["latin"],
+    // latin-ext carries Turkish ğ, ş, İ; preloading it avoids a fallback-font flash on TR pages.
+    subsets: ["latin", "latin-ext"],
     weight: "500",
     style: "normal",
 });
@@ -51,25 +57,38 @@ export async function generateMetadata({ params }: ProjectDetailsType) {
         path: `/projects/${project.slug}`,
         title: `${project.title} | Erinç Polat`,
         description: project.seoDescription,
-        image: project.featuredImages[0],
+        image: projectShareImage(project.featuredImages[0]),
     });
 }
 
 const ProjectDetails = async ({ params }: ProjectDetailsType) => {
     const { locale, slug } = await params;
-    const t = await getTranslations({ locale, namespace: "project_details" });
+    const [t, tProjects, tStructured] = await Promise.all([
+        getTranslations({ locale, namespace: "project_details" }),
+        getTranslations({ locale, namespace: "projects" }),
+        getTranslations({ locale, namespace: "structured_data" }),
+    ]);
 
     const projectsWithLocale = locale === "en" ? projectsEn : projectsTr;
 
-    const project = projectsWithLocale.find((project) => project.slug === slug);
+    const projectIndex = projectsWithLocale.findIndex((project) => project.slug === slug);
 
-    if (!project) {
+    if (projectIndex === -1) {
         notFound();
     }
 
+    const project = projectsWithLocale[projectIndex];
+    const nextProject = projectsWithLocale[(projectIndex + 1) % projectsWithLocale.length];
     const { title, paragraphs, assetRows, tags, projectUrl } = project;
 
     return (
+        <>
+        <JsonLd data={projectStructuredData({
+            locale,
+            project,
+            homeLabel: tStructured("breadcrumb_home"),
+            projectsLabel: tProjects("title"),
+        })} />
         <Box
             component="main"
             sx={{
@@ -81,6 +100,7 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                 maxWidth="xl"
                 sx={{
                     display: "flex",
+                    pb: { xs: spacing.small, md: spacing.big },
                 }}
                 spacing={spacing.small}
             >
@@ -99,13 +119,25 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                     }}
                 >
                     {/* Project details column */}
-                    <Stack
+                    <StickyColumn
                         sx={{
                             zIndex: 1,
-                            maxWidth: {
-                                md: "25vw",
+                            // About 60-70 characters per line for the copy; the gallery takes the rest.
+                            width: {
+                                md: "40%",
+                                lg: "34%",
                             },
-                            height: {
+                            maxWidth: {
+                                md: 520,
+                            },
+                            flexShrink: 0,
+                            // Without flex-start the row stretches the column to the gallery's full height,
+                            // pushing the copy below every image and disabling sticky.
+                            alignSelf: {
+                                md: "flex-start",
+                            },
+                            // minHeight lets long copy grow instead of overflowing into the closing section.
+                            minHeight: {
                                 md: "80vh",
                             },
                             position: {
@@ -124,6 +156,14 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                         gap={spacing.small}
                     >
                         <Stack spacing={spacing.tiny}>
+                            <AnimatedTextLink
+                                href={`/${locale}/projects`}
+                                icon={null}
+                                sx={{ alignSelf: "flex-start" }}
+                            >
+                                <span aria-hidden="true">←</span>
+                                {t("back_to_projects")}
+                            </AnimatedTextLink>
                             <Typography
                                 variant="h3"
                                 component="h1"
@@ -171,13 +211,27 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                                 </Link>
                             )}
                         </Stack>
-                    </Stack>
+                    </StickyColumn>
 
                     {/* Project assets column */}
                     <ImageGallery key={slug} assetRows={assetRows} />
                 </Stack>
+
+                {nextProject.slug !== slug && (
+                    <AnimatedTextLink
+                        href={`/${locale}/projects/${nextProject.slug}`}
+                        data-analytics-event="project_click"
+                        data-analytics-project={nextProject.slug}
+                        data-analytics-location="project_detail_next"
+                        sx={{ alignSelf: "flex-end" }}
+                    >
+                        {t("next_project", { title: nextProject.title })}
+                    </AnimatedTextLink>
+                )}
             </Container>
         </Box>
+        <Footer />
+        </>
     );
 };
 

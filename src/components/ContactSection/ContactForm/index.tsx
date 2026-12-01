@@ -6,12 +6,13 @@ import {
     ButtonBase,
     Container,
     Grid2,
+    Link as MuiLink,
     Stack,
     Typography,
 } from "@mui/material";
 import { semanticColors } from "@/utils/colors";
 import FormField from "@/components/FormField";
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
 
 import InstagramIcon from "@mui/icons-material/Instagram";
 import InsertDriveFileRoundedIcon from "@mui/icons-material/InsertDriveFileRounded";
@@ -127,6 +128,12 @@ const ContactForm = forwardRef<HTMLDivElement>((props, ref) => {
     const [isSubmittingForm, setIsSubmittingForm] = useState(false);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
     const [formStatus, setFormStatus] = useState("");
+    // Bot check: the server rejects submissions sent faster than a person can type.
+    const formOpenedAt = useRef(0);
+
+    useEffect(() => {
+        formOpenedAt.current = Date.now();
+    }, []);
 
     const clearFieldError = (field: ContactField) => {
         setFormStatus("");
@@ -164,7 +171,8 @@ const ContactForm = forwardRef<HTMLDivElement>((props, ref) => {
             setIsSubmittingForm(true);
             setFormStatus("");
 
-            const { error } = await sendEmail(formData);
+            formData.set("elapsed_ms", String(Date.now() - formOpenedAt.current));
+            const { data, error } = await sendEmail(formData);
 
             if (error) {
                 trackEvent("contact_form_error", locale, { error_type: error.name });
@@ -182,7 +190,7 @@ const ContactForm = forwardRef<HTMLDivElement>((props, ref) => {
                 return;
             }
 
-            trackEvent("generate_lead", locale, {});
+            if (!data.filtered) trackEvent("generate_lead", locale, {});
             form.reset();
             setFieldErrors({});
             setFormStatus(t("success_message"));
@@ -275,6 +283,27 @@ const ContactForm = forwardRef<HTMLDivElement>((props, ref) => {
                         }}
                         spacing={spacing.tiny}
                     >
+                        {/* Honeypot: hidden from people and assistive tech; bots that fill every field get filtered. */}
+                        <Box
+                            aria-hidden="true"
+                            sx={{
+                                position: "absolute",
+                                left: "-10000px",
+                                width: "1px",
+                                height: "1px",
+                                overflow: "hidden",
+                            }}
+                        >
+                            <label htmlFor="contact-website">Website</label>
+                            <input
+                                id="contact-website"
+                                name="website"
+                                type="text"
+                                tabIndex={-1}
+                                autoComplete="off"
+                                defaultValue=""
+                            />
+                        </Box>
                         <FormField
                             name="name"
                             label={t("name_label")}
@@ -367,7 +396,23 @@ const ContactForm = forwardRef<HTMLDivElement>((props, ref) => {
                             <Typography fontWeight="bold">
                                 {t("contact_info_subtitle")}
                             </Typography>
-                            <Typography sx={{ overflowWrap: "anywhere" }}>erinc.polat@gmail.com</Typography>
+                            <MuiLink
+                                href="mailto:erinc.polat@gmail.com"
+                                data-analytics-event="contact_cta_click"
+                                data-analytics-location="contact_email"
+                                sx={{
+                                    alignSelf: "flex-start",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    minHeight: 44,
+                                    color: semanticColors.textPrimary,
+                                    overflowWrap: "anywhere",
+                                    textDecorationColor: "currentColor",
+                                    textUnderlineOffset: "3px",
+                                }}
+                            >
+                                erinc.polat@gmail.com
+                            </MuiLink>
                         </Stack>
 
                         <Grid2 container rowSpacing={spacing.tiny}>

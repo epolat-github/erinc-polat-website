@@ -3,7 +3,6 @@ import { Box, Container, Grid2, Stack, Typography } from "@mui/material";
 import colors, { semanticColors } from "@/utils/colors";
 import spacing from "@/utils/spacing";
 import MyWorkCard from "@/components/MyWorkCard";
-import AnimatedTextLink from "@/components/AnimatedTextLink";
 import Footer from "@/components/Footer";
 import RevealItem from "@/components/RevealItem";
 import projectsEn from "@/data/projects.en";
@@ -104,8 +103,11 @@ const Projects = async () => {
                                     analyticsLocation="project_list"
                                     entranceDelay={0.32}
                                     titleComponent="h2"
-                                    title={project.title}
+                                    title={project.name}
                                     description={project.summary}
+                                    role={project.role}
+                                    highlight={project.highlight}
+                                    stack={project.stack}
                                     images={project.featuredImages}
                                     href={`/projects/${project.slug}`}
                                     sizes={`(min-width: 1200px) ${560 / Math.max(project.featuredImages.length, 1)}px, (min-width: 600px) calc((100vw - 80px) / ${2 * Math.max(project.featuredImages.length, 1)}), calc((100vw - 32px) / ${Math.max(project.featuredImages.length, 1)})`}
@@ -116,44 +118,6 @@ const Projects = async () => {
                             </Grid2>
                         ))}
                     </Grid2>
-
-                    <Box component="section" aria-labelledby="projects-contact-title" sx={{ pt: spacing.small }}>
-                        <Stack
-                            direction={{ xs: "column", md: "row" }}
-                            alignItems={{ xs: "flex-start", md: "center" }}
-                            justifyContent="space-between"
-                            gap={spacing.small}
-                            sx={{
-                                borderTop: `1px solid ${semanticColors.border}`,
-                                pt: { xs: spacing.small, md: spacing.medium },
-                            }}
-                        >
-                            <Stack spacing={spacing.tiny} sx={{ maxWidth: 640, minWidth: 0 }}>
-                                <Typography
-                                    id="projects-contact-title"
-                                    component="h2"
-                                    sx={{
-                                        fontFamily: oswald.style.fontFamily,
-                                        fontSize: { xs: "2rem", md: "2.5rem" },
-                                        fontWeight: 600,
-                                        lineHeight: 1.2,
-                                        textWrap: "balance",
-                                    }}
-                                >
-                                    {t("contact_title")}
-                                </Typography>
-                                <Typography sx={{ color: semanticColors.textMuted }}>
-                                    {t("contact_description")}
-                                </Typography>
-                            </Stack>
-                            <AnimatedTextLink href={`/${locale}/#contact`}
-                                data-analytics-event="contact_cta_click"
-                                data-analytics-location="projects_closing"
-                                sx={{ flexShrink: 0 }}>
-                                {t("contact_cta")}
-                            </AnimatedTextLink>
-                        </Stack>
-                    </Box>
                 </Container>
             </Box>
             <Footer />

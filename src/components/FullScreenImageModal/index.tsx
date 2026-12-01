@@ -14,8 +14,33 @@ import CloseIcon from "@mui/icons-material/Close";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import spacing from "@/utils/spacing";
-import { useState } from "react";
-import { getModalImageSizes } from "@/utils/projectImageSizes";
+import { useEffect, useRef, useState } from "react";
+import {
+    containedRect,
+    findThumbnail,
+    flyImage,
+    isOnScreen,
+    paintedRect,
+    prefersReducedMotion,
+    SHARED_CLOSE_MS,
+    SHARED_OPEN_MS,
+} from "@/utils/sharedImageTransition";
+import { getModalImageSizes, MODAL_MAX_WIDTH } from "@/utils/projectImageSizes";
+
+type HiddenThumbnail = { current: HTMLImageElement | null };
+
+const showThumbnail = (hidden: HiddenThumbnail) => {
+    if (hidden.current) hidden.current.style.visibility = "";
+    hidden.current = null;
+};
+
+const hideThumbnail = (hidden: HiddenThumbnail, thumbnail: HTMLImageElement | null) => {
+    if (thumbnail === hidden.current) return;
+    showThumbnail(hidden);
+    if (!thumbnail) return;
+    thumbnail.style.visibility = "hidden";
+    hidden.current = thumbnail;
+};
 
 const navigationButtonSx = {
     color: "white",
@@ -63,6 +88,7 @@ const ModalImage = ({ imageUrl, previewUrl, alt, controlsHeight }: {
             {previewUrl && !loaded && (
                 <Image
                     src={previewUrl}
+                    data-modal-image="preview"
                     alt=""
                     aria-hidden="true"
                     unoptimized
@@ -72,6 +98,7 @@ const ModalImage = ({ imageUrl, previewUrl, alt, controlsHeight }: {
             )}
             <Image
                 src={imageUrl}
+                data-modal-image={loaded ? "full" : "loading"}
                 alt={alt}
                 fill
                 quality={90}
@@ -95,10 +122,78 @@ const FullScreenImageModal: React.FC<FullScreenImageModalType> = (props) => {
     const controlsHeight = canNavigate ? 56 : 0;
     const t = useTranslations("accessibility");
 
+    // Shared element transition: the image flies from its gallery thumbnail into the viewer and
+    // back. The viewer's own image stays hidden while a copy is in flight.
+    const [frame, setFrame] = useState<HTMLDivElement | null>(null);
+    const [flight, setFlight] = useState<"none" | "opening" | "closing">("none");
+    const inFlight = useRef(false);
+
+    // The open image's gallery thumbnail stays hidden until the viewer has fully closed, so the
+    // image reads as one element that moved into the viewer. Navigating hides the new one instead.
+    const hiddenThumbnail = useRef<HTMLImageElement | null>(null);
+
+    // Start the opening flight in the same render the viewer opens, so its image never shows
+    // before the copy covers it. Only a loaded thumbnail (previewUrl) has something to fly.
+    const [wasOpen, setWasOpen] = useState(isOpen);
+    if (isOpen !== wasOpen) {
+        setWasOpen(isOpen);
+        if (isOpen && previewUrl && !prefersReducedMotion()) setFlight("opening");
+    }
+
+    useEffect(() => {
+        if (isOpen && imageUrl) hideThumbnail(hiddenThumbnail, findThumbnail(imageUrl));
+        // A closing flight shows the thumbnail itself when the copy lands.
+        else if (!isOpen && flight !== "closing") showThumbnail(hiddenThumbnail);
+    }, [isOpen, imageUrl, flight]);
+
+    // Never leave a gallery image hidden if the viewer unmounts mid-way.
+    useEffect(() => () => showThumbnail(hiddenThumbnail), []);
+
+    useEffect(() => {
+        if (flight !== "opening" || !frame || !imageUrl || !previewUrl || inFlight.current) return;
+        const thumbnail = findThumbnail(imageUrl);
+        const from = thumbnail && paintedRect(thumbnail);
+        if (!thumbnail || !from) {
+            requestAnimationFrame(() => setFlight("none"));
+            return;
+        }
+        inFlight.current = true;
+        const to = containedRect(frame.getBoundingClientRect(), from.width / from.height);
+        const copy = flyImage(previewUrl, from, to, SHARED_OPEN_MS);
+        copy.finished.then(() => {
+            inFlight.current = false;
+            setFlight("none");
+            // Remove the copy after the viewer's image has painted in the same place.
+            requestAnimationFrame(() => requestAnimationFrame(() => copy.remove()));
+        });
+    }, [flight, frame, imageUrl, previewUrl]);
+
+    const close = () => {
+        const thumbnail = imageUrl ? findThumbnail(imageUrl) : null;
+        const target = thumbnail && paintedRect(thumbnail);
+        const shown = frame?.querySelector<HTMLImageElement>('img[data-modal-image="full"]') ??
+            frame?.querySelector<HTMLImageElement>('img[data-modal-image="preview"]');
+        const from = shown && paintedRect(shown);
+        if (prefersReducedMotion() || flight !== "none" || !thumbnail || !target || !shown || !from ||
+            !isOnScreen(target)) {
+            onClose();
+            return;
+        }
+        setFlight("closing");
+        const copy = flyImage(shown.currentSrc, from, target, SHARED_CLOSE_MS);
+        onClose();
+        copy.finished.then(() => {
+            showThumbnail(hiddenThumbnail);
+            requestAnimationFrame(() => copy.remove());
+            setFlight("none");
+        });
+    };
+
     return (
         <Dialog
             open={isOpen}
-            onClose={onClose}
+            onClose={close}
+            transitionDuration={{ enter: SHARED_OPEN_MS, exit: 300 }}
             onKeyDown={(event) => {
                 if (!isOpen || !canNavigate || event.altKey || event.ctrlKey ||
                     event.metaKey || event.shiftKey) return;
@@ -109,9 +204,12 @@ const FullScreenImageModal: React.FC<FullScreenImageModalType> = (props) => {
                 }
             }}
             fullWidth
-            maxWidth="md"
+            // Wider than any gallery slot so opening an image actually enlarges it (MODAL_MAX_WIDTH).
+            maxWidth={false}
             PaperProps={{
                 sx: {
+                    width: `min(${MODAL_MAX_WIDTH}px, calc(100vw - 64px))`,
+                    maxWidth: "none",
                     backgroundColor: "transparent",
                     boxShadow: "none",
                 },
@@ -121,7 +219,7 @@ const FullScreenImageModal: React.FC<FullScreenImageModalType> = (props) => {
             }}
         >
             <IconButton
-                onClick={onClose}
+                onClick={close}
                 aria-label={t("close_image")}
                 sx={{
                     position: "absolute",
@@ -143,12 +241,15 @@ const FullScreenImageModal: React.FC<FullScreenImageModalType> = (props) => {
                 }}
             >
                 <Box
+                    ref={setFrame}
                     sx={{
                         position: "relative",
                         width: "100%",
                         height: "100%",
                         borderRadius: spacing.small,
                         overflow: "hidden",
+                        // Hidden while the shared copy is flying in or out.
+                        opacity: flight === "none" ? 1 : 0,
                     }}
                 >
                     {imageUrl && (

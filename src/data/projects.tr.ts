@@ -5,18 +5,22 @@ const projects: Project[] = [
         slug: "fitnlit",
         seoDescription: "FitNLit mobil uygulama projesini inceleyin: React Native ile geliştirilen antrenman, beslenme planı ve kişisel gelişim takibi özellikleri.",
         title: "FitNLit - Fitness Yardımcınız",
+        name: "FitNLit",
+        role: "Sıfırdan tasarım ve geliştirme",
+        stack: ["React Native", "Expo", "TypeScript"],
         summary:
-            "Size özel fitness yardımcınız! Antrenmanlarınızı görebilir, yemeklerinizi planlayabilir, kalori ve kişisel hedeflerinizi takip edebilir, vücudunuzun gelişimini süreç boyunca görselleştirebilirsiniz!",
+            "Antrenman ve beslenme planlarını takip etmek, kalori ve kişisel hedefleri izlemek ve vücut gelişimini zaman içinde görmek için bir fitness uygulaması.",
         featuredImages: [
             {
                 url: "/projects/fitnlit/fitnlit-multiple.webp",
                 alt: "FitNLit uygulamasından ekranlar",
             },
         ],
-        tags: ["React Native", "IOS", "Android", "Özel Dizayn"],
+        tags: ["React Native", "iOS", "Android", "Özel Tasarım"],
         paragraphs: [
             "FitNLit ile ihtiyaçlarınıza göre hazırlanmış günlük yemek planlarının yanı sıra, fitness programlarını kolayca satın alabilir ve takip edebilirsiniz. Tariflere, doğru porsiyonlara ve makro besin değerlerine erişerek beslenmenizi zahmetsizce yönetebilirsiniz. İlerlemenizi takip etmek için motivasyonunuzu artıran bildirimlerle hedeflerinize odaklanabilirsiniz.",
             "Spor salonunda, antrenmanlarınızı, size rehberlik edecek videolar ve gerçek zamanlı sayaçlarla yapabilirsiniz. Fotoğraflar ve grafiklerle ilerlemenizi görsel olarak takip ederek zaman içinde ne kadar geliştiğinizi görmek daha kolay hale gelir. Bu uygulama, her adımda sizi desteklemek ve motive etmek için tasarlandı, böylece fitness hedeflerinize ulaşmanıza yardımcı olur.",
+            "FitNLit’i React Native, Expo ve TypeScript ile sıfırdan tasarlayıp geliştirdim; uygulama içi satın alma ve bildirimler dahil tüm UI/UX ve mobil geliştirme bendeydi.",
         ],
         assetRows: [
             {
@@ -89,11 +93,105 @@ const projects: Project[] = [
         ],
     },
     {
+        slug: "jourlay",
+        seoDescription: "700'den fazla ilanı olan çok dilli villa kiralama ve rezervasyon platformu Jourlay'i inceleyin: Next.js, Payload CMS, PostgreSQL ve Redis.",
+        title: "Jourlay - Villa Kiralama ve Rezervasyon Platformu",
+        name: "Jourlay",
+        role: "Uçtan uca tasarım ve geliştirme",
+        highlight: "700+ ilan",
+        stack: ["Next.js", "Payload CMS", "PostgreSQL"],
+        summary:
+            "İlanları aramak, müsaitliği görmek ve kartla ya da taksitle çevrimiçi rezervasyon yapmak için çok dilli bir villa kiralama platformu.",
+        projectUrl: "https://www.jourlay.com",
+        featuredImages: [
+            {
+                url: "/projects/jourlay/jourlay-home.webp",
+                alt: "Villa aramalı Jourlay ana sayfası",
+            },
+        ],
+        tags: ["NextJS", "Payload CMS", "PostgreSQL", "Redis", "Website"],
+        paragraphs: [
+            "Jourlay; Kaş, Kalkan ve Fethiye'deki villa tatilleri için çok dilli bir konaklama ve rezervasyon platformudur. Ziyaretçiler villaları konuma, tarihe ve kişi sayısına göre arayabilir, bütçe ve hizmetlere göre filtreleyebilir ve çevrimiçi rezervasyon yapabilir.",
+            "Jourlay'i uçtan uca tasarlayıp geliştirdim: Next.js arayüzü ve PostgreSQL ile Redis kullanan özel bir Payload CMS altyapısı; dinamik fiyatlandırma, müsaitlik yönetimi ve rezervasyon akışları da buna dahil. Platform 700'den fazla ilanı destekliyor.",
+            "Kredi kartı ve taksitli ödeme akışlarını, müşteri hesaplarını ve rezervasyon sorgulamayı, Cloudflare Images üzerinde çalışan görsel altyapısını ve container tabanlı canlı ortam altyapısını da ben geliştirdim.",
+        ],
+        assetRows: [
+            {
+                type: "VIDEO",
+                video: {
+                    url: "/projects/jourlay/jourlay-showcase.mp4",
+                    poster: "/projects/jourlay/jourlay-showcase-poster.webp",
+                    label: "Jourlay tanıtım videosu: fiyata göre sıralanan villa araması, müsaitlik takvimi ve haritasıyla Villa Nova sayfası, tarih seçimi, rezervasyon formu ve Hakkımızda sayfası",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-home.webp",
+                    alt: "Villa aramalı Jourlay ana sayfası",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-search.webp",
+                    alt: "Filtreli Jourlay konaklama arama sonuçları",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-villa.webp",
+                    alt: "Fotoğraf galerili Jourlay villa detay sayfası",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-villa-booking.webp",
+                    alt: "Rezervasyon paneli ve fiyat özetiyle Jourlay villa detayları",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-availability.webp",
+                    alt: "Günlük fiyatlı Jourlay müsaitlik takvimi",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-reservation.webp",
+                    alt: "Ödeme dökümüyle Jourlay ön rezervasyon talebi",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-about.webp",
+                    alt: "Jourlay hakkımızda sayfası",
+                },
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-about-philosophy.webp",
+                    alt: "Jourlay hakkımızda sayfasındaki felsefe bölümü",
+                },
+            },
+        ],
+    },
+    {
         slug: "actio",
         seoDescription: "Actio etkinlik yönetimi uygulamasını inceleyin: React Native, QR kod ile çevrimdışı giriş, bildirimler, anketler ve etkinlik paylaşımları.",
         title: "Actio - Etkinlik Yönetimi",
+        name: "Actio",
+        role: "Uçtan uca tasarım ve geliştirme",
+        highlight: "100+ etkinlikte kullanıldı",
+        stack: ["React Native", "Expo", "SQLite"],
         summary:
-            "Cebinizdeki etkinlik arkadaşınızı keşfedin! Etkinliklere kolayca katılın, hatırlatıcılarla takipte kalın ve paylaşımlar ile anketlere katılarak etkinlik deneyiminizi kusursuz hale getirin!",
+            "Etkinliklere katılmak, hatırlatma almak, paylaşım ve anketlere katılmak için bir etkinlik uygulaması.",
         projectUrl: "https://actioevents.com",
         featuredImages: [
             {
@@ -103,15 +201,16 @@ const projects: Project[] = [
         ],
         tags: [
             "React Native",
-            "IOS",
+            "iOS",
             "Android",
             "Çevrimdışı Desteği",
             "Push Notifikasyon",
             "QR Kod",
         ],
         paragraphs: [
-            "Actio, kurumsal etkinlik anılarınızı profesyonelce yönetmek için tasarlanmış kapsamlı bir etkinlik yönetim sistemidir. Etkinlikleri takvim entegrasyonu, hatırlatıcılar ve bildirimlerle sorunsuz bir şekilde görüntülemenizi, kaydolmanızı ve katılmanızı sağlar.",
+            "Actio, kurumsal etkinlikler için bir etkinlik yönetim sistemidir. Kullanıcılar etkinlikleri görüntüleyebilir, kaydolabilir ve katılabilir; takvim entegrasyonu, hatırlatıcılar ve bildirimler de bulunur.",
             "Kullanıcılar, etkinlik sırasında fotoğraf, belge ve bilgi içeren paylaşımlar yapabilir, etkinlik öncesi, sırasında ve sonrasında anketler ve bilgi formları ile etkileşime girebilir. Sistem, internet olmayan ortamlarda bile etkinlik girişlerini QR kod ile yapmanızı sağlar ve kullanıcıların favori organizatörlerini takip ederek gelecek etkinliklerden haberdar olmalarını sağlar.",
+            "Actio’yu React Native, Expo ve TypeScript ile uçtan uca tasarlayıp geliştirdim; SQLite ile çevrimdışı çalışma, Sentry ve EAS ile izleme ve yayın süreçleri de bu kapsamdaydı. Uygulama 100’den fazla etkinlikte kullanıldı ve 4.000 katılımcıya kadar etkinlikleri destekledi.",
         ],
         assetRows: [
             {
@@ -160,8 +259,11 @@ const projects: Project[] = [
         slug: "quartiers",
         seoDescription: "Quartiers akıllı tesis yönetimi projesini inceleyin: mobil uygulamada IoT cihaz kontrolü, enerji takibi, akıllı kilitler ve erişim yönetimi.",
         title: "Quartiers - Akıllı Tesis Yönetimi",
+        name: "Quartiers",
+        role: "Uçtan uca: uygulama, backend ve mağaza yayını",
+        stack: ["React Native", "Expo", "Node.js"],
         summary:
-            "Akıllı ev asistanınız! Cihazları zahmetsizce yönetin, enerji kullanımını takip edin ve hizmetleri daha bağlantılı bir yaşam deneyimi için kolaylaştırın!",
+            "Cihazları kontrol etmek, enerji kullanımını takip etmek ve hizmet talep etmek için bir akıllı ev ve tesis uygulaması.",
         featuredImages: [
             {
                 url: "/projects/quartiers/Quartiers Multiple.webp",
@@ -170,15 +272,16 @@ const projects: Project[] = [
         ],
         tags: [
             "React Native",
-            "IOS",
+            "iOS",
             "Android",
-            "Özel Dizayn",
+            "Özel Tasarım",
             "Akıllı Cihazlar",
             "Güvenlik ve Kilit",
         ],
         paragraphs: [
-            "Quartiers, akıllı tesis yönetimi uygulaması, evinizi zahmetsizce yönetmenizi sağlar. Tesis yönetimine sorun bildirerek bilet açabilir veya fotoğraf yükleyebilir, akıllı ev cihazlarınızı senaryolar oluşturarak ve planlayarak kontrol edebilirsiniz. Ayrıca, bu senaryoları bağlı sensörler aracılığıyla tetikleyebilir, sorunsuz bir otomasyon sağlar.",
+            "Quartiers, evinizi yönetmeniz için geliştirilmiş bir akıllı tesis yönetimi uygulamasıdır. Tesis yönetimine sorun bildirerek destek talebi oluşturabilir veya fotoğraf yükleyebilir, akıllı ev cihazlarınızı senaryolar oluşturarak ve planlayarak kontrol edebilirsiniz. Senaryolar bağlı sensörlerle de tetiklenebilir.",
             "Aylık enerji kullanımınızı detaylı grafiklerle takip edebilir ve temizlikçi veya kuaför gibi hizmet sağlayıcıları uygulama üzerinden kiralayabilirsiniz. Akıllı kilitlerinizi yöneterek geçici veya kalıcı erişim verebilir ve tek bir platformdan birden fazla evi kolayca kontrol edebilirsiniz.",
+            "Quartiers’i uçtan uca tasarlayıp geliştirdim: React Native ve Expo uygulaması, Docker üzerinde çalışan Node.js mikroservisleri, App Store ve Google Play yayınları ve OTA güncellemeleri.",
         ],
         assetRows: [
             {
@@ -220,6 +323,10 @@ const projects: Project[] = [
         slug: "construction-surveillance",
         seoDescription: "İnşaat sahaları için geliştirilen gözetim sistemini inceleyin: Dahua ve Instar kameralar, OpenWeather entegrasyonu, kayıtlar ve alarm takibi.",
         title: "İnşaat Alanı Gözetim Sistemi",
+        name: "İnşaat Alanı Gözetim Sistemi",
+        role: "Uçtan uca geliştirme ve kurulum",
+        highlight: "50+ lokasyon, 200 kamera",
+        stack: ["React", "Node.js", "MongoDB"],
         summary:
             "Dahua ve Instar kameraları ile OpenWeather verilerini kullanan, Almanya’daki inşaat alanları için geliştirilmiş bir gözetim sistemi. Thelen Holding’e bağlı SV Gebäudeautomation ve connect2 şirketleriyle ortak bir proje.",
         projectUrl: "https://surveillance.svg-solutions.com",
@@ -232,7 +339,8 @@ const projects: Project[] = [
         tags: ["React", "NodeJS", "MongoDB", "Dahua", "Instar"],
         paragraphs: [
             "Bu proje, Almanya’daki inşaat sahaları için Dahua ve Instar kameralarını OpenWeather verileriyle entegre eden bir gözetim sistemidir. Thelen Holding bünyesindeki SV Gebäudeautomation ve connect2 ile iş birliği içinde geliştirilen sistem, güvenliği ve operasyonel verimliliği artırır. Kullanıcılar, inşaat alanlarını sisteme ekleyerek beş günlük hava tahminlerini görüntüleyebilir ve çalışma koşullarını buna göre planlayabilirler.",
-            "Sistem, günlük hava durumu verilerini kaydederek işçi koşullarının ve şantiye durumunun izlenmesine olanak tanır. Zaman çizelgesi özelliği, geçmiş kamera kayıtlarının görüntülenmesini ve indirilmesini sağlarken, konum bazlı hava durumu verileri Excel formatında dışa aktarılabilir. Ayrıca, gözetim kulelerinden gelen alarm bildirimlerinden oluşturulan biletler takip edilip indirilebilir, böylece güvenlik olaylarının düzgün şekilde belgelenmesi sağlanır.",
+            "Sistem, günlük hava durumu verilerini kaydederek işçi koşullarının ve şantiye durumunun izlenmesine olanak tanır. Zaman çizelgesi özelliği, geçmiş kamera kayıtlarının görüntülenmesini ve indirilmesini sağlarken, konum bazlı hava durumu verileri Excel formatında dışa aktarılabilir. Ayrıca, gözetim kulelerinden gelen alarm bildirimlerinden oluşturulan kayıtlar takip edilip indirilebilir, böylece güvenlik olaylarının düzgün şekilde belgelenmesi sağlanır.",
+            "Platformu uçtan uca geliştirip yayına aldım. Sistem hâlâ 50’den fazla lokasyonda, 200 kamerayla kullanılıyor.",
         ],
         assetRows: [
             {
@@ -269,6 +377,10 @@ const projects: Project[] = [
         slug: "building-deficiency-management",
         seoDescription: "PlanRadar ve EVVA akıllı kilit entegrasyonu projesini inceleyin: bina sorun takibi, teknisyen erişim izinleri ve Stripe ödeme entegrasyonu.",
         title: "Bina Hata Yönetim Sistemi",
+        name: "Bina Hata Yönetim Sistemi",
+        role: "Mimari, teslim ve ekip liderliği",
+        highlight: "3.000+ kullanıcı, 300 kilit",
+        stack: ["React", "Node.js", "MongoDB"],
         summary:
             "EVVA’nın akıllı kilitlerini entegre eden, atanan görevlerin gerçek zamanlı takibini ve bakım personeli için kontrollü erişimi sağlayan bir bina sorun bildirim sistemi.",
         projectUrl: "https://accessportal.svg-solutions.com",
@@ -289,6 +401,7 @@ const projects: Project[] = [
         paragraphs: [
             "Bu sistem, PlanRadar’ın bina sorun bildirim platformunu EVVA’nın akıllı kilitleriyle entegre ederek, sorunların ve atanan personelin gerçek zamanlı takibini sağlar. Erişim izinleri, özel kapı yapılandırmasına göre dinamik olarak verilir ve yalnızca yetkili teknisyenlerin belirlenen alanlara girişine izin verilir. Sorun çözüldüğünde erişim otomatik olarak iptal edilir.",
             "Teknisyenler, kapıları telefon veya RFID çipi kullanarak açabilir, bu da güvenliği ve verimliliği artırır. SV Gebäudeautomation, EVVA GmbH ve PlanRadar ile iş birliği içinde geliştirilen sistem, kullanım kredilerini yönetmek için Stripe destekli çevrimiçi ödeme entegrasyonuna sahiptir.",
+            "Bu sistem, SV Gebäudeautomation için React, Node.js, MongoDB ve EVVA AirKey ile tasarlayıp teslim ettiğim erişim yönetimi platformlarından biridir. Bu platformlar birlikte 3.000’den fazla kullanıcıyı ve 300 bağlı kilidi destekliyor. Bu süreçte 3 ila 10 kişilik ekiplere liderlik ettim; sunucu kurulumu, yayın süreçleri ve canlı ortam operasyonları da bendeydi.",
         ],
         assetRows: [
             {
@@ -332,6 +445,8 @@ const projects: Project[] = [
         slug: "zeynep-dikdus-website",
         seoDescription: "Psikoterapist Zeynep Dikdüş için Next.js ile geliştirilen kişisel web sitesi: özgün çizimler, özel arayüz tasarımı ve içerik yönetim sistemi.",
         title: "Kişisel Web Sitesi - Terapist Zeynep Dikdüş",
+        name: "Zeynep Dikdüş",
+        stack: ["Next.js", "CMS"],
         summary:
             "Psikoterapist Zeynep Dikdüş’ün kişisel web sitesi. Kendi çizimleri ve illüstrasyonlarıyla özel olarak tasarlandı.",
         projectUrl: "https://zeynepdikdus.com",
@@ -395,6 +510,9 @@ const projects: Project[] = [
         slug: "atolye-ankara-website",
         seoDescription: "Atölye Ankara için Gatsby ve Strapi ile geliştirilen kurumsal web sitesini inceleyin: içerik yönetimi, atölye talepleri ve etkinlik katılımı.",
         title: "Kurumsal Web Sitesi - Atölye Ankara",
+        name: "Atölye Ankara",
+        role: "Tasarım ve geliştirme",
+        stack: ["Gatsby", "Strapi"],
         summary:
             "Ankara Kalkınma Ajansı tarafından desteklenen “Atölye Ankara” projesi için geliştirilen CMS web sitesi. Bu proje, gençlerin istihdam edilebilirliğini artırmak amacıyla FabLab hizmetlerine ve ileri teknoloji eğitimine ücretsiz erişim sağlamaktadır.",
         featuredImages: [
@@ -406,7 +524,7 @@ const projects: Project[] = [
         tags: ["Gatsby", "Strapi", "CMS Sistemi"],
         paragraphs: [
             "Ankara Kalkınma Ajansı tarafından desteklenen “Atölye Ankara” projesi, gençleri güçlendirmek için ileri teknoloji eğitimi sunarak ve FabLab hizmetlerine ücretsiz erişim sağlayarak inovasyonu teşvik etmeyi amaçlamaktadır. Bu girişim, Ankaralıların fikirlerini prototiplere dönüştürmesine olanak tanıyarak topluluk içinde yaratıcılığı ve inovasyonu desteklemektedir.",
-            "Bu proje için Gatsby ve Strapi kullanarak web sitesini tasarlayıp geliştirdim ve kullanıcı dostu, kesintisiz bir deneyim sağladım. Bu teknolojiler sayesinde, kullanıcıların atölye taleplerinde bulunmasını ve çeşitli etkinliklere katılmasını kolaylaştıran dinamik bir platform oluşturdum.",
+            "Web sitesini Gatsby ve Strapi ile tasarlayıp geliştirdim. Ziyaretçiler atölye talebi gönderebiliyor ve etkinliklere kaydolabiliyor.",
         ],
         assetRows: [
             {
