@@ -322,7 +322,7 @@ Reuse these wrappers rather than duplicating their animation behavior:
 <BouncingBox duration={8}>{supportingImage}</BouncingBox>
 ```
 
-**WelcomeSection choreography:** desktop text enters with 0–350ms delays; text fades last 550–600ms, project entrances last 650ms, and both CTAs share a 550ms reveal after 350ms (900ms total from their viewport trigger). Below 900px, entrance delays are zero. The primary project image is preloaded with responsive `sizes` only at widths of 900px and above; each project preview waits for its image load before revealing. FitNLit and IhrHaus stay still after entrance; only Actio and Zeynep Dikdüş float on desktop, over 8- and 10-second cycles. Project positioning uses CSS breakpoints to avoid a hydration-time layout switch.
+**WelcomeSection choreography:** desktop text enters with 0–350ms delays; text fades last 550–600ms, project entrances last 650ms, and both CTAs share a 550ms reveal after 350ms (900ms total from their viewport trigger). Below 900px, entrance delays are zero. The primary project image is preloaded with responsive `sizes` only at widths of 900px and above; each project preview waits for its image load before revealing. FitNLit and IhrHaus (top browser preview) stay still after entrance; only Actio and Jourlay (bottom browser preview) float on desktop, over 8- and 10-second cycles. Project positioning uses CSS breakpoints to avoid a hydration-time layout switch.
 
 ### Footer
 
