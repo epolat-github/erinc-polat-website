@@ -3,7 +3,6 @@ import { Box, Container, Grid2, Stack, Typography } from "@mui/material";
 import colors, { semanticColors } from "@/utils/colors";
 import spacing from "@/utils/spacing";
 import MyWorkCard from "@/components/MyWorkCard";
-import ContactClosing from "@/components/ContactClosing";
 import Footer from "@/components/Footer";
 import RevealItem from "@/components/RevealItem";
 import projectsEn from "@/data/projects.en";
@@ -120,8 +119,6 @@ const Projects = async () => {
                             </Grid2>
                         ))}
                     </Grid2>
-
-                    <ContactClosing locale={locale} analyticsLocation="projects_closing" />
                 </Container>
             </Box>
             <Footer />

@@ -13,7 +13,6 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { createPageMetadata, projectShareImage } from "@/utils/seo";
 import AnimatedTextLink from "@/components/AnimatedTextLink";
-import ContactClosing from "@/components/ContactClosing";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import StickyColumn from "@/components/StickyColumn";
@@ -101,6 +100,7 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                 maxWidth="xl"
                 sx={{
                     display: "flex",
+                    pb: { xs: spacing.small, md: spacing.big },
                 }}
                 spacing={spacing.small}
             >
@@ -228,10 +228,6 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                         {t("next_project", { title: nextProject.title })}
                     </AnimatedTextLink>
                 )}
-
-                <Box sx={{ pb: { xs: spacing.small, md: spacing.big } }}>
-                    <ContactClosing locale={locale} analyticsLocation="project_detail_closing" />
-                </Box>
             </Container>
         </Box>
         <Footer />

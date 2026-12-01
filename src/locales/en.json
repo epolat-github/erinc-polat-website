@@ -107,10 +107,7 @@
         "metadata_title": "Projects | Erinç Polat",
         "metadata_description": "Explore Erinç Polat’s projects: React Native mobile apps, Next.js and Gatsby websites, plus IoT, smart lock and camera system integrations.",
         "title": "Projects",
-        "subtitle": "Mobile apps, websites and enterprise integrations I’ve worked on.",
-        "contact_title": "Working on a similar product?",
-        "contact_description": "Share your idea and what you need, and I’ll get back to you with how I can help.",
-        "contact_cta": "Tell me about your project"
+        "subtitle": "Mobile apps, websites and enterprise integrations I’ve worked on."
     },
     "footer": {
         "text": "Have a project in mind? Write to me.",

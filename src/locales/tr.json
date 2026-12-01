@@ -107,10 +107,7 @@
         "metadata_title": "Projeler | Erinç Polat",
         "metadata_description": "Erinç Polat’ın projelerini inceleyin: React Native mobil uygulamalar, Next.js ve Gatsby web siteleri, IoT, akıllı kilit ve kamera sistemi entegrasyonları.",
         "title": "Projeler",
-        "subtitle": "Üzerinde çalıştığım mobil uygulamalar, web siteleri ve kurumsal entegrasyonlar.",
-        "contact_title": "Benzer bir ürün üzerinde mi çalışıyorsunuz?",
-        "contact_description": "Fikrinizi ve ihtiyaçlarınızı paylaşın, size nasıl yardımcı olabileceğimi anlatayım.",
-        "contact_cta": "Projenizi anlatın"
+        "subtitle": "Üzerinde çalıştığım mobil uygulamalar, web siteleri ve kurumsal entegrasyonlar."
     },
     "footer": {
         "text": "Aklınızda bir proje mi var? Bana yazın.",
