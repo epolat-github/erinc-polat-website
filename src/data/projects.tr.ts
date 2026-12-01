@@ -132,23 +132,6 @@ const projects: Project[] = [
                     url: "/projects/jourlay/jourlay-search.webp",
                     alt: "Filtreli Jourlay konaklama arama sonuçları",
                 },
-            {
-                type: "MULTIPLE",
-                images: [
-                    {
-                        url: "/projects/jourlay/jourlay-mobile-home.webp",
-                        alt: "Jourlay mobil ana sayfa",
-                    },
-                    {
-                        url: "/projects/jourlay/jourlay-mobile-search.webp",
-                        alt: "Jourlay mobil arama sonuçları",
-                    },
-                    {
-                        url: "/projects/jourlay/jourlay-mobile-villa.webp",
-                        alt: "Jourlay mobil villa sayfası",
-                    },
-                ],
-            },
             },
             {
                 type: "SINGLE",
@@ -157,10 +140,40 @@ const projects: Project[] = [
                     alt: "Fotoğraf galerili Jourlay villa detay sayfası",
                 },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-villa-booking.webp",
+                    alt: "Rezervasyon paneli ve fiyat özetiyle Jourlay villa detayları",
+                },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-availability.webp",
+                    alt: "Günlük fiyatlı Jourlay müsaitlik takvimi",
+                },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-reservation.webp",
+                    alt: "Ödeme dökümüyle Jourlay ön rezervasyon talebi",
+                },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-about.webp",
+                    alt: "Jourlay hakkımızda sayfası",
+                },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-about-philosophy.webp",
+                    alt: "Jourlay hakkımızda sayfasındaki felsefe bölümü",
+                },
             },
         ],
     },

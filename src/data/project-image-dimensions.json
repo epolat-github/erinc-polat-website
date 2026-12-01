@@ -159,23 +159,31 @@
     "width": 1200,
     "height": 630
   },
+  "/projects/jourlay/jourlay-about-philosophy.webp": {
+    "width": 3078,
+    "height": 2058
+  },
+  "/projects/jourlay/jourlay-about.webp": {
+    "width": 3078,
+    "height": 2058
+  },
+  "/projects/jourlay/jourlay-availability.webp": {
+    "width": 3078,
+    "height": 2058
+  },
   "/projects/jourlay/jourlay-home.webp": {
     "width": 3078,
     "height": 2058
   },
-  "/projects/jourlay/jourlay-mobile-home.webp": {
-    "width": 1592,
-    "height": 2824
-  },
-  "/projects/jourlay/jourlay-mobile-search.webp": {
-    "width": 1592,
-    "height": 2824
-  },
-  "/projects/jourlay/jourlay-mobile-villa.webp": {
-    "width": 1592,
-    "height": 2824
+  "/projects/jourlay/jourlay-reservation.webp": {
+    "width": 3078,
+    "height": 2058
   },
   "/projects/jourlay/jourlay-search.webp": {
+    "width": 3078,
+    "height": 2058
+  },
+  "/projects/jourlay/jourlay-villa-booking.webp": {
     "width": 3078,
     "height": 2058
   },

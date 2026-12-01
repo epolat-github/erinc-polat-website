@@ -132,23 +132,6 @@ const projects: Project[] = [
                     url: "/projects/jourlay/jourlay-search.webp",
                     alt: "Jourlay accommodation search results with filters",
                 },
-            {
-                type: "MULTIPLE",
-                images: [
-                    {
-                        url: "/projects/jourlay/jourlay-mobile-home.webp",
-                        alt: "Jourlay mobile home page",
-                    },
-                    {
-                        url: "/projects/jourlay/jourlay-mobile-search.webp",
-                        alt: "Jourlay mobile search results",
-                    },
-                    {
-                        url: "/projects/jourlay/jourlay-mobile-villa.webp",
-                        alt: "Jourlay mobile villa page",
-                    },
-                ],
-            },
             },
             {
                 type: "SINGLE",
@@ -157,10 +140,40 @@ const projects: Project[] = [
                     alt: "Jourlay villa detail page with photo gallery",
                 },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-villa-booking.webp",
+                    alt: "Jourlay villa details with the booking panel and price summary",
+                },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-availability.webp",
+                    alt: "Jourlay availability calendar with daily prices",
+                },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-reservation.webp",
+                    alt: "Jourlay pre-reservation request with payment breakdown",
+                },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-about.webp",
+                    alt: "Jourlay about page",
+                },
             },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/jourlay/jourlay-about-philosophy.webp",
+                    alt: "Jourlay about page philosophy section",
+                },
             },
         ],
     },
