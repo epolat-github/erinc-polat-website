@@ -5,8 +5,12 @@ const projects: Project[] = [
         slug: "fitnlit",
         seoDescription: "Explore the FitNLit mobile app project: workout guidance, meal planning, and personal progress tracking developed with React Native.",
         title: "FitNLit - Your Fitness Helper",
+        name: "FitNLit",
+        category: "Mobile app · iOS and Android",
+        role: "Design and development from scratch",
+        stack: ["React Native", "Expo", "TypeScript"],
         summary:
-            "A fitness helper for you! You can see your workouts, plan your meals, track your calorie and personal goals, visualize the process of your body throughout the usage!",
+            "A fitness app for following workouts and meal plans, tracking calories and personal goals, and seeing body progress over time.",
         featuredImages: [
             {
                 url: "/projects/fitnlit/fitnlit-multiple.webp",
@@ -93,6 +97,11 @@ const projects: Project[] = [
         slug: "jourlay",
         seoDescription: "Explore Jourlay, a multilingual villa rental and booking platform with 700+ listings, built with Next.js, Payload CMS, PostgreSQL and Redis.",
         title: "Jourlay - Villa Rental and Booking Platform",
+        name: "Jourlay",
+        category: "Web platform · Villa booking",
+        role: "End-to-end design and development",
+        highlight: "700+ listings",
+        stack: ["Next.js", "Payload CMS", "PostgreSQL"],
         summary:
             "A multilingual villa rental platform for searching listings, checking availability and booking online with card or installment payments.",
         projectUrl: "https://www.jourlay.com",
@@ -109,6 +118,7 @@ const projects: Project[] = [
             "I also implemented the credit card and installment payment workflows, customer accounts and reservation lookup, a media pipeline on Cloudflare Images, and the containerized production infrastructure.",
         ],
         assetRows: [
+            },
             {
                 type: "SINGLE",
                 image: {
@@ -122,7 +132,6 @@ const projects: Project[] = [
                     url: "/projects/jourlay/jourlay-search.webp",
                     alt: "Jourlay accommodation search results with filters",
                 },
-            },
             {
                 type: "MULTIPLE",
                 images: [
@@ -140,6 +149,7 @@ const projects: Project[] = [
                     },
                 ],
             },
+            },
             {
                 type: "SINGLE",
                 image: {
@@ -147,12 +157,22 @@ const projects: Project[] = [
                     alt: "Jourlay villa detail page with photo gallery",
                 },
             },
+            },
+            },
+            },
+            },
+            },
         ],
     },
     {
         slug: "actio",
         seoDescription: "Explore the Actio event management app: React Native development with offline QR check-in, notifications, surveys, and event sharing.",
         title: "Actio - Event Management",
+        name: "Actio",
+        category: "Mobile app · iOS and Android",
+        role: "End-to-end design and development",
+        highlight: "Used at 100+ events",
+        stack: ["React Native", "Expo", "SQLite"],
         summary:
             "An event app for joining events, getting reminders, and taking part in posts and surveys.",
         projectUrl: "https://actioevents.com",
@@ -222,6 +242,10 @@ const projects: Project[] = [
         slug: "quartiers",
         seoDescription: "Explore the Quartiers smart facility management project: mobile IoT device control, energy tracking, smart locks, and access management.",
         title: "Quartiers - Smart Facility Management",
+        name: "Quartiers",
+        category: "Mobile app · iOS and Android",
+        role: "End to end: app, backend and store releases",
+        stack: ["React Native", "Expo", "Node.js"],
         summary:
             "A smart home and facility app for controlling devices, tracking energy use and requesting services.",
         featuredImages: [
@@ -283,6 +307,11 @@ const projects: Project[] = [
         slug: "construction-surveillance",
         seoDescription: "Explore a construction surveillance system integrating Dahua and Instar cameras with OpenWeather data, recordings, and alarm tracking.",
         title: "Construction Area Surveillance System",
+        name: "Construction Area Surveillance System",
+        category: "Web platform · IP cameras",
+        role: "End-to-end development and deployment",
+        highlight: "50+ locations, 200 cameras",
+        stack: ["React", "Node.js", "MongoDB"],
         summary:
             "A surveillance system that utilizes Dahua and Instar cameras with OpenWeather data for the construction areas in Germany. A collab project with SV Gebäudeautomation and connect2, companies of Thelen Holding.",
         projectUrl: "https://surveillance.svg-solutions.com",
@@ -333,6 +362,11 @@ const projects: Project[] = [
         slug: "building-deficiency-management",
         seoDescription: "Explore the PlanRadar and EVVA smart lock integration: building issue tracking, technician access permissions, and Stripe payment integration.",
         title: "Building Deficiency Management System",
+        name: "Building Deficiency Management System",
+        category: "Web platform · Smart locks",
+        role: "Architecture, delivery and team lead",
+        highlight: "3,000+ users, 300 locks",
+        stack: ["React", "Node.js", "MongoDB"],
         summary:
             "A building issue reporting system that integrates EVVA’s smart locks, enabling real-time tracking of assigned tasks and controlled access for maintenance personnel.",
         projectUrl: "https://accessportal.svg-solutions.com",
@@ -397,6 +431,9 @@ const projects: Project[] = [
         slug: "zeynep-dikdus-website",
         seoDescription: "A custom Next.js website for psychotherapist Zeynep Dikdüş, featuring original illustrations, tailored interface design, and content management.",
         title: "Personal Website - Therapist Zeynep Dikdüş",
+        name: "Zeynep Dikdüş",
+        category: "Website · Personal",
+        stack: ["Next.js", "CMS"],
         summary:
             "A personal website of Psychotherapist Zeynep Dikdüş. Specifically designed for her, with her own drawings and illustrations.",
         projectUrl: "https://zeynepdikdus.com",
@@ -460,6 +497,10 @@ const projects: Project[] = [
         slug: "atolye-ankara-website",
         seoDescription: "Explore the Atölye Ankara corporate website built with Gatsby and Strapi, supporting content management, workshop requests, and event participation.",
         title: "Corporate Website - Atölye Ankara",
+        name: "Atölye Ankara",
+        category: "Website · Corporate",
+        role: "Design and development",
+        stack: ["Gatsby", "Strapi"],
         summary:
             "CMS Website for the “Atölye Ankara” project, which, supported by the Ankara Development Agency, provides free access to FabLab services and advanced technology education to enhance youth employability.",
         featuredImages: [

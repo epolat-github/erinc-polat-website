@@ -29,8 +29,12 @@ const MyWorksSection = async () => {
             return (
                 <MyWorkCard
                     key={project.slug}
-                    title={project.title}
+                    title={project.name}
                     description={project.summary}
+                    category={project.category}
+                    role={project.role}
+                    highlight={project.highlight}
+                    stack={project.stack}
                     images={project.featuredImages}
                     href={`/projects/${project.slug}`}
                     animationDirection={animationDirection}

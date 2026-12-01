@@ -5,8 +5,12 @@ const projects: Project[] = [
         slug: "fitnlit",
         seoDescription: "FitNLit mobil uygulama projesini inceleyin: React Native ile geliştirilen antrenman, beslenme planı ve kişisel gelişim takibi özellikleri.",
         title: "FitNLit - Fitness Yardımcınız",
+        name: "FitNLit",
+        category: "Mobil uygulama · iOS ve Android",
+        role: "Sıfırdan tasarım ve geliştirme",
+        stack: ["React Native", "Expo", "TypeScript"],
         summary:
-            "Size özel fitness yardımcınız! Antrenmanlarınızı görebilir, yemeklerinizi planlayabilir, kalori ve kişisel hedeflerinizi takip edebilir, vücudunuzun gelişimini süreç boyunca görselleştirebilirsiniz!",
+            "Antrenman ve beslenme planlarını takip etmek, kalori ve kişisel hedefleri izlemek ve vücut gelişimini zaman içinde görmek için bir fitness uygulaması.",
         featuredImages: [
             {
                 url: "/projects/fitnlit/fitnlit-multiple.webp",
@@ -93,6 +97,11 @@ const projects: Project[] = [
         slug: "jourlay",
         seoDescription: "700'den fazla ilanı olan çok dilli villa kiralama ve rezervasyon platformu Jourlay'i inceleyin: Next.js, Payload CMS, PostgreSQL ve Redis.",
         title: "Jourlay - Villa Kiralama ve Rezervasyon Platformu",
+        name: "Jourlay",
+        category: "Web platformu · Villa rezervasyonu",
+        role: "Uçtan uca tasarım ve geliştirme",
+        highlight: "700+ ilan",
+        stack: ["Next.js", "Payload CMS", "PostgreSQL"],
         summary:
             "İlanları aramak, müsaitliği görmek ve kartla ya da taksitle çevrimiçi rezervasyon yapmak için çok dilli bir villa kiralama platformu.",
         projectUrl: "https://www.jourlay.com",
@@ -109,6 +118,7 @@ const projects: Project[] = [
             "Kredi kartı ve taksitli ödeme akışlarını, müşteri hesaplarını ve rezervasyon sorgulamayı, Cloudflare Images üzerinde çalışan görsel altyapısını ve container tabanlı canlı ortam altyapısını da ben geliştirdim.",
         ],
         assetRows: [
+            },
             {
                 type: "SINGLE",
                 image: {
@@ -122,7 +132,6 @@ const projects: Project[] = [
                     url: "/projects/jourlay/jourlay-search.webp",
                     alt: "Filtreli Jourlay konaklama arama sonuçları",
                 },
-            },
             {
                 type: "MULTIPLE",
                 images: [
@@ -140,6 +149,7 @@ const projects: Project[] = [
                     },
                 ],
             },
+            },
             {
                 type: "SINGLE",
                 image: {
@@ -147,12 +157,22 @@ const projects: Project[] = [
                     alt: "Fotoğraf galerili Jourlay villa detay sayfası",
                 },
             },
+            },
+            },
+            },
+            },
+            },
         ],
     },
     {
         slug: "actio",
         seoDescription: "Actio etkinlik yönetimi uygulamasını inceleyin: React Native, QR kod ile çevrimdışı giriş, bildirimler, anketler ve etkinlik paylaşımları.",
         title: "Actio - Etkinlik Yönetimi",
+        name: "Actio",
+        category: "Mobil uygulama · iOS ve Android",
+        role: "Uçtan uca tasarım ve geliştirme",
+        highlight: "100+ etkinlikte kullanıldı",
+        stack: ["React Native", "Expo", "SQLite"],
         summary:
             "Etkinliklere katılmak, hatırlatma almak, paylaşım ve anketlere katılmak için bir etkinlik uygulaması.",
         projectUrl: "https://actioevents.com",
@@ -222,6 +242,10 @@ const projects: Project[] = [
         slug: "quartiers",
         seoDescription: "Quartiers akıllı tesis yönetimi projesini inceleyin: mobil uygulamada IoT cihaz kontrolü, enerji takibi, akıllı kilitler ve erişim yönetimi.",
         title: "Quartiers - Akıllı Tesis Yönetimi",
+        name: "Quartiers",
+        category: "Mobil uygulama · iOS ve Android",
+        role: "Uçtan uca: uygulama, backend ve mağaza yayını",
+        stack: ["React Native", "Expo", "Node.js"],
         summary:
             "Cihazları kontrol etmek, enerji kullanımını takip etmek ve hizmet talep etmek için bir akıllı ev ve tesis uygulaması.",
         featuredImages: [
@@ -283,6 +307,11 @@ const projects: Project[] = [
         slug: "construction-surveillance",
         seoDescription: "İnşaat sahaları için geliştirilen gözetim sistemini inceleyin: Dahua ve Instar kameralar, OpenWeather entegrasyonu, kayıtlar ve alarm takibi.",
         title: "İnşaat Alanı Gözetim Sistemi",
+        name: "İnşaat Alanı Gözetim Sistemi",
+        category: "Web platformu · IP kamera",
+        role: "Uçtan uca geliştirme ve kurulum",
+        highlight: "50+ lokasyon, 200 kamera",
+        stack: ["React", "Node.js", "MongoDB"],
         summary:
             "Dahua ve Instar kameraları ile OpenWeather verilerini kullanan, Almanya’daki inşaat alanları için geliştirilmiş bir gözetim sistemi. Thelen Holding’e bağlı SV Gebäudeautomation ve connect2 şirketleriyle ortak bir proje.",
         projectUrl: "https://surveillance.svg-solutions.com",
@@ -333,6 +362,11 @@ const projects: Project[] = [
         slug: "building-deficiency-management",
         seoDescription: "PlanRadar ve EVVA akıllı kilit entegrasyonu projesini inceleyin: bina sorun takibi, teknisyen erişim izinleri ve Stripe ödeme entegrasyonu.",
         title: "Bina Hata Yönetim Sistemi",
+        name: "Bina Hata Yönetim Sistemi",
+        category: "Web platformu · Akıllı kilit",
+        role: "Mimari, teslim ve ekip liderliği",
+        highlight: "3.000+ kullanıcı, 300 kilit",
+        stack: ["React", "Node.js", "MongoDB"],
         summary:
             "EVVA’nın akıllı kilitlerini entegre eden, atanan görevlerin gerçek zamanlı takibini ve bakım personeli için kontrollü erişimi sağlayan bir bina sorun bildirim sistemi.",
         projectUrl: "https://accessportal.svg-solutions.com",
@@ -397,6 +431,9 @@ const projects: Project[] = [
         slug: "zeynep-dikdus-website",
         seoDescription: "Psikoterapist Zeynep Dikdüş için Next.js ile geliştirilen kişisel web sitesi: özgün çizimler, özel arayüz tasarımı ve içerik yönetim sistemi.",
         title: "Kişisel Web Sitesi - Terapist Zeynep Dikdüş",
+        name: "Zeynep Dikdüş",
+        category: "Web sitesi · Kişisel",
+        stack: ["Next.js", "CMS"],
         summary:
             "Psikoterapist Zeynep Dikdüş’ün kişisel web sitesi. Kendi çizimleri ve illüstrasyonlarıyla özel olarak tasarlandı.",
         projectUrl: "https://zeynepdikdus.com",
@@ -460,6 +497,10 @@ const projects: Project[] = [
         slug: "atolye-ankara-website",
         seoDescription: "Atölye Ankara için Gatsby ve Strapi ile geliştirilen kurumsal web sitesini inceleyin: içerik yönetimi, atölye talepleri ve etkinlik katılımı.",
         title: "Kurumsal Web Sitesi - Atölye Ankara",
+        name: "Atölye Ankara",
+        category: "Web sitesi · Kurumsal",
+        role: "Tasarım ve geliştirme",
+        stack: ["Gatsby", "Strapi"],
         summary:
             "Ankara Kalkınma Ajansı tarafından desteklenen “Atölye Ankara” projesi için geliştirilen CMS web sitesi. Bu proje, gençlerin istihdam edilebilirliğini artırmak amacıyla FabLab hizmetlerine ve ileri teknoloji eğitimine ücretsiz erişim sağlamaktadır.",
         featuredImages: [

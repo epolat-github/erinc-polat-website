@@ -104,8 +104,12 @@ const Projects = async () => {
                                     analyticsLocation="project_list"
                                     entranceDelay={0.32}
                                     titleComponent="h2"
-                                    title={project.title}
+                                    title={project.name}
                                     description={project.summary}
+                                    category={project.category}
+                                    role={project.role}
+                                    highlight={project.highlight}
+                                    stack={project.stack}
                                     images={project.featuredImages}
                                     href={`/projects/${project.slug}`}
                                     sizes={`(min-width: 1200px) ${560 / Math.max(project.featuredImages.length, 1)}px, (min-width: 600px) calc((100vw - 80px) / ${2 * Math.max(project.featuredImages.length, 1)}), calc((100vw - 32px) / ${Math.max(project.featuredImages.length, 1)})`}
