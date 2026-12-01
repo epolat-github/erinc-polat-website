@@ -31,7 +31,6 @@ const MyWorksSection = async () => {
                     key={project.slug}
                     title={project.name}
                     description={project.summary}
-                    category={project.category}
                     role={project.role}
                     highlight={project.highlight}
                     stack={project.stack}

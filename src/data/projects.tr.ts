@@ -6,7 +6,6 @@ const projects: Project[] = [
         seoDescription: "FitNLit mobil uygulama projesini inceleyin: React Native ile geliştirilen antrenman, beslenme planı ve kişisel gelişim takibi özellikleri.",
         title: "FitNLit - Fitness Yardımcınız",
         name: "FitNLit",
-        category: "Mobil uygulama · iOS ve Android",
         role: "Sıfırdan tasarım ve geliştirme",
         stack: ["React Native", "Expo", "TypeScript"],
         summary:
@@ -98,7 +97,6 @@ const projects: Project[] = [
         seoDescription: "700'den fazla ilanı olan çok dilli villa kiralama ve rezervasyon platformu Jourlay'i inceleyin: Next.js, Payload CMS, PostgreSQL ve Redis.",
         title: "Jourlay - Villa Kiralama ve Rezervasyon Platformu",
         name: "Jourlay",
-        category: "Web platformu · Villa rezervasyonu",
         role: "Uçtan uca tasarım ve geliştirme",
         highlight: "700+ ilan",
         stack: ["Next.js", "Payload CMS", "PostgreSQL"],
@@ -189,7 +187,6 @@ const projects: Project[] = [
         seoDescription: "Actio etkinlik yönetimi uygulamasını inceleyin: React Native, QR kod ile çevrimdışı giriş, bildirimler, anketler ve etkinlik paylaşımları.",
         title: "Actio - Etkinlik Yönetimi",
         name: "Actio",
-        category: "Mobil uygulama · iOS ve Android",
         role: "Uçtan uca tasarım ve geliştirme",
         highlight: "100+ etkinlikte kullanıldı",
         stack: ["React Native", "Expo", "SQLite"],
@@ -263,7 +260,6 @@ const projects: Project[] = [
         seoDescription: "Quartiers akıllı tesis yönetimi projesini inceleyin: mobil uygulamada IoT cihaz kontrolü, enerji takibi, akıllı kilitler ve erişim yönetimi.",
         title: "Quartiers - Akıllı Tesis Yönetimi",
         name: "Quartiers",
-        category: "Mobil uygulama · iOS ve Android",
         role: "Uçtan uca: uygulama, backend ve mağaza yayını",
         stack: ["React Native", "Expo", "Node.js"],
         summary:
@@ -328,7 +324,6 @@ const projects: Project[] = [
         seoDescription: "İnşaat sahaları için geliştirilen gözetim sistemini inceleyin: Dahua ve Instar kameralar, OpenWeather entegrasyonu, kayıtlar ve alarm takibi.",
         title: "İnşaat Alanı Gözetim Sistemi",
         name: "İnşaat Alanı Gözetim Sistemi",
-        category: "Web platformu · IP kamera",
         role: "Uçtan uca geliştirme ve kurulum",
         highlight: "50+ lokasyon, 200 kamera",
         stack: ["React", "Node.js", "MongoDB"],
@@ -383,7 +378,6 @@ const projects: Project[] = [
         seoDescription: "PlanRadar ve EVVA akıllı kilit entegrasyonu projesini inceleyin: bina sorun takibi, teknisyen erişim izinleri ve Stripe ödeme entegrasyonu.",
         title: "Bina Hata Yönetim Sistemi",
         name: "Bina Hata Yönetim Sistemi",
-        category: "Web platformu · Akıllı kilit",
         role: "Mimari, teslim ve ekip liderliği",
         highlight: "3.000+ kullanıcı, 300 kilit",
         stack: ["React", "Node.js", "MongoDB"],
@@ -452,7 +446,6 @@ const projects: Project[] = [
         seoDescription: "Psikoterapist Zeynep Dikdüş için Next.js ile geliştirilen kişisel web sitesi: özgün çizimler, özel arayüz tasarımı ve içerik yönetim sistemi.",
         title: "Kişisel Web Sitesi - Terapist Zeynep Dikdüş",
         name: "Zeynep Dikdüş",
-        category: "Web sitesi · Kişisel",
         stack: ["Next.js", "CMS"],
         summary:
             "Psikoterapist Zeynep Dikdüş’ün kişisel web sitesi. Kendi çizimleri ve illüstrasyonlarıyla özel olarak tasarlandı.",
@@ -518,7 +511,6 @@ const projects: Project[] = [
         seoDescription: "Atölye Ankara için Gatsby ve Strapi ile geliştirilen kurumsal web sitesini inceleyin: içerik yönetimi, atölye talepleri ve etkinlik katılımı.",
         title: "Kurumsal Web Sitesi - Atölye Ankara",
         name: "Atölye Ankara",
-        category: "Web sitesi · Kurumsal",
         role: "Tasarım ve geliştirme",
         stack: ["Gatsby", "Strapi"],
         summary:

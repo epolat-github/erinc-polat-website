@@ -38,8 +38,6 @@ export interface Project {
     title: string;
     /** Short name for cards, e.g. "Actio". */
     name: string;
-    /** Project type shown above the card title, e.g. "Mobile app · iOS and Android". */
-    category: string;
     /** The owner's role, shown on cards. Omit when it is not documented. */
     role?: string;
     /** One verified result for cards. Only facts from the owner's CV or the project itself. */

@@ -6,7 +6,6 @@ const projects: Project[] = [
         seoDescription: "Explore the FitNLit mobile app project: workout guidance, meal planning, and personal progress tracking developed with React Native.",
         title: "FitNLit - Your Fitness Helper",
         name: "FitNLit",
-        category: "Mobile app · iOS and Android",
         role: "Design and development from scratch",
         stack: ["React Native", "Expo", "TypeScript"],
         summary:
@@ -98,7 +97,6 @@ const projects: Project[] = [
         seoDescription: "Explore Jourlay, a multilingual villa rental and booking platform with 700+ listings, built with Next.js, Payload CMS, PostgreSQL and Redis.",
         title: "Jourlay - Villa Rental and Booking Platform",
         name: "Jourlay",
-        category: "Web platform · Villa booking",
         role: "End-to-end design and development",
         highlight: "700+ listings",
         stack: ["Next.js", "Payload CMS", "PostgreSQL"],
@@ -189,7 +187,6 @@ const projects: Project[] = [
         seoDescription: "Explore the Actio event management app: React Native development with offline QR check-in, notifications, surveys, and event sharing.",
         title: "Actio - Event Management",
         name: "Actio",
-        category: "Mobile app · iOS and Android",
         role: "End-to-end design and development",
         highlight: "Used at 100+ events",
         stack: ["React Native", "Expo", "SQLite"],
@@ -263,7 +260,6 @@ const projects: Project[] = [
         seoDescription: "Explore the Quartiers smart facility management project: mobile IoT device control, energy tracking, smart locks, and access management.",
         title: "Quartiers - Smart Facility Management",
         name: "Quartiers",
-        category: "Mobile app · iOS and Android",
         role: "End to end: app, backend and store releases",
         stack: ["React Native", "Expo", "Node.js"],
         summary:
@@ -328,7 +324,6 @@ const projects: Project[] = [
         seoDescription: "Explore a construction surveillance system integrating Dahua and Instar cameras with OpenWeather data, recordings, and alarm tracking.",
         title: "Construction Area Surveillance System",
         name: "Construction Area Surveillance System",
-        category: "Web platform · IP cameras",
         role: "End-to-end development and deployment",
         highlight: "50+ locations, 200 cameras",
         stack: ["React", "Node.js", "MongoDB"],
@@ -383,7 +378,6 @@ const projects: Project[] = [
         seoDescription: "Explore the PlanRadar and EVVA smart lock integration: building issue tracking, technician access permissions, and Stripe payment integration.",
         title: "Building Deficiency Management System",
         name: "Building Deficiency Management System",
-        category: "Web platform · Smart locks",
         role: "Architecture, delivery and team lead",
         highlight: "3,000+ users, 300 locks",
         stack: ["React", "Node.js", "MongoDB"],
@@ -452,7 +446,6 @@ const projects: Project[] = [
         seoDescription: "A custom Next.js website for psychotherapist Zeynep Dikdüş, featuring original illustrations, tailored interface design, and content management.",
         title: "Personal Website - Therapist Zeynep Dikdüş",
         name: "Zeynep Dikdüş",
-        category: "Website · Personal",
         stack: ["Next.js", "CMS"],
         summary:
             "A personal website of Psychotherapist Zeynep Dikdüş. Specifically designed for her, with her own drawings and illustrations.",
@@ -518,7 +511,6 @@ const projects: Project[] = [
         seoDescription: "Explore the Atölye Ankara corporate website built with Gatsby and Strapi, supporting content management, workshop requests, and event participation.",
         title: "Corporate Website - Atölye Ankara",
         name: "Atölye Ankara",
-        category: "Website · Corporate",
         role: "Design and development",
         stack: ["Gatsby", "Strapi"],
         summary:

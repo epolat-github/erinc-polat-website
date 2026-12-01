@@ -105,7 +105,6 @@ const Projects = async () => {
                                     titleComponent="h2"
                                     title={project.name}
                                     description={project.summary}
-                                    category={project.category}
                                     role={project.role}
                                     highlight={project.highlight}
                                     stack={project.stack}

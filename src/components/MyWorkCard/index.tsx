@@ -15,8 +15,6 @@ import ChipRow from "@/components/ProjectDetails/ChipRow";
 interface MyWorkCardType {
     title: string;
     description: string;
-    /** Project type shown above the title. */
-    category?: string;
     /** The owner's role; shown under the title with `highlight`. */
     role?: string;
     /** One verified result, emphasized after the role. */
@@ -36,7 +34,6 @@ const MyWorkCard: React.FC<MyWorkCardType> = (props) => {
     const {
         title,
         description,
-        category,
         role,
         highlight,
         stack,
@@ -171,20 +168,6 @@ const MyWorkCard: React.FC<MyWorkCardType> = (props) => {
                         >
                             <Stack gap={spacing.tiny} p={spacing.tiny}>
                                 <Stack gap={0.5}>
-                                    {category && (
-                                        <Typography
-                                            component="p"
-                                            textAlign="start"
-                                            sx={{
-                                                color: semanticColors.textMuted,
-                                                fontSize: 14,
-                                                fontWeight: 500,
-                                                lineHeight: 1.4,
-                                            }}
-                                        >
-                                            {category}
-                                        </Typography>
-                                    )}
                                     <Typography
                                         variant="h5"
                                         component={titleComponent}
