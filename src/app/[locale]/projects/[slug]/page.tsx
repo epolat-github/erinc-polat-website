@@ -122,9 +122,15 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                     <StickyColumn
                         sx={{
                             zIndex: 1,
-                            maxWidth: {
-                                md: "25vw",
+                            // About 60-70 characters per line for the copy; the gallery takes the rest.
+                            width: {
+                                md: "40%",
+                                lg: "34%",
                             },
+                            maxWidth: {
+                                md: 520,
+                            },
+                            flexShrink: 0,
                             // Without flex-start the row stretches the column to the gallery's full height,
                             // pushing the copy below every image and disabling sticky.
                             alignSelf: {
