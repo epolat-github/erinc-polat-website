@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import RevealItem from "@/components/RevealItem";
 import projectsEn from "@/data/projects.en";
 import projectsTr from "@/data/projects.tr";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { oswald } from "@/utils/fonts";
 import type { Metadata } from "next";
 import { createPageMetadata } from "@/utils/seo";
@@ -28,11 +28,10 @@ export async function generateMetadata({
     });
 }
 
-const Projects = async () => {
-    const [t, locale] = await Promise.all([
-        getTranslations("projects"),
-        getLocale(),
-    ]);
+const Projects = async ({ params }: { params: Promise<{ locale: string }> }) => {
+    const { locale } = await params;
+    setRequestLocale(locale);
+    const t = await getTranslations({ locale, namespace: "projects" });
 
     const projectsWithLocale = locale === "en" ? projectsEn : projectsTr;
 

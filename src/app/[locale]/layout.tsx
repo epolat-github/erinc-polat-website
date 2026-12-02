@@ -9,7 +9,7 @@ import colors from "@/utils/colors";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { siteUrl } from "@/utils/seo";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
@@ -34,6 +34,11 @@ export const metadata: Metadata = {
 // Only the live Vercel production deployment reports to GA; localhost and previews stay out of the data.
 const analyticsEnabled = process.env.VERCEL_ENV === "production";
 
+// Prerender both locales at build time; without this next-intl reads request headers and every page renders per request.
+export function generateStaticParams() {
+    return routing.locales.map((locale) => ({ locale }));
+}
+
 const RootLayout = async ({
     children,
     params,
@@ -46,6 +51,8 @@ const RootLayout = async ({
     if (!hasLocale(routing.locales, locale)) {
         notFound();
     }
+
+    setRequestLocale(locale);
 
     const messages = await getMessages();
 
