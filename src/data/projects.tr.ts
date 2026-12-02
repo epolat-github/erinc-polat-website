@@ -328,7 +328,7 @@ const projects: Project[] = [
         highlight: "50+ lokasyon, 200 kamera",
         stack: ["React", "Node.js", "MongoDB"],
         summary:
-            "Dahua ve Instar kameraları ile OpenWeather verilerini kullanan, Almanya’daki inşaat alanları için geliştirilmiş bir gözetim sistemi. Thelen Holding’e bağlı SV Gebäudeautomation ve connect2 şirketleriyle ortak bir proje.",
+            "Almanya’daki inşaat sahaları için Dahua ve Instar kameralardan canlı izleme ve kayıt erişimi sunan, OpenWeather verilerini de kullanan bir gözetim sistemi. Thelen Holding’e bağlı SV Gebäudeautomation ve connect2 ile birlikte geliştirildi.",
         projectUrl: "https://surveillance.svg-solutions.com",
         featuredImages: [
             {
@@ -448,7 +448,7 @@ const projects: Project[] = [
         name: "Zeynep Dikdüş",
         stack: ["Next.js", "CMS"],
         summary:
-            "Psikoterapist Zeynep Dikdüş’ün kişisel web sitesi. Kendi çizimleri ve illüstrasyonlarıyla özel olarak tasarlandı.",
+            "Psikoterapist Zeynep Dikdüş için kendi çizim ve illüstrasyonları üzerine tasarlanmış bir kişisel web sitesi.",
         projectUrl: "https://zeynepdikdus.com",
         featuredImages: [
             {
@@ -514,7 +514,7 @@ const projects: Project[] = [
         role: "Tasarım ve geliştirme",
         stack: ["Gatsby", "Strapi"],
         summary:
-            "Ankara Kalkınma Ajansı tarafından desteklenen “Atölye Ankara” projesi için geliştirilen CMS web sitesi. Bu proje, gençlerin istihdam edilebilirliğini artırmak amacıyla FabLab hizmetlerine ve ileri teknoloji eğitimine ücretsiz erişim sağlamaktadır.",
+            "Ankara Kalkınma Ajansı desteğiyle gençlere FabLab hizmetlerine ve ileri teknoloji eğitimine ücretsiz erişim sağlayan, istihdam edilebilirliklerini artırmayı amaçlayan Atölye Ankara projesinin CMS web sitesi.",
         featuredImages: [
             {
                 url: "/projects/atolye-ankara/atolye-ankara-home.webp",
