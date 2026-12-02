@@ -47,6 +47,16 @@ function person(locale: string, jobTitle: string) {
         email: "mailto:erinc.polat@gmail.com",
         sameAs,
         knowsAbout: knowsAbout[locale] ?? knowsAbout.en,
+        // From the résumé (public/erinc-polat-resume.pdf): location and languages.
+        address: {
+            "@type": "PostalAddress",
+            addressLocality: "Ankara",
+            addressCountry: "TR",
+        },
+        knowsLanguage: [
+            { "@type": "Language", name: "Turkish", alternateName: "tr" },
+            { "@type": "Language", name: "English", alternateName: "en" },
+        ],
     };
 }
 
@@ -99,7 +109,8 @@ export function projectStructuredData({
                 "@id": `${url}#project`,
                 url,
                 name: project.title,
-                description: project.seoDescription,
+                // The card summary defines the project; seoDescription is written as a search snippet ("Explore …").
+                description: project.summary,
                 image: project.featuredImages.map((image) => absolute(image.url)),
                 keywords: project.tags.join(", "),
                 inLanguage: locale,

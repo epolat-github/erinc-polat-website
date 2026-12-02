@@ -10,7 +10,7 @@ import projectsTr from "@/data/projects.tr";
 import { notFound } from "next/navigation";
 import SubdirectoryArrowRightIcon from "@mui/icons-material/SubdirectoryArrowRight";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { createPageMetadata, projectShareImage } from "@/utils/seo";
 import AnimatedTextLink from "@/components/AnimatedTextLink";
 import Footer from "@/components/Footer";
@@ -63,6 +63,7 @@ export async function generateMetadata({ params }: ProjectDetailsType) {
 
 const ProjectDetails = async ({ params }: ProjectDetailsType) => {
     const { locale, slug } = await params;
+    setRequestLocale(locale);
     const [t, tProjects, tStructured] = await Promise.all([
         getTranslations({ locale, namespace: "project_details" }),
         getTranslations({ locale, namespace: "projects" }),
