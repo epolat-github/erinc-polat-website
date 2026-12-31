@@ -3,92 +3,104 @@ import { Project } from "@/types/project.type";
 const projects: Project[] = [
     {
         slug: "fitnlit",
-        seoDescription: "Explore the FitNLit mobile app project: workout guidance, meal planning, and personal progress tracking developed with React Native.",
-        title: "FitNLit - Your Fitness Helper",
-        name: "FitNLit",
+        seoDescription: "Explore the Fit&Lit fitness and nutrition app: workout programs, meal tracking, body measurements and daily goals, built with React Native.",
+        title: "Fit&Lit - Fitness and Nutrition App",
+        name: "Fit&Lit",
         role: "Design and development from scratch",
         stack: ["React Native", "Expo", "TypeScript"],
         summary:
-            "A fitness app for following workouts and meal plans, tracking calories and personal goals, and seeing body progress over time.",
+            "A fitness and nutrition app for following workout programs and tracking meals, body measurements and daily goals.",
         featuredImages: [
             {
-                url: "/projects/fitnlit/fitnlit-multiple.webp",
-                alt: "Screens from the FitNLit app",
+                url: "/projects/fitnlit/fitlit-trio-overview.webp",
+                alt: "Fit&Lit home, nutrition and exercise player screens",
             },
         ],
         tags: ["React Native", "iOS", "Android", "Custom Design"],
         paragraphs: [
-            "With FitNLit, you can easily purchase and follow fitness programs, along with daily meal plans tailored to your needs. Access recipes, correct portion sizes, and macro breakdowns to manage your nutrition effortlessly. Stay motivated with push notifications to keep you on track.",
-            "At the gym, use helpful videos and real-time timers to guide your workouts. Track your progress visually through photos and graphs, making it easier to see your improvements over time. This app is designed to support and motivate you at every step, helping you achieve your fitness goals.",
-            "I designed and developed FitNLit from the ground up with React Native, Expo and TypeScript, owning the complete UI/UX and the mobile implementation, including in-app purchases and push notifications.",
+            "Fit&Lit is a fitness and nutrition app that brings together workout programs, a meal plan, body measurements and daily goals. Users can buy a program, follow each exercise with a video and a rest timer, and check off meals to track their calories and macros.",
+            "Counting calories takes one photo of the plate. Fit&Lit analyzes the picture and works out the meal's calories, carbs, fat, protein and fiber, while the nutrient labels appear over the photo and fly into their places in the form. Users glance at the values, adjust them if they like and log the meal in seconds.",
+            "In the measurement history, weight is read on a scale dial and measurements such as waist on a tape measure; switching between them flattens the dial into the tape. The rest timer keeps running while the app is in the background, and a notification arrives when the rest is over. If the connection drops, water and step entries are never counted twice.",
+            "I designed and developed Fit&Lit from the ground up with React Native, Expo and TypeScript, owning the complete UI/UX and the mobile implementation, including in-app purchases, push notifications and a bilingual interface.",
         ],
         assetRows: [
             {
+                type: "VIDEO",
+                video: {
+                    url: "/projects/fitnlit/fitnlit-showcase.mp4",
+                    poster: "/projects/fitnlit/fitnlit-showcase-poster.webp",
+                    mobile: {
+                        url: "/projects/fitnlit/fitnlit-showcase-mobile.mp4",
+                        poster: "/projects/fitnlit/fitnlit-showcase-mobile-poster.webp",
+                    },
+                    label: "Fit&Lit walkthrough video: home screen, buying a program, a workout with its rest timer, nutrition tracking, calories from a photo, logging a body measurement and daily goals",
+                    hasSound: true,
+                    fullVideoId: "ZimFF7cSusk",
+                },
+            },
+            {
                 type: "SINGLE",
                 image: {
-                    url: "/projects/fitnlit/fitnlit-multiple.webp",
-                    alt: "Screens from the FitNLit app",
+                    url: "/projects/fitnlit/fitlit-trio-overview.webp",
+                    alt: "Fit&Lit home, nutrition and exercise player screens",
+                },
+            },
+            {
+                type: "CLIPS",
+                clips: [
+                    {
+                        url: "/projects/fitnlit/fitlit-scale-to-tape.mp4",
+                        poster: "/projects/fitnlit/fitlit-scale-to-tape-poster.webp",
+                        label: "Fit&Lit: the scale dial turns into a measuring tape when switching from weight to waist",
+                    },
+                    {
+                        url: "/projects/fitnlit/fitlit-meal-photo.mp4",
+                        poster: "/projects/fitnlit/fitlit-meal-photo-poster.webp",
+                        label: "Fit&Lit: estimating calories and macros from a meal photo",
+                    },
+                ],
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/fitnlit/fitlit-trio-workout.webp",
+                    alt: "Fit&Lit program details, workout day and rest timer",
                 },
             },
             {
                 type: "MULTIPLE",
                 images: [
                     {
-                        url: "/projects/fitnlit/FitNLit Workouts.webp",
-                        alt: "FitNLit workout list",
+                        url: "/projects/fitnlit/fitlit-measurements.webp",
+                        alt: "Fit&Lit measurements screen with a weight chart and body measurement cards",
                     },
                     {
-                        url: "/projects/fitnlit/FitNLit Workout Helper.webp",
-                        alt: "FitNLit workout helper",
+                        url: "/projects/fitnlit/fitlit-progress-photos.webp",
+                        alt: "Fit&Lit measurement entry with progress photos",
+                    },
+                ],
+            },
+            {
+                type: "CLIPS",
+                clips: [
+                    {
+                        url: "/projects/fitnlit/fitlit-onboarding-parallax.mp4",
+                        poster: "/projects/fitnlit/fitlit-onboarding-parallax-poster.webp",
+                        label: "Fit&Lit: six onboarding pages sliding in layers",
+                    },
+                    {
+                        url: "/projects/fitnlit/fitlit-signup-success.mp4",
+                        poster: "/projects/fitnlit/fitlit-signup-success-poster.webp",
+                        label: "Fit&Lit: a badge draws itself and stars drift after sign-up",
                     },
                 ],
             },
             {
                 type: "SINGLE",
                 image: {
-                    url: "/projects/fitnlit/FitNLit Auth Multiple.webp",
-                    alt: "FitNLit sign-in and registration screens",
+                    url: "/projects/fitnlit/fitlit-trio-goals.webp",
+                    alt: "Fit&Lit goals, water goal and nutrition goal screens",
                 },
-            },
-            {
-                type: "MULTIPLE",
-                images: [
-                    {
-                        url: "/projects/fitnlit/FitNLit Trackings.webp",
-                        alt: "FitNLit progress tracking",
-                    },
-                    {
-                        url: "/projects/fitnlit/FitNLit Update Measurements.webp",
-                        alt: "FitNLit body measurement update screen",
-                    },
-                ],
-            },
-
-            {
-                type: "MULTIPLE",
-                images: [
-                    {
-                        url: "/projects/fitnlit/FitNLit Meal Detail.webp",
-                        alt: "FitNLit meal details",
-                    },
-                    {
-                        url: "/projects/fitnlit/FitNLit Meal List.webp",
-                        alt: "FitNLit meal list",
-                    },
-                ],
-            },
-            {
-                type: "MULTIPLE",
-                images: [
-                    {
-                        url: "/projects/fitnlit/FitNLit Goals.webp",
-                        alt: "FitNLit goals screen",
-                    },
-                    {
-                        url: "/projects/fitnlit/FitNLit Water Goal.webp",
-                        alt: "FitNLit water intake goal",
-                    },
-                ],
             },
         ],
     },
