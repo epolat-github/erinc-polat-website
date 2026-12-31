@@ -10,10 +10,16 @@ export interface AssetVideo {
     poster: string;
     /** Accessible label describing what the video shows. */
     label: string;
+    /** The MP4 has a soundtrack worth hearing; adds the "watch with sound" button. */
+    hasSound?: boolean;
+    /** Portrait 4:5 cut of the same video for phones (below 600px), where 16:9 is too small. */
+    mobile?: { url: string; poster: string };
+    /** YouTube id of the full-length cut; adds the "watch full video" button, which plays it in a dialog. */
+    fullVideoId?: string;
 }
 
 interface AssetRowBase {
-    type: "SINGLE" | "MULTIPLE" | "VIDEO";
+    type: "SINGLE" | "MULTIPLE" | "VIDEO" | "CLIPS";
 }
 
 interface AssetRowSingle extends AssetRowBase {
@@ -31,7 +37,13 @@ interface AssetRowVideo extends AssetRowBase {
     video: AssetVideo;
 }
 
-export type AssetRow = AssetRowSingle | AssetRowMultiple | AssetRowVideo;
+/** Short portrait (9:16) loops of single moments, side by side. */
+interface AssetRowClips extends AssetRowBase {
+    type: "CLIPS";
+    clips: AssetVideo[];
+}
+
+export type AssetRow = AssetRowSingle | AssetRowMultiple | AssetRowVideo | AssetRowClips;
 
 export interface Project {
     slug: string;
