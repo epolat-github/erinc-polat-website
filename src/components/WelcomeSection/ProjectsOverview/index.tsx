@@ -9,7 +9,7 @@ import { type CSSProperties, useState } from "react";
 import { useTranslations } from "next-intl";
 
 const heroImage = {
-    src: "/welcomeSectionAssets/fitnlit.webp",
+    src: "/welcomeSectionAssets/fitlit-home.webp",
     alt: "",
     fill: true,
     sizes: "(min-width: 1200px) 460px, (min-width: 900px) 40vw, calc(100vw - 32px)",
