@@ -3,17 +3,20 @@
 import { Box, useMediaQuery, type Theme } from "@mui/material";
 import { motion, useMotionTemplate, useScroll, useTransform } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import AnimatedTextLink from "@/components/AnimatedTextLink";
 import ChevronIcon from "@/components/ChevronIcon";
 import PillButton from "@/components/PillButton";
 import colors from "@/utils/colors";
-import { inter } from "@/utils/homeFont";
+import { onceScrollSettles, textEntranceSx } from "@/utils/reveal";
+import { useSoftProgress } from "@/utils/useSoftProgress";
 import HeroStage from "./HeroStage";
 import ProjectWall from "./ProjectWall";
 
 /** Extra scroll distance over which the hero shrinks into the middle of the project wall. */
-const SCENE_SCROLL = 1400;
+const SCENE_SCROLL = 950;
+/** Share of that distance after which the scene is complete. The rest lets the soft follow catch up. */
+const SCENE_END = 0.9;
 
 /**
  * Sizes the hero as one composition, so the text and the products stay together on any screen
@@ -68,17 +71,23 @@ const WelcomeSection = () => {
     const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
     const sceneRef = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({ target: sceneRef, offset: ["start start", "end end"] });
+    // A page restored further down shows the hero as it is, without the opening.
+    useLayoutEffect(() => onceScrollSettles(() => {
+        if (window.scrollY > 0 && sceneRef.current) sceneRef.current.dataset.intro = "off";
+    }), []);
 
-    const wallScale = useTransform(scrollYProgress, [0.04, 0.82], [1, desktop ? 0.42 : 0.54]);
-    const heroRadius = useTransform(scrollYProgress, [0, 0.12], [0, desktop ? 57 : 44]);
+    const { scrollYProgress } = useScroll({ target: sceneRef, offset: ["start start", "end end"] });
+    const progress = useSoftProgress(scrollYProgress);
+
+    const wallScale = useTransform(progress, [0.04, SCENE_END], [1, desktop ? 0.42 : 0.54]);
+    const heroRadius = useTransform(progress, [0, 0.12], [0, desktop ? 57 : 44]);
     // Once the text is gone the products move to the middle of the tile, where they show in full.
-    const stageProgress = useTransform(scrollYProgress, [0.1, 0.82], [0, 1]);
+    const stageProgress = useTransform(progress, [0.1, SCENE_END], [0, 1]);
     const stageY = useMotionTemplate`calc(var(--stage-rise) * ${stageProgress})`;
     const stageScale = useTransform(stageProgress, [0, 1], [1, lowScreen ? 0.95 : 1.06]);
-    const textOpacity = useTransform(scrollYProgress, [0.02, 0.3], [1, 0]);
-    const textY = useTransform(scrollYProgress, [0.02, 0.3], [0, -46]);
-    const textFilter = useTransform(scrollYProgress, [0.02, 0.3], ["blur(0px)", "blur(10px)"]);
+    const textOpacity = useTransform(progress, [0.02, 0.3], [1, 0]);
+    const textY = useTransform(progress, [0.02, 0.3], [0, -46]);
+    const textFilter = useTransform(progress, [0.02, 0.3], ["blur(0px)", "blur(10px)"]);
     // Faded-out links must not take clicks or keyboard focus.
     const textVisibility = useTransform(textOpacity, (opacity) => (opacity === 0 ? "hidden" : "visible"));
 
@@ -87,7 +96,7 @@ const WelcomeSection = () => {
             component="section"
             aria-labelledby="hero-heading"
             ref={sceneRef}
-            className={inter.className}
+            data-intro="on"
             sx={{
                 "--wall-gap": { xs: "30px", md: "58px" },
                 "--wall-radius": { xs: "44px", md: "57px" },
@@ -133,6 +142,7 @@ const WelcomeSection = () => {
                             lineHeight: 1.06,
                             letterSpacing: "-0.035em",
                             textWrap: "balance",
+                            ...textEntranceSx(),
                         }}
                     >
                         {t("title")}
@@ -146,6 +156,7 @@ const WelcomeSection = () => {
                             fontSize: 20,
                             lineHeight: 1.45,
                             letterSpacing: "-0.012em",
+                            ...textEntranceSx(90),
                         }}
                     >
                         {t("description")}
@@ -157,6 +168,7 @@ const WelcomeSection = () => {
                             justifyContent: "center",
                             gap: "4px 26px",
                             mt: 1,
+                            ...textEntranceSx(180),
                         }}
                     >
                         <PillButton
@@ -202,6 +214,20 @@ const WelcomeSection = () => {
                             color: "#F5F5F7",
                         }}
                     >
+                        {/* With reduced motion the hero scrolls away at full size, products and all. There
+                            the light colors end with this empty part above the products. */}
+                        <Box
+                            aria-hidden="true"
+                            data-navbar-surface="dark-static"
+                            sx={{
+                                position: "absolute",
+                                top: 0,
+                                left: 0,
+                                right: 0,
+                                bottom: "calc(var(--stage-bottom) + var(--stage-height))",
+                                pointerEvents: "none",
+                            }}
+                        />
                         <Box
                             component={motion.div}
                             style={reduceMotion ? undefined : { y: stageY, scale: stageScale }}

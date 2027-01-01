@@ -8,7 +8,7 @@ import WhoAmISection from "@/components/WhoAmISection";
 import MyWorksSection from "@/components/MyWorksSection";
 import ProcessSection from "@/components/ProcessSection";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { createPageMetadata } from "@/utils/seo";
+import { createPageMetadata, pageShareImage } from "@/utils/seo";
 import JsonLd from "@/components/JsonLd";
 import { homeStructuredData } from "@/utils/structuredData";
 
@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: {
         locale,
         title: t("title"),
         description: t("description"),
+        image: pageShareImage("home", locale, t("share_image_alt")),
     });
 }
 
@@ -37,6 +38,8 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
                 sx={{
                     backgroundColor: colors.background,
                     width: "100%",
+                    // The phone layout has less space above the headings than the fixed navbar takes.
+                    "& > section:not(#contact)": { scrollMarginTop: { xs: "28px", md: 0 } },
                 }}
             >
                 <WelcomeSection />
@@ -45,7 +48,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
                 <MyWorksSection />
                 <ContactSection />
             </Stack>
-            <Footer />
+            <Footer variant="plain" />
         </>
     );
 };

@@ -1,152 +1,95 @@
-import { semanticColors } from "@/utils/colors";
-import { Box, Container, Stack, Typography } from "@mui/material";
-import AnimatedTextLink from "@/components/AnimatedTextLink";
-import Image from "next/image";
-import spacing from "@/utils/spacing";
-import FlowPattern from "@/components/FlowPattern";
-import FadeInItem from "../FadeInItem";
-import RevealItem from "../RevealItem";
+import { Box } from "@mui/material";
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
+import { homeColors, homeContainerSx } from "@/utils/homeStyles";
+import ScrollText from "./ScrollText";
 
-const capabilities = ["development", "ai_products", "agentic_coding"] as const;
+const capabilities = ["development", "ai_products", "existing_product"] as const;
 
 const WhoAmISection = async () => {
-    const t = await getTranslations("who_am_i_section");
+    const [t, profile] = await Promise.all([
+        getTranslations("who_am_i_section"),
+        getTranslations("structured_data"),
+    ]);
 
     return (
         <Box
             component="section"
             id="about"
             aria-labelledby="about-heading"
-            sx={{
-                backgroundColor: semanticColors.background,
-                scrollMarginTop: 96,
-                position: "relative",
-                isolation: "isolate",
-            }}
+            sx={{ backgroundColor: "#FFFFFF", color: homeColors.ink }}
         >
-            <FlowPattern />
-            <Container
-                maxWidth="lg"
-                sx={{
-                    position: "relative",
-                    zIndex: 1,
-                    pt: { xs: spacing.big, md: spacing.big * 2 },
-                }}
-            >
-                <Stack
-                    direction={{ xs: "column", md: "row" }}
-                    alignItems={{ xs: "stretch", md: "center" }}
-                    gap={{ xs: spacing.small, md: spacing.medium }}
-                >
-                    <Stack sx={{ flex: 1, minWidth: 0 }} gap={3}>
-                        <RevealItem distance={16}>
-                            <Typography
-                                component="h2"
-                                id="about-heading"
-                                sx={{
-                                    color: semanticColors.textPrimary,
-                                    fontSize: { xs: "2rem", sm: "2.75rem", lg: "3rem" },
-                                    fontWeight: 700,
-                                    lineHeight: 1.15,
-                                    letterSpacing: "-0.03em",
-                                    textWrap: "balance",
-                                }}
-                            >
-                                {t("title")}
-                                <Box
-                                    component="span"
-                                    sx={{ display: "block", color: semanticColors.actionPrimaryText }}
-                                >
-                                    {t("title_emphasis")}
-                                </Box>
-                            </Typography>
-                        </RevealItem>
+            <Box sx={{ ...homeContainerSx, display: "flex", flexDirection: "column", gap: { xs: "44px", md: "88px" } }}>
+                <Box sx={{ display: "flex", flexDirection: "column", gap: "40px" }}>
+                    <ScrollText title={t("title")} titleId="about-heading" text={t("introduction")} />
 
-                        <FadeInItem delay={0.08}>
-                            <Typography
-                                sx={{
-                                    color: semanticColors.textMuted,
-                                    fontSize: { xs: "1rem", sm: "1.125rem" },
-                                    lineHeight: 1.75,
-                                    maxWidth: "60ch",
-                                }}
-                            >
-                                {t("introduction")}
-                            </Typography>
-                        </FadeInItem>
-
-                        <FadeInItem delay={0.12}>
-                            <AnimatedTextLink
-                                href="#works"
-                                sx={{ color: semanticColors.actionSecondary }}
-                            >
-                                {t("projects_cta")}
-                            </AnimatedTextLink>
-                        </FadeInItem>
-                    </Stack>
-
-                    <Box
-                        sx={{
-                            width: { xs: "100%", md: 320 },
-                            maxWidth: 360,
-                            flexShrink: 0,
-                            alignSelf: "center",
-                            position: "relative",
-                            aspectRatio: "1 / 1",
-                        }}
-                    >
-                        <FadeInItem style={{ position: "relative", height: "100%" }}>
-                            <Image
-                                src="/erinc-polat.webp"
-                                alt={t("portrait_alt")}
-                                fill
-                                sizes="(min-width: 900px) 320px, (min-width: 392px) 360px, calc(100vw - 32px)"
-                                style={{ objectFit: "contain" }}
-                            />
-                        </FadeInItem>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: "18px" }}>
+                        <Image
+                            src="/home/erinc-portrait.webp"
+                            alt={t("portrait_alt")}
+                            width={76}
+                            height={76}
+                            quality={90}
+                            style={{ flex: "none", borderRadius: "50%" }}
+                        />
+                        <Box
+                            component="p"
+                            sx={{ m: 0, color: homeColors.muted, fontSize: 16, lineHeight: 1.4, letterSpacing: "-0.01em" }}
+                        >
+                            <Box component="span" sx={{ display: "block", color: homeColors.ink, fontWeight: 600 }}>
+                                Erinç Polat
+                            </Box>
+                            {profile("job_title")}
+                        </Box>
                     </Box>
-                </Stack>
+                </Box>
 
                 <Box
                     component="ul"
                     sx={{
-                        listStyle: "none",
+                        m: 0,
                         p: 0,
-                        mb: 0,
-                        mt: { xs: spacing.small, md: spacing.medium },
+                        listStyle: "none",
                         display: "grid",
-                        gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
-                        columnGap: spacing.small,
-                        rowGap: 3,
+                        gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "repeat(3, minmax(0, 1fr))" },
+                        gap: "40px 36px",
                     }}
                 >
                     {capabilities.map((capability) => (
                         <Box
                             component="li"
                             key={capability}
-                            sx={{ borderTop: `1px solid ${semanticColors.border}`, pt: 3 }}
+                            sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 1,
+                                pt: "22px",
+                                borderTop: "1px solid rgba(0, 0, 0, 0.14)",
+                            }}
                         >
-                            <Typography
+                            <Box
                                 component="h3"
-                                sx={{
-                                    color: semanticColors.textPrimary,
-                                    fontSize: "1.25rem",
-                                    fontWeight: 700,
-                                    lineHeight: 1.4,
-                                    mb: 1.5,
-                                    textWrap: "balance",
-                                }}
+                                sx={{ m: 0, fontSize: 19, fontWeight: 600, lineHeight: 1.35, letterSpacing: "-0.018em" }}
                             >
                                 {t(`${capability}_title`)}
-                            </Typography>
-                            <Typography sx={{ color: semanticColors.textMuted, lineHeight: 1.75 }}>
+                            </Box>
+                            <Box
+                                component="p"
+                                sx={{
+                                    m: 0,
+                                    color: homeColors.muted,
+                                    fontSize: 16,
+                                    lineHeight: 1.55,
+                                    letterSpacing: "-0.008em",
+                                    textWrap: "pretty",
+                                }}
+                            >
                                 {t(`${capability}_description`)}
-                            </Typography>
+                            </Box>
                         </Box>
                     ))}
                 </Box>
-            </Container>
+            </Box>
         </Box>
     );
 };
