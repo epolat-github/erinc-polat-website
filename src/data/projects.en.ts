@@ -21,7 +21,7 @@ const projects: Project[] = [
             "Fit&Lit is a fitness and nutrition app that brings together workout programs, a meal plan, body measurements and daily goals. Users can buy a program, follow each exercise with a video and a rest timer, and check off meals to track their calories and macros.",
             "Counting calories takes one photo of the plate. Fit&Lit analyzes the picture and works out the meal's calories, carbs, fat, protein and fiber, while the nutrient labels appear over the photo and fly into their places in the form. Users glance at the values, adjust them if they like and log the meal in seconds.",
             "In the measurement history, weight is read on a scale dial and measurements such as waist on a tape measure; switching between them flattens the dial into the tape. The rest timer keeps running while the app is in the background, and a notification arrives when the rest is over. If the connection drops, water and step entries are never counted twice.",
-            "I designed and developed Fit&Lit from the ground up with React Native, Expo and TypeScript, owning the complete UI/UX and the mobile implementation, including in-app purchases, push notifications and a bilingual interface.",
+            "I designed and developed Fit&Lit from the ground up with React Native, Expo and TypeScript. I handled all the UI/UX and mobile development, including in-app purchases, push notifications and a bilingual interface.",
         ],
         assetRows: [
             {

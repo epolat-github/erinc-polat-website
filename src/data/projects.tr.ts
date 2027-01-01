@@ -21,7 +21,7 @@ const projects: Project[] = [
             "Fit&Lit; antrenman programlarını, öğün planını, vücut ölçülerini ve günlük hedefleri bir araya getiren bir fitness ve beslenme uygulamasıdır. Kullanıcılar program satın alabilir, egzersizleri video ve dinlenme sayacıyla yapabilir, öğünlerini işaretleyerek kalori ve makrolarını izleyebilir.",
             "Kalori hesabı için tabağın fotoğrafını çekmek yeter. Fit&Lit fotoğrafı inceler, tabaktaki yemeğin kalorisini, karbonhidratını, yağını, proteinini ve lifini çıkarır; besin etiketleri fotoğrafın üzerinde belirip formdaki yerlerine uçar. Kullanıcı değerlere göz atar, isterse düzeltir ve öğününü birkaç saniyede kaydeder.",
             "Ölçü geçmişinde kilo bir tartı kadranında, bel gibi ölçüler bir mezurada okunur; birinden diğerine geçerken kadran düzleşip mezuraya dönüşür. Dinlenme sayacı uygulama arka plandayken de işler ve süre dolunca bildirim gelir. Bağlantı koptuğunda su ve adım kayıtları iki kez sayılmaz.",
-            "Fit&Lit’i React Native, Expo ve TypeScript ile sıfırdan tasarlayıp geliştirdim; uygulama içi satın alma, bildirimler ve iki dilli arayüz dahil tüm UI/UX ve mobil geliştirme bendeydi.",
+            "Fit&Lit’i React Native, Expo ve TypeScript ile sıfırdan tasarlayıp geliştirdim. Uygulama içi satın alma, bildirimler ve iki dilli arayüz dahil tüm UI/UX ve mobil geliştirme işlerini ben yürüttüm.",
         ],
         assetRows: [
             {
