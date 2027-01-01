@@ -3,92 +3,104 @@ import { Project } from "@/types/project.type";
 const projects: Project[] = [
     {
         slug: "fitnlit",
-        seoDescription: "FitNLit mobil uygulama projesini inceleyin: React Native ile geliştirilen antrenman, beslenme planı ve kişisel gelişim takibi özellikleri.",
-        title: "FitNLit - Fitness Yardımcınız",
-        name: "FitNLit",
+        seoDescription: "Fit&Lit fitness ve beslenme uygulamasını inceleyin: React Native ile antrenman programları, öğün takibi, vücut ölçüleri ve günlük hedefler.",
+        title: "Fit&Lit - Fitness ve Beslenme Uygulaması",
+        name: "Fit&Lit",
         role: "Sıfırdan tasarım ve geliştirme",
         stack: ["React Native", "Expo", "TypeScript"],
         summary:
-            "Antrenman ve beslenme planlarını takip etmek, kalori ve kişisel hedefleri izlemek ve vücut gelişimini zaman içinde görmek için bir fitness uygulaması.",
+            "Antrenman programlarını, öğünleri, vücut ölçülerini ve günlük hedefleri takip etmek için bir fitness ve beslenme uygulaması.",
         featuredImages: [
             {
-                url: "/projects/fitnlit/fitnlit-multiple.webp",
-                alt: "FitNLit uygulamasından ekranlar",
+                url: "/projects/fitnlit/fitlit-trio-overview.webp",
+                alt: "Fit&Lit ana ekranı, beslenme ekranı ve egzersiz oynatıcısı",
             },
         ],
         tags: ["React Native", "iOS", "Android", "Özel Tasarım"],
         paragraphs: [
-            "FitNLit ile ihtiyaçlarınıza göre hazırlanmış günlük yemek planlarının yanı sıra, fitness programlarını kolayca satın alabilir ve takip edebilirsiniz. Tariflere, doğru porsiyonlara ve makro besin değerlerine erişerek beslenmenizi zahmetsizce yönetebilirsiniz. İlerlemenizi takip etmek için motivasyonunuzu artıran bildirimlerle hedeflerinize odaklanabilirsiniz.",
-            "Spor salonunda, antrenmanlarınızı, size rehberlik edecek videolar ve gerçek zamanlı sayaçlarla yapabilirsiniz. Fotoğraflar ve grafiklerle ilerlemenizi görsel olarak takip ederek zaman içinde ne kadar geliştiğinizi görmek daha kolay hale gelir. Bu uygulama, her adımda sizi desteklemek ve motive etmek için tasarlandı, böylece fitness hedeflerinize ulaşmanıza yardımcı olur.",
-            "FitNLit’i React Native, Expo ve TypeScript ile sıfırdan tasarlayıp geliştirdim; uygulama içi satın alma ve bildirimler dahil tüm UI/UX ve mobil geliştirme bendeydi.",
+            "Fit&Lit; antrenman programlarını, öğün planını, vücut ölçülerini ve günlük hedefleri bir araya getiren bir fitness ve beslenme uygulamasıdır. Kullanıcılar program satın alabilir, egzersizleri video ve dinlenme sayacıyla yapabilir, öğünlerini işaretleyerek kalori ve makrolarını izleyebilir.",
+            "Kalori hesabı için tabağın fotoğrafını çekmek yeter. Fit&Lit fotoğrafı inceler, tabaktaki yemeğin kalorisini, karbonhidratını, yağını, proteinini ve lifini çıkarır; besin etiketleri fotoğrafın üzerinde belirip formdaki yerlerine uçar. Kullanıcı değerlere göz atar, isterse düzeltir ve öğününü birkaç saniyede kaydeder.",
+            "Ölçü geçmişinde kilo bir tartı kadranında, bel gibi ölçüler bir mezurada okunur; birinden diğerine geçerken kadran düzleşip mezuraya dönüşür. Dinlenme sayacı uygulama arka plandayken de işler ve süre dolunca bildirim gelir. Bağlantı koptuğunda su ve adım kayıtları iki kez sayılmaz.",
+            "Fit&Lit’i React Native, Expo ve TypeScript ile sıfırdan tasarlayıp geliştirdim; uygulama içi satın alma, bildirimler ve iki dilli arayüz dahil tüm UI/UX ve mobil geliştirme bendeydi.",
         ],
         assetRows: [
             {
+                type: "VIDEO",
+                video: {
+                    url: "/projects/fitnlit/fitnlit-showcase.mp4",
+                    poster: "/projects/fitnlit/fitnlit-showcase-poster.webp",
+                    mobile: {
+                        url: "/projects/fitnlit/fitnlit-showcase-mobile.mp4",
+                        poster: "/projects/fitnlit/fitnlit-showcase-mobile-poster.webp",
+                    },
+                    label: "Fit&Lit tanıtım videosu: ana ekran, program satın alma, antrenman ve dinlenme sayacı, beslenme takibi, fotoğraftan kalori hesaplama, vücut ölçüsü ekleme ve günlük hedefler",
+                    hasSound: true,
+                    fullVideoId: "ZimFF7cSusk",
+                },
+            },
+            {
                 type: "SINGLE",
                 image: {
-                    url: "/projects/fitnlit/fitnlit-multiple.webp",
-                    alt: "FitNLit uygulamasından ekranlar",
+                    url: "/projects/fitnlit/fitlit-trio-overview.webp",
+                    alt: "Fit&Lit ana ekranı, beslenme ekranı ve egzersiz oynatıcısı",
+                },
+            },
+            {
+                type: "CLIPS",
+                clips: [
+                    {
+                        url: "/projects/fitnlit/fitlit-scale-to-tape.mp4",
+                        poster: "/projects/fitnlit/fitlit-scale-to-tape-poster.webp",
+                        label: "Fit&Lit: tartı kadranı bel sekmesine geçince mezuraya dönüşüyor",
+                    },
+                    {
+                        url: "/projects/fitnlit/fitlit-meal-photo.mp4",
+                        poster: "/projects/fitnlit/fitlit-meal-photo-poster.webp",
+                        label: "Fit&Lit: fotoğraftan kalori ve besin değeri tahmini",
+                    },
+                ],
+            },
+            {
+                type: "SINGLE",
+                image: {
+                    url: "/projects/fitnlit/fitlit-trio-workout.webp",
+                    alt: "Fit&Lit program ayrıntısı, antrenman günü ve dinlenme sayacı",
                 },
             },
             {
                 type: "MULTIPLE",
                 images: [
                     {
-                        url: "/projects/fitnlit/FitNLit Workouts.webp",
-                        alt: "FitNLit antrenman listesi",
+                        url: "/projects/fitnlit/fitlit-measurements.webp",
+                        alt: "Fit&Lit ölçülerim ekranı: kilo grafiği ve vücut ölçüsü kartları",
                     },
                     {
-                        url: "/projects/fitnlit/FitNLit Workout Helper.webp",
-                        alt: "FitNLit antrenman yardımcısı",
+                        url: "/projects/fitnlit/fitlit-progress-photos.webp",
+                        alt: "Fit&Lit ölçüm kaydı ve ilerleme fotoğrafları",
+                    },
+                ],
+            },
+            {
+                type: "CLIPS",
+                clips: [
+                    {
+                        url: "/projects/fitnlit/fitlit-onboarding-parallax.mp4",
+                        poster: "/projects/fitnlit/fitlit-onboarding-parallax-poster.webp",
+                        label: "Fit&Lit: katmanlı kayan altı tanıtım sayfası",
+                    },
+                    {
+                        url: "/projects/fitnlit/fitlit-signup-success.mp4",
+                        poster: "/projects/fitnlit/fitlit-signup-success-poster.webp",
+                        label: "Fit&Lit: kayıt sonunda çizilen madalya ve kayan yıldızlar",
                     },
                 ],
             },
             {
                 type: "SINGLE",
                 image: {
-                    url: "/projects/fitnlit/FitNLit Auth Multiple.webp",
-                    alt: "FitNLit giriş ve kayıt ekranları",
+                    url: "/projects/fitnlit/fitlit-trio-goals.webp",
+                    alt: "Fit&Lit hedefler, su hedefi ve beslenme hedefi ekranları",
                 },
-            },
-            {
-                type: "MULTIPLE",
-                images: [
-                    {
-                        url: "/projects/fitnlit/FitNLit Trackings.webp",
-                        alt: "FitNLit gelişim takibi",
-                    },
-                    {
-                        url: "/projects/fitnlit/FitNLit Update Measurements.webp",
-                        alt: "FitNLit vücut ölçülerini güncelleme ekranı",
-                    },
-                ],
-            },
-
-            {
-                type: "MULTIPLE",
-                images: [
-                    {
-                        url: "/projects/fitnlit/FitNLit Meal Detail.webp",
-                        alt: "FitNLit öğün ayrıntıları",
-                    },
-                    {
-                        url: "/projects/fitnlit/FitNLit Meal List.webp",
-                        alt: "FitNLit öğün listesi",
-                    },
-                ],
-            },
-            {
-                type: "MULTIPLE",
-                images: [
-                    {
-                        url: "/projects/fitnlit/FitNLit Goals.webp",
-                        alt: "FitNLit hedefler ekranı",
-                    },
-                    {
-                        url: "/projects/fitnlit/FitNLit Water Goal.webp",
-                        alt: "FitNLit su tüketimi hedefi",
-                    },
-                ],
             },
         ],
     },

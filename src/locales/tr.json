@@ -12,7 +12,7 @@
         "backend_text": "Backend geliştirme ve sistem entegrasyonları",
         "cta_button_text": "Projenizi anlatın",
         "secondary_button_text": "Hakkımda",
-        "fitnlit_alt": "FitNLit uygulamasının ekran görüntüsü",
+        "fitnlit_alt": "Fit&Lit uygulamasının ekran görüntüsü",
         "actio_alt": "Actio uygulamasının ekran görüntüsü",
         "ihrhaus_alt": "Akıllı kilit erişim portalının ekran görüntüsü",
         "jourlay_alt": "Jourlay villa kiralama sitesinin ekran görüntüsü"
@@ -102,7 +102,15 @@
         "project_image": "Proje görseli",
         "play_video": "Videoyu oynat: {label}",
         "pause_video": "Videoyu duraklat: {label}",
-        "fullscreen_video": "Tam ekran izle: {label}"
+        "fullscreen_video": "Tam ekran izle: {label}",
+        "watch_with_sound": "Sesli izle",
+        "watch_with_sound_video": "Sesli izle: {label}",
+        "mute_video": "Sesi kapat: {label}",
+        "unmute_video": "Sesi aç: {label}",
+        "watch_full_video": "Tamamını izle",
+        "watch_full_video_label": "Tamamını izle: {label}",
+        "close_video": "Videoyu kapatın",
+        "loading_video": "Video yükleniyor"
     },
     "projects": {
         "metadata_title": "Projeler | Erinç Polat",
@@ -131,7 +139,7 @@
         "metadata_title": "Gizlilik Politikası | Erinç Polat",
         "metadata_description": "erincpolat.com'da hangi kişisel verilerin neden işlendiği, analitik çerezler, veri aktarımları ve KVKK ile GDPR kapsamındaki haklarınız.",
         "title": "Gizlilik Politikası",
-        "updated": "Son güncelleme: 29 Kasım 2026",
+        "updated": "Son güncelleme: 31 Aralık 2026",
         "intro": "Bu metin, erincpolat.com'u ziyaret ettiğinizde ve iletişim formunu kullandığınızda hangi kişisel verilerin, hangi amaçla ve nasıl işlendiğini açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni olarak ve uygulanabildiği ölçüde AB Genel Veri Koruma Tüzüğü (GDPR) kapsamında hazırlanmıştır.",
         "sections": [
             {
@@ -155,6 +163,14 @@
                     "Onay verirseniz ziyaret edilen sayfalar, tıklanan proje ve iletişim bağlantıları, formun başarıyla gönderilip gönderilmediği, cihaz ve tarayıcı bilgileri ile yaklaşık konum gibi veriler Google'a iletilir. Form alanlarının içeriği hiçbir zaman analitiğe gönderilmez.",
                     "Onay vermezseniz Google Consent Mode nedeniyle çerez kaydedilmeden, sizi tanımlamayan sınırlı ölçüm sinyalleri gönderilebilir.",
                     "Analitik çerezlerin hukuki sebebi açık rızanızdır (KVKK m. 5/1; GDPR m. 6/1-a). Rızanızı dilediğiniz zaman sayfanın altındaki \"Çerez ayarları\" bağlantısından geri alabilirsiniz."
+                ]
+            },
+            {
+                "title": "YouTube videoları",
+                "paragraphs": [
+                    "Bazı proje sayfalarında YouTube'da barındırılan videolar bulunur. YouTube oynatıcısı yalnızca siz videoyu açtığınızda yüklenir; açmadığınız sürece YouTube'a veri iletilmez.",
+                    "Videoyu açtığınızda IP adresiniz, tarayıcı ve cihaz bilgileriniz gibi teknik veriler YouTube'un sahibi Google'a iletilir ve YouTube tarayıcınızda veri saklayabilir. Çerez kullanımını sınırlamak için YouTube'un gizliliği geliştirilmiş modu (youtube-nocookie.com) kullanılır.",
+                    "Hukuki sebep, izlemek istediğiniz videoyu sunabilmekteki meşru menfaattir (KVKK m. 5/2-f; GDPR m. 6/1-f)."
                 ]
             },
             {

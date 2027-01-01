@@ -6,6 +6,7 @@ import FullScreenImageModal from "@/components/FullScreenImageModal";
 import SingleImageRow from "./SingleImageRow";
 import MultipleImageRow from "./MultipleImageRow";
 import VideoRow from "./VideoRow";
+import ClipsRow from "./ClipsRow";
 import type { AssetRow } from "@/types/project.type";
 import colors from "@/utils/colors";
 import spacing from "@/utils/spacing";
@@ -50,6 +51,8 @@ export default function ImageGallery({ assetRows }: { assetRows: AssetRow[] }) {
             {assetRows.map((row, index) =>
                 row.type === "VIDEO" ? (
                     <VideoRow key={index} {...row.video} />
+                ) : row.type === "CLIPS" ? (
+                    <ClipsRow key={index} clips={row.clips} />
                 ) : row.type === "SINGLE" ? (
                     <SingleImageRow
                         key={index}
