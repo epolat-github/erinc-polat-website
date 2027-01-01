@@ -1,6 +1,7 @@
 "use server";
 
 import ContactEmailTemplate from "@/components/ContactEmailTemplate";
+import { contactTopics, type ContactTopic } from "@/components/ContactSection/topics";
 import { createElement } from "react";
 import { Resend } from "resend";
 
@@ -21,6 +22,7 @@ export const sendEmail = async (
     const name = formData.get("name");
     const email = formData.get("email");
     const message = formData.get("message");
+    const topic = formData.get("topic");
     const honeypot = formData.get("website");
     const elapsedMs = Number(formData.get("elapsed_ms"));
 
@@ -45,13 +47,18 @@ export const sendEmail = async (
     // One line, bounded length: the visitor's name only labels the inbox entry.
     const subjectName = name.replace(/\s+/g, " ").trim().slice(0, 80);
 
+    // Optional: a value that is not on the list is ignored rather than refused.
+    const topicLabel = typeof topic === "string" && Object.hasOwn(contactTopics, topic)
+        ? contactTopics[topic as ContactTopic]
+        : undefined;
+
     try {
         const { data, error } = await resend.emails.send({
             from: SENDER,
             to: [RECIPIENT],
-            subject: `Website message from ${subjectName}`,
+            subject: `Website message from ${subjectName}${topicLabel ? ` (${topicLabel})` : ""}`,
             replyTo: email,
-            react: createElement(ContactEmailTemplate, { name, email, message }),
+            react: createElement(ContactEmailTemplate, { name, email, message, topic: topicLabel }),
         });
 
         if (error) {

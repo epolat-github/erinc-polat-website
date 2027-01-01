@@ -1,133 +1,55 @@
 "use client";
 
-import {
-    Box,
-    Button,
-    ButtonBase,
-    Container,
-    Grid2,
-    Link as MuiLink,
-    Stack,
-    Typography,
-} from "@mui/material";
-import { semanticColors } from "@/utils/colors";
-import FormField from "@/components/FormField";
-import React, { forwardRef, useEffect, useRef, useState } from "react";
-
-import InstagramIcon from "@mui/icons-material/Instagram";
-import InsertDriveFileRoundedIcon from "@mui/icons-material/InsertDriveFileRounded";
-import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined";
-import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
-
-import spacing from "@/utils/spacing";
-import Image from "next/image";
-import { sendEmail } from "../../../app/actions/sendEmail";
-import { motion } from "framer-motion";
-import { useSnackbar } from "notistack";
-import { trackEvent } from "@/utils/analytics";
+import { Box } from "@mui/material";
 import { useLocale, useTranslations } from "next-intl";
-import { oswald } from "@/utils/fonts";
+import { useSnackbar } from "notistack";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from "react";
+import { sendEmail } from "@/app/actions/sendEmail";
+import FormField, { fieldLabelSx } from "@/components/FormField";
+import PillButton from "@/components/PillButton";
+import { trackEvent } from "@/utils/analytics";
+import colors from "@/utils/colors";
+import { contactTopicKeys, type ContactTopic } from "../topics";
 
 type ContactField = "name" | "email" | "message";
 type FieldErrors = Partial<Record<ContactField, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const CONTACT_DATA = [
-    {
-        textTranslationKey: "resume_text",
-        url: "/erinc-polat-resume.pdf",
-        icon: (
-            <InsertDriveFileRoundedIcon
-                fontSize="small"
-                sx={{
-                    color: semanticColors.textPrimary,
-                }}
-            />
-        ),
-    },
-    {
-        textTranslationKey: "linkedin_text",
-        url: "https://www.linkedin.com/in/erinç-polat-4bb7bb192",
-        icon: (
-            <Image
-                src="/icons/linkedin.svg"
-                alt=""
-                width={22}
-                height={20}
-            />
-        ),
-    },
-    {
-        textTranslationKey: "instagram_text",
-        url: "https://www.instagram.com/erincpolat",
-        icon: (
-            <InstagramIcon
-                fontSize="small"
-                sx={{
-                    color: semanticColors.textPrimary,
-                }}
-            />
-        ),
-    },
-    {
-        textTranslationKey: "github_text",
-        url: "https://github.com/epolat-github",
-        icon: (
-            <Image
-                src="/icons/github.svg"
-                alt=""
-                width={22}
-                height={20}
-            />
-        ),
-    },
-] as const;
+const visuallyHidden = {
+    position: "absolute",
+    width: "1px",
+    height: "1px",
+    p: 0,
+    m: "-1px",
+    overflow: "hidden",
+    clip: "rect(0, 0, 0, 0)",
+    whiteSpace: "nowrap",
+    border: 0,
+} as const;
 
-interface ContactListRowType {
-    text: string;
-    Icon: React.ReactNode;
-    href: string;
-}
-
-const ContactListRow: React.FC<ContactListRowType> = (props) => {
-    const { text, Icon, href } = props;
-
-    return (
-        <Stack direction="row">
-            <ButtonBase component="a" href={href} target="_blank" rel="noopener noreferrer">
-                <Stack
-                    sx={{
-                        bgcolor: semanticColors.surface,
-                        borderRadius: "50%",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        width: 40,
-                        height: 40,
-                    }}
-                >
-                    {Icon}
-                </Stack>
-                <Typography
-                    color={semanticColors.textPrimary}
-                    sx={{
-                        marginLeft: spacing.tiny,
-                    }}
-                >
-                    {text}
-                </Typography>
-            </ButtonBase>
-        </Stack>
-    );
+/** Remembers where a topic pill was pressed: its white fill opens from there. */
+const setFillOrigin = (e: PointerEvent<HTMLElement>) => {
+    const label = e.currentTarget;
+    const pill = label.querySelector("input + span")?.getBoundingClientRect();
+    if (!pill) return;
+    label.style.setProperty("--fill-x", `${e.clientX - pill.left}px`);
+    label.style.setProperty("--fill-y", `${e.clientY - pill.top}px`);
 };
 
-const ContactForm = forwardRef<HTMLDivElement>((props, ref) => {
+interface ContactFormProps {
+    /** Id of the heading that names the form. */
+    labelledBy: string;
+}
+
+const ContactForm = ({ labelledBy }: ContactFormProps) => {
     const locale = useLocale();
     const t = useTranslations("contact_form");
     const { enqueueSnackbar } = useSnackbar();
     const [isSubmittingForm, setIsSubmittingForm] = useState(false);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
     const [formStatus, setFormStatus] = useState("");
+    const [topic, setTopic] = useState<ContactTopic | null>(null);
     // Bot check: the server rejects submissions sent faster than a person can type.
     const formOpenedAt = useRef(0);
 
@@ -192,6 +114,7 @@ const ContactForm = forwardRef<HTMLDivElement>((props, ref) => {
 
             if (!data.filtered) trackEvent("generate_lead", locale, {});
             form.reset();
+            setTopic(null);
             setFieldErrors({});
             setFormStatus(t("success_message"));
             enqueueSnackbar(t("success_message"), {
@@ -209,228 +132,232 @@ const ContactForm = forwardRef<HTMLDivElement>((props, ref) => {
         }
     };
 
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (isSubmittingForm) return;
+        const form = e.currentTarget;
+        const formData = new FormData(form);
+        const errors = validateForm(formData);
+
+        if (Object.keys(errors).length > 0) {
+            trackEvent("contact_form_error", locale, { error_type: "client_validation" });
+            setFieldErrors(errors);
+            setFormStatus(t("validation_error_message"));
+            const firstInvalidField = Object.keys(
+                errors,
+            )[0] as ContactField;
+            const firstInvalidElement =
+                form.elements.namedItem(
+                    firstInvalidField,
+                ) as HTMLElement | null;
+            firstInvalidElement?.focus();
+            return;
+        }
+
+        setFieldErrors({});
+        void sendEmailHandler(form, formData);
+    };
+
     return (
         <Box
-            component={motion.div}
-            ref={ref}
+            component="form"
+            aria-labelledby={labelledBy}
+            onSubmit={handleSubmit}
+            noValidate
             sx={{
-                backgroundColor: semanticColors.background,
-                zIndex: 1,
                 position: "relative",
-                paddingY: spacing.medium,
+                display: "flex",
+                flexDirection: "column",
+                gap: { xs: "28px", md: "36px" },
+                minWidth: 0,
+                // Spare height for the message field, which gives it up to the error lines: the panel stays still.
+                minHeight: { md: 496 },
             }}
         >
-            <Container
-                component={Stack}
-                maxWidth="lg"
+            {/* Honeypot: hidden from people and assistive tech; bots that fill every field get filtered. */}
+            <Box
+                aria-hidden="true"
                 sx={{
-                    backgroundColor: semanticColors.background,
+                    position: "absolute",
+                    left: "-10000px",
+                    width: "1px",
+                    height: "1px",
+                    overflow: "hidden",
                 }}
-                spacing={spacing.big}
-                direction={{ xs: "column", sm: "row" }}
             >
-                {/* contact form */}
-                <Stack
-                    flex={1}
-                    spacing={{
-                        xs: spacing.tiny,
-                        sm: spacing.medium,
-                    }}
+                <label htmlFor="contact-website">Website</label>
+                <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    defaultValue=""
+                />
+            </Box>
+
+            <Box component="fieldset" sx={{ minWidth: 0, m: 0, p: 0, border: 0 }}>
+                <Box
+                    component="legend"
+                    sx={{ ...fieldLabelSx, p: 0, mb: "7px" }}
                 >
-                    <Typography
-                        data-analytics-section="contact"
-                        variant="h4"
-                        component="h3"
-                        fontWeight="bold"
-                        color={semanticColors.textPrimary}
-                        sx={{
-                            fontFamily: oswald.style.fontFamily,
-                        }}
-                    >
-                        {t("form_title")}
-                    </Typography>
-
-                    <Stack
-                        component="form"
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            if (isSubmittingForm) return;
-                            const form = e.currentTarget;
-                            const formData = new FormData(form);
-                            const errors = validateForm(formData);
-
-                            if (Object.keys(errors).length > 0) {
-                                trackEvent("contact_form_error", locale, { error_type: "client_validation" });
-                                setFieldErrors(errors);
-                                setFormStatus(t("validation_error_message"));
-                                const firstInvalidField = Object.keys(
-                                    errors,
-                                )[0] as ContactField;
-                                const firstInvalidElement =
-                                    form.elements.namedItem(
-                                        firstInvalidField,
-                                    ) as HTMLElement | null;
-                                firstInvalidElement?.focus();
-                                return;
-                            }
-
-                            setFieldErrors({});
-                            void sendEmailHandler(form, formData);
-                        }}
-                        noValidate
-                        sx={{
-                            width: "100%",
-                        }}
-                        spacing={spacing.tiny}
-                    >
-                        {/* Honeypot: hidden from people and assistive tech; bots that fill every field get filtered. */}
+                    {t("topic_label")}
+                </Box>
+                {/* The labels are 44px tall for touch, 10px more than the pills drawn in them. */}
+                <Box sx={{ display: "flex", flexWrap: "wrap", gap: "0 8px", mb: "-5px" }}>
+                    {contactTopicKeys.map((key) => (
                         <Box
-                            aria-hidden="true"
-                            sx={{
-                                position: "absolute",
-                                left: "-10000px",
-                                width: "1px",
-                                height: "1px",
-                                overflow: "hidden",
-                            }}
+                            key={key}
+                            component="label"
+                            onPointerDown={setFillOrigin}
+                            sx={{ position: "relative", display: "inline-flex", alignItems: "center", minHeight: 44 }}
                         >
-                            <label htmlFor="contact-website">Website</label>
-                            <input
-                                id="contact-website"
-                                name="website"
-                                type="text"
-                                tabIndex={-1}
-                                autoComplete="off"
-                                defaultValue=""
-                            />
-                        </Box>
-                        <FormField
-                            name="name"
-                            label={t("name_label")}
-                            placeholder={t("name_placeholder")}
-                            autoComplete="name"
-                            required
-                            error={fieldErrors.name}
-                            onChange={() => clearFieldError("name")}
-                            icon={<PersonOutlinedIcon />}
-                        />
-                        <FormField
-                            name="email"
-                            label={t("email_label")}
-                            placeholder={t("email_placeholder")}
-                            type="email"
-                            autoComplete="email"
-                            inputMode="email"
-                            required
-                            error={fieldErrors.email}
-                            onChange={() => clearFieldError("email")}
-                            icon={<EmailOutlinedIcon />}
-                        />
-                        <FormField
-                            name="message"
-                            label={t("message_label")}
-                            placeholder={t("message_placeholder")}
-                            required
-                            multiline
-                            rows={5}
-                            error={fieldErrors.message}
-                            onChange={() => clearFieldError("message")}
-                        />
-                        <Button
-                            loading={isSubmittingForm}
-                            type="submit"
-                            variant="contained"
-                            disableElevation
-                            sx={{
-                                height: 45,
-                                borderRadius: "12px",
-                            }}
-                            color="primary"
-                        >
-                            {t("send_message_button_text")}
-                        </Button>
-                        <Typography
-                            component="p"
-                            role="status"
-                            aria-live="polite"
-                            aria-atomic="true"
-                            sx={{
-                                position: "absolute",
-                                width: "1px",
-                                height: "1px",
-                                padding: 0,
-                                margin: "-1px",
-                                overflow: "hidden",
-                                clip: "rect(0, 0, 0, 0)",
-                                whiteSpace: "nowrap",
-                                border: 0,
-                            }}
-                        >
-                            {formStatus}
-                        </Typography>
-                    </Stack>
-                </Stack>
-
-                {/* contact info */}
-                <Stack
-                    flex={1}
-                    spacing={{
-                        xs: spacing.tiny,
-                        sm: spacing.medium,
-                    }}
-                >
-                    <Typography
-                        variant="h4"
-                        component="h3"
-                        fontWeight="bold"
-                        color={semanticColors.textPrimary}
-                        sx={{
-                            fontFamily: oswald.style.fontFamily,
-                        }}
-                    >
-                        {t("contact_info_title")}
-                    </Typography>
-
-                    <Stack spacing={spacing.small}>
-                        <Stack>
-                            <Typography fontWeight="bold">
-                                {t("contact_info_subtitle")}
-                            </Typography>
-                            <MuiLink
-                                href="mailto:erinc.polat@gmail.com"
-                                data-analytics-event="contact_cta_click"
-                                data-analytics-location="contact_email"
+                            <Box
+                                component="input"
+                                type="radio"
+                                name="topic"
+                                value={key}
+                                checked={topic === key}
+                                onChange={() => setTopic(key)}
+                                // The choice is optional, but a radio cannot be unchecked natively:
+                                // clicking the chosen one, or pressing Space on it, clears it.
+                                onClick={() => {
+                                    if (topic === key) setTopic(null);
+                                }}
+                                onKeyUp={(e: KeyboardEvent) => {
+                                    if (e.key !== " " || topic !== key) return;
+                                    e.preventDefault();
+                                    setTopic(null);
+                                }}
                                 sx={{
-                                    alignSelf: "flex-start",
+                                    position: "absolute",
+                                    inset: 0,
+                                    width: "100%",
+                                    height: "100%",
+                                    m: 0,
+                                    opacity: 0,
+                                    cursor: "pointer",
+                                    scrollMarginTop: "130px",
+                                    "&:checked + span": { borderColor: "#FFFFFF" },
+                                    // Reaches the far corner from any point of the pill.
+                                    "&:checked + span > span": {
+                                        clipPath: "circle(142% at var(--fill-x, 50%) var(--fill-y, 50%))",
+                                        transitionDuration: "520ms",
+                                    },
+                                    "@media (prefers-reduced-motion: no-preference)": {
+                                        "&:active + span": { transform: "scale(0.95)" },
+                                    },
+                                    "&:focus-visible + span": { outline: "2px solid #FFFFFF", outlineOffset: 2 },
+                                    "@media (hover: hover)": {
+                                        "&:hover:not(:checked) + span": {
+                                            backgroundColor: "rgba(255,255,255,.1)",
+                                        },
+                                    },
+                                }}
+                            />
+                            <Box
+                                component="span"
+                                sx={{
+                                    position: "relative",
+                                    pointerEvents: "none",
                                     display: "inline-flex",
                                     alignItems: "center",
-                                    minHeight: 44,
-                                    color: semanticColors.textPrimary,
-                                    overflowWrap: "anywhere",
-                                    textDecorationColor: "currentColor",
-                                    textUnderlineOffset: "3px",
+                                    justifyContent: "center",
+                                    boxSizing: "border-box",
+                                    minWidth: 44,
+                                    minHeight: 34,
+                                    px: "14px",
+                                    border: "1px solid rgba(255,255,255,.26)",
+                                    borderRadius: 999,
+                                    fontSize: 14,
+                                    fontWeight: 450,
+                                    letterSpacing: "-0.008em",
+                                    transition: "transform 200ms ease-out, background-color 200ms ease, border-color 300ms ease",
+                                    "@media (prefers-reduced-motion: reduce)": { transition: "none" },
                                 }}
                             >
-                                erinc.polat@gmail.com
-                            </MuiLink>
-                        </Stack>
+                                {t(`topic_${key}`)}
+                                {/* The chosen look, label included, so the text stays readable while it opens. */}
+                                <Box
+                                    component="span"
+                                    aria-hidden="true"
+                                    sx={{
+                                        position: "absolute",
+                                        inset: "-1px",
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        borderRadius: "inherit",
+                                        backgroundColor: "#FFFFFF",
+                                        color: colors.header,
+                                        clipPath: "circle(0% at var(--fill-x, 50%) var(--fill-y, 50%))",
+                                        transition: "clip-path 340ms cubic-bezier(.3,.6,.2,1)",
+                                        "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+                                    }}
+                                >
+                                    {t(`topic_${key}`)}
+                                </Box>
+                            </Box>
+                        </Box>
+                    ))}
+                </Box>
+            </Box>
 
-                        <Grid2 container rowSpacing={spacing.tiny}>
-                            {CONTACT_DATA.map((contactData, index) => (
-                                <Grid2 key={`contact-data-${index}`} size={12}>
-                                    <ContactListRow
-                                        text={t(contactData.textTranslationKey)}
-                                        href={contactData.url}
-                                        Icon={contactData.icon}
-                                    />
-                                </Grid2>
-                            ))}
-                        </Grid2>
-                    </Stack>
-                </Stack>
-            </Container>
+            <Box
+                sx={{
+                    display: "grid",
+                    // Side by side only where the email placeholder still fits.
+                    gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "repeat(auto-fit, minmax(190px, 1fr))" },
+                    gap: { xs: "28px 24px", md: "36px 24px" },
+                }}
+            >
+                <FormField
+                    name="name"
+                    label={t("name_label")}
+                    placeholder={t("name_placeholder")}
+                    autoComplete="name"
+                    required
+                    error={fieldErrors.name}
+                    onChange={() => clearFieldError("name")}
+                />
+                <FormField
+                    name="email"
+                    label={t("email_label")}
+                    placeholder={t("email_placeholder")}
+                    type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    required
+                    error={fieldErrors.email}
+                    onChange={() => clearFieldError("email")}
+                />
+            </Box>
+            <FormField
+                name="message"
+                label={t("message_label")}
+                placeholder={t("message_placeholder")}
+                required
+                rows={3}
+                error={fieldErrors.message}
+                onChange={() => clearFieldError("message")}
+            />
+            <PillButton
+                type="submit"
+                loading={isSubmittingForm}
+                sx={{
+                    alignSelf: "flex-start",
+                    fontSize: 15,
+                    "&.Mui-focusVisible": { outlineColor: "#FFFFFF" },
+                    "& .MuiButton-loadingIndicator": { color: "#FFFFFF" },
+                }}
+            >
+                {t("send_message_button_text")}
+            </PillButton>
+            <Box component="p" role="status" aria-live="polite" aria-atomic="true" sx={visuallyHidden}>
+                {formStatus}
+            </Box>
         </Box>
     );
-});
+};
 
 export default ContactForm;
