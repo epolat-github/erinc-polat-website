@@ -1,46 +1,46 @@
 {
   "": {
-    "hash": "a036d39f147889b9",
-    "updatedAt": "2026-12-31"
+    "hash": "767ea7c65450f453",
+    "updatedAt": "2027-01-02"
   },
   "/projects": {
-    "hash": "da535d092787bd04",
-    "updatedAt": "2026-12-31"
+    "hash": "a9953d38b1e1833e",
+    "updatedAt": "2027-01-02"
   },
   "/projects/fitnlit": {
-    "hash": "b480a597a04ab0ac",
-    "updatedAt": "2026-12-31"
+    "hash": "0ad2313a731049b0",
+    "updatedAt": "2027-01-02"
   },
   "/projects/jourlay": {
-    "hash": "e7de9866d344d2fe",
+    "hash": "840176d041812c6f",
     "updatedAt": "2026-12-01"
   },
   "/projects/actio": {
-    "hash": "79b133db71667380",
+    "hash": "6e83bba8b01149d2",
     "updatedAt": "2026-12-01"
   },
   "/projects/quartiers": {
-    "hash": "9ccadad76eb5c991",
+    "hash": "7257c1ac8db016fe",
     "updatedAt": "2026-12-01"
   },
   "/projects/construction-surveillance": {
-    "hash": "d1b98b80b5598e87",
+    "hash": "e06e7d2f8f7a2f8c",
     "updatedAt": "2026-12-01"
   },
   "/projects/building-deficiency-management": {
-    "hash": "bb81248572d797c7",
+    "hash": "395f1b1011709de7",
     "updatedAt": "2026-12-01"
   },
   "/projects/zeynep-dikdus-website": {
-    "hash": "c145a1cf01d674af",
+    "hash": "a81aeb3ef936f11d",
     "updatedAt": "2026-12-01"
   },
   "/projects/atolye-ankara-website": {
-    "hash": "f7e3a3b0fa24384f",
+    "hash": "807bd7324540f861",
     "updatedAt": "2026-12-01"
   },
   "/privacy": {
-    "hash": "6fa134f149321360",
-    "updatedAt": "2026-12-31"
+    "hash": "2768b8d24dc9b651",
+    "updatedAt": "2027-01-01"
   }
 }

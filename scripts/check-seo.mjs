@@ -94,7 +94,7 @@ for (const path of paths) {
         `${path}: native language link retains pathname`);
     if (!suffix) {
         for (const target of ["/erinc-polat-resume.pdf", "https://github.com/epolat-github",
-            "https://www.instagram.com/erincpolat", "https://www.linkedin.com/in/erinç-polat-4bb7bb192"]) {
+            "https://www.linkedin.com/in/erinç-polat-4bb7bb192"]) {
             assert(anchors.some((link) => decodeURI(link.href) === target), `${path}: native contact link ${target}`);
         }
     }

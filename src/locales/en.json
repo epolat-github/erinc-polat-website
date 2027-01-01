@@ -1,7 +1,8 @@
 {
     "home_metadata": {
         "title": "Erinç Polat | Freelance Web & Mobile App Developer",
-        "description": "I design, develop, and launch custom websites, iOS and Android apps, and system integrations. Explore my projects and get in touch about your next product."
+        "description": "I design, build and launch websites, iOS and Android apps, AI-powered products and system integrations. Explore my projects and tell me about yours.",
+        "share_image_alt": "Erinç Polat, web and mobile app developer: screens of Fit&Lit, Jourlay and Actio"
     },
     "welcome_section": {
         "title": "From your idea to a working product.",
@@ -13,48 +14,84 @@
         "jourlay_alt": "Jourlay villa rental website screenshot"
     },
     "who_am_i_section": {
-        "title": "From your idea to a working product.",
-        "title_emphasis": "Built around your business.",
-        "introduction": "I design, develop, and launch web and mobile products aligned with your business goals. I build new products and improve existing platforms, taking user needs, technical requirements and your existing systems into account.",
+        "title": "Built around your business.",
+        "introduction": "I build new products and improve existing platforms, taking user needs, technical requirements and your existing systems into account.",
         "development_title": "End-to-end development",
         "development_description": "I cover design, development, server setup and launch, and keep supporting the product with maintenance and new features after launch.",
         "ai_products_title": "AI-powered products and automation",
-        "ai_products_description": "I integrate AI into your product to build features that help your users and workflows that reduce repetitive work.",
-        "agentic_coding_title": "Development with agentic coding",
-        "agentic_coding_description": "I use AI tools and coding agents to accelerate development while taking responsibility for architecture, code review, and quality control.",
-        "projects_cta": "Explore my work",
+        "ai_products_description": "I build products and automations that turn voice, documents and photos into data and cut down repetitive work.",
+        "existing_product_title": "AI for your existing product",
+        "existing_product_description": "I add AI features to your live website or app and integrate them with the systems you already use.",
         "portrait_alt": "Portrait of Erinç Polat"
     },
     "process_section": {
-        "title_regular_before_break": "From idea to launch,",
-        "title_regular_after_break": "",
-        "title_bold": "let's build together.",
-        "design_card_title": "Design",
-        "design_card_description": "I work with you to clarify your needs and what your users expect. I design intuitive interfaces that reflect your brand.",
-        "design_card_alt": "Screenshot of an app built by Erinç Polat",
-        "development_card_title": "Development",
-        "development_card_description": "I turn designs into a working product. I develop your web or mobile app, set up the server infrastructure, and integrate it with your existing systems.",
-        "development_card_alt": "Screenshots of websites designed by Erinç Polat",
-        "improvement_card_title": "Improvement",
-        "improvement_card_description": "I launch your product and set up analytics to understand how it is used. After launch, I provide maintenance, add features, and work to improve search visibility.",
-        "improvement_card_alt": "Logos of different technologies"
+        "title": "From design to launch, let's build it together.",
+        "steps_label": "Process steps",
+        "design_title": "Design",
+        "design_description": "I work with you to clarify your needs and what your users expect. I design intuitive interfaces that reflect your brand.",
+        "development_title": "Development",
+        "development_description": "I turn designs into a working product. I develop your web or mobile app, set up the server infrastructure, and integrate it with your existing systems.",
+        "improvement_title": "Improvement",
+        "improvement_description": "I launch your product and set up analytics. After launch, I help with maintenance, new features and search visibility, and add AI features to your product.",
+        "design_alt": "Fit&Lit measurements screen with its cards brought forward, next to the Zeynep Dikdüş website",
+        "development_alt": "Jourlay website with a booking summary and the Quartiers home control screen",
+        "voice_title": "Voice to listing",
+        "voice_quote": "“A 3+1 flat in Çankaya, 145 square meters, 4 million 900 thousand lira…”",
+        "voice_rooms_label": "Rooms",
+        "voice_rooms_value": "3+1",
+        "voice_area_label": "Area",
+        "voice_area_value": "145 m²",
+        "voice_price_label": "Price",
+        "voice_price_value": "₺4,900,000",
+        "voice_heating_label": "Heating",
+        "voice_heating_value": "Please check",
+        "document_title": "Document to data",
+        "document_number_label": "Invoice no.",
+        "document_number_value": "2026-0148",
+        "document_subtotal_label": "Subtotal",
+        "document_subtotal_value": "₺10,400.00",
+        "document_tax_label": "VAT",
+        "document_tax_value": "₺2,080.00",
+        "document_total_label": "Total",
+        "document_total_value": "₺12,480.00",
+        "photo_title": "Photo to calories",
+        "photo_alt": "Meal photo analyzed by AI",
+        "photo_calories_label": "Calories",
+        "photo_calories_value": "320 kcal",
+        "photo_carbs_label": "Carbs",
+        "photo_carbs_value": "41 g",
+        "photo_protein_label": "Protein",
+        "photo_protein_value": "11 g",
+        "photo_fat_label": "Fat",
+        "photo_fat_value": "13 g"
     },
     "my_works_section": {
-        "title": "Selected Projects",
+        "title": "Selected projects",
         "description": "Here are some projects I've worked on.",
-        "cta_button_text": "View all projects"
+        "cta_button_text": "View all projects",
+        "fitnlit_workout_alt": "Fit&Lit workout day screen",
+        "fitnlit_video_label": "Fit&Lit onboarding screens",
+        "fitnlit_nutrition_alt": "Fit&Lit nutrition goal screen",
+        "actio_events_alt": "Actio events screen",
+        "actio_notifications_alt": "Actio notification settings screen",
+        "quartiers_devices_alt": "Quartiers devices screen",
+        "quartiers_control_alt": "Quartiers home control screen",
+        "jourlay_video_label": "Jourlay: sorting villas, a villa page and the availability calendar"
     },
     "my_work_card": {
         "cta_button_text": "View project"
     },
     "contact_header": {
-        "background_title": "Contact",
-        "small_title": "Let's",
-        "title": "talk about your project.",
+        "title": "Let's talk about your project.",
         "subtitle": "Share your idea and what you need, and I'll get back to you with how I can help."
     },
     "contact_form": {
-        "form_title": "Write to me",
+        "topic_label": "What would you like to build?",
+        "topic_website": "Website",
+        "topic_mobile": "Mobile app",
+        "topic_integration": "Integration",
+        "topic_ai": "AI",
+        "topic_unsure": "Not sure yet",
         "name_label": "Name",
         "name_placeholder": "Your name",
         "email_label": "Email address",
@@ -69,12 +106,7 @@
         "validation_error_message": "Please check the highlighted fields and try again.",
         "generic_error_message": "Your message could not be sent. Please try again or contact me by email.",
         "success_message": "I've received your message. I'll get back to you as soon as I can.",
-        "contact_info_title": "Contact information",
-        "contact_info_subtitle": "Email",
-        "resume_text": "My resume",
-        "linkedin_text": "Connect on LinkedIn",
-        "instagram_text": "Follow on Instagram",
-        "github_text": "Follow on GitHub"
+        "resume_text": "My resume"
     },
     "navbar": {
         "cta_button_text": "Start a project",
@@ -83,6 +115,8 @@
         "process": "Process",
         "contact": "Contact",
         "open_menu": "Open menu",
+        "close_menu": "Close menu",
+        "menu": "Menu",
         "home": "Go to home page"
     },
     "accessibility": {
@@ -110,14 +144,47 @@
     "projects": {
         "metadata_title": "Projects | Erinç Polat",
         "metadata_description": "Explore Erinç Polat’s projects: React Native mobile apps, Next.js and Gatsby websites, plus IoT, smart lock and camera system integrations.",
-        "title": "Projects",
-        "subtitle": "Mobile apps, websites and enterprise integrations I’ve worked on."
+        "title": "Projects"
+    },
+    "project_list": {
+        "share_image_alt": "Projects by Erinç Polat: screens of Fit&Lit, Jourlay and Quartiers",
+        "intro": "<mobile>Mobile apps</mobile>, <web>websites</web> and <integrations>enterprise integrations</integrations> I’ve worked on.",
+        "mobile_title": "Mobile apps",
+        "mobile_description": "Built for iOS and Android with React Native.",
+        "web_title": "Websites",
+        "web_description": "All three are updated through a content management system.",
+        "integrations_title": "Enterprise integrations",
+        "integrations_description": "I brought cameras and smart locks together with other services.",
+        "fitnlit_kind": "Fitness and nutrition app",
+        "fitnlit_fact": "Calories from a photo",
+        "fitnlit_alt": "Fit&Lit: calculating calories from a photo",
+        "actio_kind": "App for corporate events",
+        "actio_alt": "Actio event list",
+        "quartiers_kind": "Smart home and facility app",
+        "quartiers_fact": "On the App Store and Google Play",
+        "quartiers_alt": "Quartiers home control screen",
+        "jourlay_kind": "Villa rental platform",
+        "jourlay_alt": "Jourlay home page",
+        "zeynep_kind": "Personal site for a psychotherapist",
+        "zeynep_fact": "With her own illustrations",
+        "zeynep_alt": "Home page of the Zeynep Dikdüş website",
+        "atolye_kind": "Organization website",
+        "atolye_fact": "Supported by the Ankara Development Agency",
+        "atolye_alt": "Home page of the Atölye Ankara website",
+        "atolye_more": "The website of a project that gives young people free access to FabLab services and advanced technology training.",
+        "surveillance_kind": "Camera monitoring for construction sites",
+        "surveillance_alt": "Home screen of the surveillance system",
+        "surveillance_more": "A surveillance system with live monitoring and recorded footage from Dahua and Instar cameras, plus OpenWeather data.",
+        "building_kind": "PlanRadar and smart lock integration",
+        "building_fact": "Architecture, delivery and team lead",
+        "building_alt": "Login screen of the access portal"
     },
     "footer": {
         "text": "Have a project in mind? Write to me.",
         "copyright": "Copyright © {year} - Erinç Polat - All Rights Reserved",
         "cookie_settings": "Cookie settings",
-        "privacy": "Privacy policy"
+        "privacy": "Privacy policy",
+        "copyright_plain": "© {year} Erinç Polat. All rights reserved."
     },
     "project_details": {
         "visit_project": "Visit project website",
@@ -134,7 +201,7 @@
         "metadata_title": "Privacy Policy | Erinç Polat",
         "metadata_description": "Which personal data erincpolat.com processes and why, analytics cookies, data transfers, and your rights under the GDPR and Turkish KVKK.",
         "title": "Privacy Policy",
-        "updated": "Last updated: 31 December 2026",
+        "updated": "Last updated: 1 January 2027",
         "intro": "This policy explains which personal data is processed, for what purpose and how, when you visit erincpolat.com or use its contact form. It serves as the privacy notice under Turkey's Personal Data Protection Law No. 6698 (KVKK) and, where applicable, the EU General Data Protection Regulation (GDPR).",
         "sections": [
             {
@@ -146,7 +213,7 @@
             {
                 "title": "Contact form",
                 "paragraphs": [
-                    "When you submit the contact form, your name, email address and message are processed. They are used only to reply to your message and to discuss a possible collaboration.",
+                    "When you submit the contact form, your name, email address, message and, if you choose one, the type of project are processed. They are used only to reply to your message and to discuss a possible collaboration.",
                     "The legal basis is that processing is directly related to entering into a contract at your request, and the legitimate interest in replying to your message (KVKK Art. 5/2-c and 5/2-f; GDPR Art. 6(1)(b) and 6(1)(f)).",
                     "The form content is delivered to Erinç Polat's inbox through the Resend email service; it is not stored in a separate database on the site. Correspondence is kept for as long as its purpose requires."
                 ]
@@ -212,7 +279,9 @@
     },
     "structured_data": {
         "job_title": "Freelance Software Developer",
-        "breadcrumb_home": "Home",
+        "breadcrumb_home": "Home"
+    },
+    "services": {
         "websites_text": "Websites tailored to your needs",
         "mobile_text": "Mobile apps for iOS and Android",
         "backend_text": "Backend development and system integrations"

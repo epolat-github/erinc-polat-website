@@ -1,7 +1,8 @@
 {
     "home_metadata": {
         "title": "Erinç Polat | Freelance Web ve Mobil Uygulama Geliştirici",
-        "description": "İşinize özel web siteleri, iOS ve Android uygulamaları ve sistem entegrasyonları geliştiriyorum. Projelerimi inceleyin, fikrinizi birlikte değerlendirelim."
+        "description": "Web siteleri, iOS ve Android uygulamaları, yapay zekâ destekli ürünler ve sistem entegrasyonları geliştiriyorum. Projelerimi inceleyin, fikrinizi anlatın.",
+        "share_image_alt": "Erinç Polat, web ve mobil uygulama geliştirici: Fit&Lit, Jourlay ve Actio ekranları"
     },
     "welcome_section": {
         "title": "Fikrinizden çalışan ürüne.",
@@ -13,48 +14,84 @@
         "jourlay_alt": "Jourlay villa kiralama sitesinin ekran görüntüsü"
     },
     "who_am_i_section": {
-        "title": "Fikrinizden çalışan ürüne.",
-        "title_emphasis": "İşinizin ihtiyaçlarına göre.",
-        "introduction": "İş hedeflerinize uygun web ve mobil ürünler tasarlıyor, geliştiriyor ve yayına alıyorum. Yeni ürünler geliştiriyor, mevcut platformları iyileştiriyorum; bunu yaparken kullanıcı ihtiyaçlarını, teknik gereksinimleri ve mevcut sistemlerinizi birlikte ele alıyorum.",
+        "title": "İşinizin ihtiyaçlarına göre.",
+        "introduction": "Yeni ürünler geliştiriyor, mevcut platformları iyileştiriyorum; bunu yaparken kullanıcı ihtiyaçlarını, teknik gereksinimleri ve mevcut sistemlerinizi birlikte ele alıyorum.",
         "development_title": "Uçtan uca geliştirme",
         "development_description": "Tasarım, geliştirme, sunucu kurulumu ve yayını üstleniyor; yayından sonra da bakım ve yeni özelliklerle destek oluyorum.",
         "ai_products_title": "AI destekli ürünler ve otomasyonlar",
-        "ai_products_description": "Yapay zekâyı ürününüze entegre ederek kullanıcıların işini kolaylaştıran özellikler ve tekrarlayan işleri azaltan akışlar geliştiriyorum.",
-        "agentic_coding_title": "Agentic coding ile geliştirme",
-        "agentic_coding_description": "AI araçları ve kodlama ajanlarıyla geliştirme sürecini hızlandırıyor; mimari kararları, kod incelemesini ve kalite kontrolünü üstleniyorum.",
-        "projects_cta": "Projelerimi inceleyin",
+        "ai_products_description": "Sesi, belgeyi ve fotoğrafı veriye dönüştüren, tekrarlayan işleri azaltan ürünler ve otomasyonlar geliştiriyorum.",
+        "existing_product_title": "Mevcut ürününüze yapay zekâ",
+        "existing_product_description": "Çalışan sitenize veya uygulamanıza yapay zekâ özellikleri ekliyor, mevcut sistemlerinizle entegre ediyorum.",
         "portrait_alt": "Erinç Polat’ın portresi"
     },
     "process_section": {
-        "title_regular_before_break": "Fikirden yayına,",
-        "title_regular_after_break": "",
-        "title_bold": "birlikte ilerleyelim.",
-        "design_card_title": "Tasarım",
-        "design_card_description": "İhtiyaçlarınızı ve kullanıcılarınızın beklentilerini birlikte netleştiriyorum. Marka kimliğinize uygun, kullanımı kolay arayüzler tasarlıyorum.",
-        "design_card_alt": "Erinç Polat tarafından geliştirilen bir uygulamanın ekran görüntüsü",
-        "development_card_title": "Geliştirme",
-        "development_card_description": "Tasarımları çalışan bir ürüne dönüştürüyorum. Web veya mobil uygulamanızı geliştiriyor, sunucu altyapısını kuruyor ve mevcut sistemlerinizle entegre ediyorum.",
-        "development_card_alt": "Erinç Polat'ın yaptığı web tasarımlarının ekran görüntüleri",
-        "improvement_card_title": "İyileştirme",
-        "improvement_card_description": "Ürününüzü yayına alıyor, kullanım verilerini takip etmek için analitik araçlarını kuruyorum. Yayından sonra bakım, yeni özellikler ve arama görünürlüğünü iyileştirme çalışmalarıyla destek oluyorum.",
-        "improvement_card_alt": "Farklı teknolojilerin logoları"
+        "title": "Tasarımdan yayına, birlikte ilerleyelim.",
+        "steps_label": "Süreç adımları",
+        "design_title": "Tasarım",
+        "design_description": "İhtiyaçlarınızı ve kullanıcılarınızın beklentilerini birlikte netleştiriyorum. Marka kimliğinize uygun, kullanımı kolay arayüzler tasarlıyorum.",
+        "development_title": "Geliştirme",
+        "development_description": "Tasarımları çalışan bir ürüne dönüştürüyorum. Web veya mobil uygulamanızı geliştiriyor, sunucu altyapısını kuruyor ve mevcut sistemlerinizle entegre ediyorum.",
+        "improvement_title": "İyileştirme",
+        "improvement_description": "Ürününüzü yayına alıyor, analitik araçlarını kuruyorum. Yayından sonra bakım, yeni özellikler ve arama görünürlüğüyle destek oluyor, ürününüze yapay zekâ özellikleri ekliyorum.",
+        "design_alt": "Fit&Lit ölçüler ekranı, öne çıkan ölçüm kartları ve Zeynep Dikdüş sitesi",
+        "development_alt": "Jourlay sitesi, rezervasyon özeti ve Quartiers ev kontrol ekranı",
+        "voice_title": "Sesten ilana",
+        "voice_quote": "“Çankaya’da 3+1, 145 metrekare, 4 milyon 900 bin lira…”",
+        "voice_rooms_label": "Oda sayısı",
+        "voice_rooms_value": "3+1",
+        "voice_area_label": "Alan",
+        "voice_area_value": "145 m²",
+        "voice_price_label": "Fiyat",
+        "voice_price_value": "4.900.000 ₺",
+        "voice_heating_label": "Isıtma",
+        "voice_heating_value": "Kontrol edin",
+        "document_title": "Belgeden veriye",
+        "document_number_label": "Fatura no",
+        "document_number_value": "2026-0148",
+        "document_subtotal_label": "Ara toplam",
+        "document_subtotal_value": "10.400,00 ₺",
+        "document_tax_label": "KDV",
+        "document_tax_value": "2.080,00 ₺",
+        "document_total_label": "Toplam",
+        "document_total_value": "12.480,00 ₺",
+        "photo_title": "Fotoğraftan kaloriye",
+        "photo_alt": "Yapay zekânın incelediği yemek fotoğrafı",
+        "photo_calories_label": "Kalori",
+        "photo_calories_value": "320 kcal",
+        "photo_carbs_label": "Karbonhidrat",
+        "photo_carbs_value": "41 g",
+        "photo_protein_label": "Protein",
+        "photo_protein_value": "11 g",
+        "photo_fat_label": "Yağ",
+        "photo_fat_value": "13 g"
     },
     "my_works_section": {
-        "title": "Seçili Projeler",
+        "title": "Seçili projeler",
         "description": "İşte üzerinde çalıştığım projelerden bazıları.",
-        "cta_button_text": "Tüm projeleri inceleyin"
+        "cta_button_text": "Tüm projeleri inceleyin",
+        "fitnlit_workout_alt": "Fit&Lit antrenman günü ekranı",
+        "fitnlit_video_label": "Fit&Lit tanıtım ekranları",
+        "fitnlit_nutrition_alt": "Fit&Lit beslenme hedefi ekranı",
+        "actio_events_alt": "Actio etkinlikler ekranı",
+        "actio_notifications_alt": "Actio bildirim ayarları ekranı",
+        "quartiers_devices_alt": "Quartiers cihazlar ekranı",
+        "quartiers_control_alt": "Quartiers ev kontrol ekranı",
+        "jourlay_video_label": "Jourlay’de villa sıralama, villa sayfası ve müsaitlik takvimi"
     },
     "my_work_card": {
         "cta_button_text": "Projeyi inceleyin"
     },
     "contact_header": {
-        "background_title": "İletişim",
-        "small_title": "Birlikte",
         "title": "Projeniz hakkında konuşalım.",
         "subtitle": "Fikrinizi ve ihtiyaçlarınızı paylaşın, size nasıl yardımcı olabileceğimi anlatayım."
     },
     "contact_form": {
-        "form_title": "Bana yazın",
+        "topic_label": "Ne geliştirmek istiyorsunuz?",
+        "topic_website": "Web sitesi",
+        "topic_mobile": "Mobil uygulama",
+        "topic_integration": "Entegrasyon",
+        "topic_ai": "Yapay zekâ",
+        "topic_unsure": "Henüz net değil",
         "name_label": "İsim",
         "name_placeholder": "İsminiz",
         "email_label": "E-posta adresi",
@@ -69,12 +106,7 @@
         "validation_error_message": "Lütfen işaretli alanları kontrol edip tekrar deneyin.",
         "generic_error_message": "Mesajınız gönderilemedi. Lütfen tekrar deneyin veya benimle e-posta yoluyla iletişime geçin.",
         "success_message": "Mesajınızı aldım. En kısa sürede size dönüş yapacağım.",
-        "contact_info_title": "İletişim bilgileri",
-        "contact_info_subtitle": "E-posta",
-        "resume_text": "Özgeçmişim",
-        "linkedin_text": "LinkedIn'de bağlantı kurun",
-        "instagram_text": "Instagram'da takip edin",
-        "github_text": "GitHub'da takip edin"
+        "resume_text": "Özgeçmişim"
     },
     "navbar": {
         "cta_button_text": "Projenizi anlatın",
@@ -83,6 +115,8 @@
         "process": "Süreç",
         "contact": "İletişim",
         "open_menu": "Menüyü açın",
+        "close_menu": "Menüyü kapatın",
+        "menu": "Menü",
         "home": "Ana sayfaya dönün"
     },
     "accessibility": {
@@ -110,14 +144,47 @@
     "projects": {
         "metadata_title": "Projeler | Erinç Polat",
         "metadata_description": "Erinç Polat’ın projelerini inceleyin: React Native mobil uygulamalar, Next.js ve Gatsby web siteleri, IoT, akıllı kilit ve kamera sistemi entegrasyonları.",
-        "title": "Projeler",
-        "subtitle": "Üzerinde çalıştığım mobil uygulamalar, web siteleri ve kurumsal entegrasyonlar."
+        "title": "Projeler"
+    },
+    "project_list": {
+        "share_image_alt": "Erinç Polat’ın projeleri: Fit&Lit, Jourlay ve Quartiers ekranları",
+        "intro": "Üzerinde çalıştığım <mobile>mobil uygulamalar</mobile>, <web>web siteleri</web> ve <integrations>kurumsal entegrasyonlar</integrations>.",
+        "mobile_title": "Mobil uygulamalar",
+        "mobile_description": "iOS ve Android için React Native ile geliştirdim.",
+        "web_title": "Web siteleri",
+        "web_description": "Üçünde de içerik bir yönetim sisteminden güncelleniyor.",
+        "integrations_title": "Kurumsal entegrasyonlar",
+        "integrations_description": "Kameraları ve akıllı kilitleri farklı servislerle bir araya getirdim.",
+        "fitnlit_kind": "Fitness ve beslenme uygulaması",
+        "fitnlit_fact": "Fotoğraftan kalori hesabı",
+        "fitnlit_alt": "Fit&Lit: fotoğraftan kalori hesaplama",
+        "actio_kind": "Kurumsal etkinlikler için uygulama",
+        "actio_alt": "Actio etkinlik listesi",
+        "quartiers_kind": "Akıllı ev ve tesis uygulaması",
+        "quartiers_fact": "App Store ve Google Play yayını",
+        "quartiers_alt": "Quartiers ev kontrol ekranı",
+        "jourlay_kind": "Villa kiralama platformu",
+        "jourlay_alt": "Jourlay ana sayfası",
+        "zeynep_kind": "Psikoterapist için kişisel site",
+        "zeynep_fact": "Kendi çizim ve illüstrasyonlarıyla",
+        "zeynep_alt": "Zeynep Dikdüş web sitesinin ana sayfası",
+        "atolye_kind": "Kurumsal web sitesi",
+        "atolye_fact": "Ankara Kalkınma Ajansı desteğiyle",
+        "atolye_alt": "Atölye Ankara web sitesinin ana sayfası",
+        "atolye_more": "Gençlere FabLab hizmetlerine ve ileri teknoloji eğitimine ücretsiz erişim sağlayan projenin web sitesi.",
+        "surveillance_kind": "Almanya’daki şantiyeler için kamera takibi",
+        "surveillance_alt": "Gözetim sisteminin ana ekranı",
+        "surveillance_more": "Dahua ve Instar kameralardan canlı izleme ve kayıt erişimi sunan, OpenWeather verilerini de kullanan bir gözetim sistemi.",
+        "building_kind": "PlanRadar ve akıllı kilit entegrasyonu",
+        "building_fact": "Mimari, teslim ve ekip liderliği",
+        "building_alt": "Erişim portalının giriş ekranı"
     },
     "footer": {
         "text": "Aklınızda bir proje mi var? Bana yazın.",
         "copyright": "Copyright © {year} - Erinç Polat - Tüm Hakları Saklıdır",
         "cookie_settings": "Çerez ayarları",
-        "privacy": "Gizlilik politikası"
+        "privacy": "Gizlilik politikası",
+        "copyright_plain": "© {year} Erinç Polat. Tüm hakları saklıdır."
     },
     "project_details": {
         "visit_project": "Proje sitesine gidin",
@@ -134,7 +201,7 @@
         "metadata_title": "Gizlilik Politikası | Erinç Polat",
         "metadata_description": "erincpolat.com'da hangi kişisel verilerin neden işlendiği, analitik çerezler, veri aktarımları ve KVKK ile GDPR kapsamındaki haklarınız.",
         "title": "Gizlilik Politikası",
-        "updated": "Son güncelleme: 31 Aralık 2026",
+        "updated": "Son güncelleme: 1 Ocak 2027",
         "intro": "Bu metin, erincpolat.com'u ziyaret ettiğinizde ve iletişim formunu kullandığınızda hangi kişisel verilerin, hangi amaçla ve nasıl işlendiğini açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni olarak ve uygulanabildiği ölçüde AB Genel Veri Koruma Tüzüğü (GDPR) kapsamında hazırlanmıştır.",
         "sections": [
             {
@@ -146,7 +213,7 @@
             {
                 "title": "İletişim formu",
                 "paragraphs": [
-                    "İletişim formunu gönderdiğinizde adınız, e-posta adresiniz ve mesajınız işlenir. Bu veriler yalnızca mesajınızı yanıtlamak ve olası bir iş birliğini görüşmek için kullanılır.",
+                    "İletişim formunu gönderdiğinizde adınız, e-posta adresiniz, mesajınız ve seçtiyseniz proje türü işlenir. Bu veriler yalnızca mesajınızı yanıtlamak ve olası bir iş birliğini görüşmek için kullanılır.",
                     "Hukuki sebep, talebiniz üzerine bir sözleşmenin kurulmasıyla doğrudan ilgili olması ve mesajınıza yanıt vermedeki meşru menfaattir (KVKK m. 5/2-c ve 5/2-f; GDPR m. 6/1-b ve 6/1-f).",
                     "Form içeriği Resend e-posta hizmeti aracılığıyla Erinç Polat'ın e-posta kutusuna iletilir; sitede ayrı bir veritabanında saklanmaz. Yazışmalar, amacın gerektirdiği süre boyunca saklanır."
                 ]
@@ -212,7 +279,9 @@
     },
     "structured_data": {
         "job_title": "Freelance Yazılım Geliştirici",
-        "breadcrumb_home": "Ana sayfa",
+        "breadcrumb_home": "Ana sayfa"
+    },
+    "services": {
         "websites_text": "İhtiyaçlarınıza özel web siteleri",
         "mobile_text": "iOS ve Android için mobil uygulamalar",
         "backend_text": "Backend geliştirme ve sistem entegrasyonları"

@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Source of the share cards in public/share. Serve the repository root, open
+     scripts/share-card.html?page=home&locale=tr (page: home, projects; locale: tr, en) at 1200x630
+     and save the screenshot as public/share/<page>-<locale>.jpg. Give a changed card a new name:
+     WhatsApp and others keep the old picture of an address for a long time. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=block">
+<style>
+    * { box-sizing: border-box; margin: 0; }
+    body { width: 1200px; height: 630px; overflow: hidden; font-family: Onest; position: relative; text-align: center; }
+    h1 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; white-space: nowrap; }
+    p { font-size: 29px; letter-spacing: -0.015em; }
+    img { display: block; position: absolute; }
+    .top { position: absolute; z-index: 3; left: 0; right: 0; top: 50px; }
+    body.home { background: #000; color: #F5F5F7; }
+    .home h1 { font-size: 80px; } .home p { margin-top: 16px; color: #B4B4BA; }
+    .glow { position: absolute; width: 760px; height: 620px; top: 170px; }
+    .window { left: 50%; top: 242px; width: 690px; margin-left: -345px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(200,225,255,.3), 0 0 90px rgba(70,150,230,.34); }
+    .home .phone { width: 236px; top: 290px; }
+    body.projects { background: #fff; color: #1D1D1F; }
+    .projects h1 { font-size: 84px; } .projects p { margin-top: 14px; color: #6E6E73; }
+    .band { position: absolute; left: 32px; right: 32px; top: 222px; bottom: 0; display: flex; border-radius: 30px 30px 0 0; overflow: hidden; }
+    .band div { position: relative; flex: 1; }
+    .band .phone { width: 244px; left: 50%; margin-left: -122px; top: 44px; filter: drop-shadow(0 20px 34px rgba(20,16,60,.26)); }
+    .band .page { width: 330px; left: 50%; margin-left: -165px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 18px 40px rgba(30,30,50,.18); }
+</style>
+<body></body>
+<script>
+    const query = new URLSearchParams(location.search), page = query.get("page"), locale = query.get("locale");
+    const text = {
+        home: {
+            tr: ["Fikrinizden çalışan ürüne.", "Erinç Polat · Web ve mobil uygulama geliştirici"],
+            en: ["From your idea to a working product.", "Erinç Polat · Web and mobile app developer"],
+        },
+        projects: {
+            tr: ["Projeler", "Erinç Polat · Mobil uygulamalar, web siteleri, entegrasyonlar"],
+            en: ["Projects", "Erinç Polat · Mobile apps, websites, integrations"],
+        },
+    }[page][locale];
+    const glow = (left, color) => `<div class="glow" style="left:${left}px;background:radial-gradient(closest-side,${color},transparent)"></div>`;
+    const stage = (from, middle, to) => `background:radial-gradient(95% 90% at 50% 100%,${from},${middle} 62%,${to})`;
+    document.body.className = page;
+    document.body.innerHTML = `<div class="top"><h1>${text[0]}</h1><p>${text[1]}</p></div>` + (page === "home"
+        ? glow(-160, "rgba(104,74,255,.6)") + glow(600, "rgba(30,130,240,.56)") + glow(220, "rgba(90,170,230,.4)")
+            + `<img class="window" src="../public/home/jourlay-home-poster.webp">
+               <img class="phone" style="left:150px" src="../public/home/phones/fitlit-home.webp">
+               <img class="phone" style="right:150px" src="../public/home/phones/actio-event-details.webp">`
+        : `<div class="band">
+               <div style="${stage("#CFC4FF", "#ECE8FF", "#F3F1FF")}"><img class="phone" src="../public/projects-list/fitlit-meal-photo.webp"></div>
+               <div style="${stage("#FFCFA6", "#FFEBD9", "#FFF3E8")}"><img class="page" style="top:44px" src="../public/projects-list/jourlay-home.webp"><img class="page" style="top:280px" src="../public/projects-list/jourlay-availability.webp"></div>
+               <div style="${stage("#C0DCC6", "#E4EFE6", "#EFF5F0")}"><img class="phone" src="../public/home/phones/quartiers-home-control.webp"></div>
+           </div>`);
+    const title = document.querySelector("h1");
+    document.fonts.ready.then(() => {
+        // The long English title takes the size that leaves 60px on both sides.
+        const width = (() => { const r = document.createRange(); r.selectNodeContents(title); return r.getBoundingClientRect().width; })();
+        if (width > 1080) title.style.fontSize = `${parseFloat(getComputedStyle(title).fontSize) * 1080 / width}px`;
+        document.body.dataset.ready = "1";
+    });
+</script>

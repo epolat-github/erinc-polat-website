@@ -9,6 +9,7 @@ export const dynamic = "force-static";
 const welcome = en.welcome_section;
 const about = en.who_am_i_section;
 const profile = en.structured_data;
+const services = en.services;
 
 function projectLines(): string[] {
     return projectsEn.map((project) => {
@@ -32,12 +33,12 @@ export function GET() {
         "",
         "## Services",
         "",
-        `- ${profile.websites_text}`,
-        `- ${profile.mobile_text}`,
-        `- ${profile.backend_text}`,
+        `- ${services.websites_text}`,
+        `- ${services.mobile_text}`,
+        `- ${services.backend_text}`,
         `- ${about.development_title}: ${about.development_description}`,
         `- ${about.ai_products_title}: ${about.ai_products_description}`,
-        `- ${about.agentic_coding_title}: ${about.agentic_coding_description}`,
+        `- ${about.existing_product_title}: ${about.existing_product_description}`,
         "",
         "## Projects",
         "",

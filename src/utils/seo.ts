@@ -26,12 +26,23 @@ export function projectShareImage(featuredImage: AssetImage): AssetImage {
     };
 }
 
+interface SocialImage extends AssetImage {
+    width?: number;
+    height?: number;
+}
+
+/** Share card of a main page, made from `scripts/share-card.html`. */
+export function pageShareImage(page: "home" | "projects", locale: string, alt: string): SocialImage {
+    return { url: `/share/${page}-${locale}.jpg`, alt, width: 1200, height: 630 };
+}
+
 interface PageMetadataOptions {
     locale: string;
     path?: string;
     title: string;
     description: string;
-    image?: AssetImage;
+    /** Defaults to the portrait. */
+    image?: SocialImage;
 }
 
 /** Keep canonical, language variants and social cards tied to the same page. */
@@ -40,9 +51,9 @@ export function createPageMetadata({
 }: PageMetadataOptions): Metadata {
     const imageDimensions: Record<string, { width: number; height: number }> = dimensions;
     const socialImage = image ? {
-        url: new URL(image.url, siteUrl).href,
-        alt: image.alt,
         ...imageDimensions[image.url],
+        ...image,
+        url: new URL(image.url, siteUrl).href,
     } : {
         url: new URL(defaultSocialImage.src, siteUrl).href,
         width: defaultSocialImage.width,

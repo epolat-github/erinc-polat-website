@@ -14,7 +14,7 @@ const locales = ['en', 'tr'];
 const namespaces = {
     '': ['home_metadata', 'welcome_section', 'who_am_i_section', 'process_section', 'my_works_section',
         'my_work_card', 'contact_header', 'contact_form', 'structured_data'],
-    '/projects': ['projects'],
+    '/projects': ['projects', 'project_list'],
     project: ['project_details', 'projects', 'structured_data'],
     '/privacy': ['privacy'],
 };
