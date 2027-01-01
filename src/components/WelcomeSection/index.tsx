@@ -1,196 +1,223 @@
 "use client";
 
-import colors from "@/utils/colors";
-import { Box, Button, Container, Stack, Typography, useMediaQuery, type Theme } from "@mui/material";
-import spacing from "@/utils/spacing";
-import DotPattern from "../DotPattern";
-import ProjectsOverview from "./ProjectsOverview";
-import RevealItem from "../RevealItem";
-import FadeInItem from "../FadeInItem";
+import { Box, useMediaQuery, type Theme } from "@mui/material";
+import { motion, useMotionTemplate, useScroll, useTransform } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
+import AnimatedTextLink from "@/components/AnimatedTextLink";
+import ChevronIcon from "@/components/ChevronIcon";
+import PillButton from "@/components/PillButton";
+import colors from "@/utils/colors";
+import { inter } from "@/utils/homeFont";
+import HeroStage from "./HeroStage";
+import ProjectWall from "./ProjectWall";
+
+/** Extra scroll distance over which the hero shrinks into the middle of the project wall. */
+const SCENE_SCROLL = 1400;
+
+/**
+ * Sizes the hero as one composition, so the text and the products stay together on any screen
+ * shape. The products take the height left under the text: on low screens the bottom edge cuts
+ * them off, on tall ones they grow, and what still remains is shared above, between and below.
+ * All heights use `svh`, so mobile browser bars do not move anything.
+ */
+const heroLayout = {
+    "--screen": "max(100svh, 640px)",
+    "--title-size": "clamp(40px, min(5vw, 9svh), 104px)",
+    "--text-height": "calc(var(--title-size) * 1.06 + 109px)",
+    "--text-gap": "72px",
+    "--available": "max(240px, calc(var(--screen) - 110px - var(--text-height) - var(--text-gap)))",
+    // Wide: phones in front of the sides of the browser window. Ratios are shares of the stage width.
+    "--stage-width": "min(100vw - 48px, clamp(1120px, var(--available) * 1.85, 2000px))",
+    "--stage-height": "calc(var(--stage-width) * 0.562)",
+    "--window-width": "70%",
+    "--phone-width": "23.4%",
+    "--phone-top": "calc(var(--stage-width) * 0.077)",
+    "--phone-inset": "2.6%",
+    // Upright: the window spans the stage and the phones hang lower and larger.
+    "@media (max-aspect-ratio: 6/5)": {
+        "--title-size": "clamp(40px, min(6vw, 9svh), 96px)",
+        "--stage-width": "min(100vw - 24px, max(560px, var(--available) * 1.1))",
+        "--stage-height": "calc(var(--stage-width) * 1.178)",
+        "--window-width": "100%",
+        "--phone-width": "41%",
+        "--phone-top": "calc(var(--stage-width) * 0.328)",
+        "--phone-inset": "3.3%",
+    },
+    // The title and lead wrap to two lines, and the links may too.
+    "@media (max-width: 599.95px)": { "--text-height": "271px", "--text-gap": "20px" },
+    "@media (max-width: 374.95px)": { "--title-size": "30px" },
+    // With little room to spare the products run off the bottom edge instead of floating just
+    // above it. `* 999` turns the 60px threshold into an on/off switch.
+    "--spare": "calc(var(--available) - var(--stage-height))",
+    "--floats": "max(0px, (var(--spare) - 60px) * 999)",
+    "--stage-visible": "min(var(--available), var(--stage-height) * 0.93 + min(var(--floats), var(--stage-height) * 0.07))",
+    "--below": "min(var(--floats), max(0px, var(--spare)) * 0.5)",
+    "--text-top": "calc(110px + (var(--available) - var(--stage-visible) - var(--below)) * 0.5)",
+    // The hero fills the large viewport; browser bars cover its bottom on load.
+    "--stage-bottom": "calc(max(100lvh, 640px) - var(--screen) + var(--below) + var(--stage-visible) - var(--stage-height))",
+    // From the resting place to the middle of the hero.
+    "--stage-rise": "calc(var(--stage-bottom) + var(--stage-height) / 2 - max(100lvh, 640px) / 2)",
+};
 
 const WelcomeSection = () => {
     const t = useTranslations("welcome_section");
     const desktop = useMediaQuery((theme: Theme) => theme.breakpoints.up("md"));
-    const entranceDelay = (seconds: number) => desktop ? seconds : 0;
+    const lowScreen = useMediaQuery("(max-height: 720px)");
+    // Unlike Framer's hook, this one matches the server HTML while hydrating.
+    const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+    const sceneRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({ target: sceneRef, offset: ["start start", "end end"] });
+
+    const wallScale = useTransform(scrollYProgress, [0.04, 0.82], [1, desktop ? 0.42 : 0.54]);
+    const heroRadius = useTransform(scrollYProgress, [0, 0.12], [0, desktop ? 57 : 44]);
+    // Once the text is gone the products move to the middle of the tile, where they show in full.
+    const stageProgress = useTransform(scrollYProgress, [0.1, 0.82], [0, 1]);
+    const stageY = useMotionTemplate`calc(var(--stage-rise) * ${stageProgress})`;
+    const stageScale = useTransform(stageProgress, [0, 1], [1, lowScreen ? 0.95 : 1.06]);
+    const textOpacity = useTransform(scrollYProgress, [0.02, 0.3], [1, 0]);
+    const textY = useTransform(scrollYProgress, [0.02, 0.3], [0, -46]);
+    const textFilter = useTransform(scrollYProgress, [0.02, 0.3], ["blur(0px)", "blur(10px)"]);
+    // Faded-out links must not take clicks or keyboard focus.
+    const textVisibility = useTransform(textOpacity, (opacity) => (opacity === 0 ? "hidden" : "visible"));
 
     return (
         <Box
+            component="section"
+            aria-labelledby="hero-heading"
+            ref={sceneRef}
+            className={inter.className}
             sx={{
+                "--wall-gap": { xs: "30px", md: "58px" },
+                "--wall-radius": { xs: "44px", md: "57px" },
+                ...heroLayout,
+                position: "relative",
+                height: `calc(100lvh + ${SCENE_SCROLL}px)`,
+                minHeight: 640 + SCENE_SCROLL,
                 backgroundColor: colors.background,
-                pb: { xs: spacing.big, md: 0 },
+                // The static version is the black hero alone.
+                "@media (prefers-reduced-motion: reduce)": { height: "100lvh", minHeight: 640 },
             }}
         >
-            <Container
-                component={Stack}
-                maxWidth="lg"
-                sx={{
-                    display: "flex",
-                    paddingTop: {
-                        md: spacing.big * 2,
-                        xs: spacing.big,
-                    },
-                    flexDirection: {
-                        xs: "column",
-                        md: "row",
-                    },
-                }}
-            >
-                <Stack flex={0.6} spacing={spacing.small}>
-                    <Stack
-                        sx={{
-                            position: "relative",
-                        }}
-                    >
-                        <DotPattern />
-                        <FadeInItem
-                            duration={0.6}
-                            style={{
-                                zIndex: 1,
-                            }}
-                        >
-                            <Typography
-                                color={colors.header}
-                                fontWeight="500"
-                                fontSize="2rem"
-                            >
-                                {t("top_text")}
-                            </Typography>
-                        </FadeInItem>
-                        <FadeInItem
-                            duration={0.6}
-                            delay={entranceDelay(0.06)}
-                            style={{
-                                zIndex: 1,
-                            }}
-                        >
-                            <Typography
-                                component="h1"
-                                fontWeight="bold"
-                                color={colors.primaryText}
-                                sx={{
-                                    fontSize: {
-                                        lg: "8rem",
-                                        sm: "4rem",
-                                        xs: "3rem",
-                                    },
-                                }}
-                            >
-                                Erinç Polat.
-                            </Typography>
-                        </FadeInItem>
-                    </Stack>
-
-                    <FadeInItem duration={0.6} delay={entranceDelay(0.14)}>
-                        <Typography
-                            variant="h5"
-                            component="p"
-                            fontWeight="500"
-                            color={colors.gray}
-                        >
-                            <span
-                                style={{
-                                    color: colors.header,
-                                }}
-                            >
-                                {t("title")}
-                            </span>{" "}
-                            {t("description")}
-                        </Typography>
-                    </FadeInItem>
-
-                    <Stack spacing={spacing.tiny}>
-                        <FadeInItem duration={0.55} delay={entranceDelay(0.2)}>
-                            <Typography variant="h6" component="p" color={colors.gray}>
-                                🚀 {t("websites_text")}
-                            </Typography>
-                        </FadeInItem>
-                        <FadeInItem duration={0.55} delay={entranceDelay(0.25)}>
-                            <Typography variant="h6" component="p" color={colors.gray}>
-                                📱 {t("mobile_text")}
-                            </Typography>
-                        </FadeInItem>
-                        <FadeInItem duration={0.55} delay={entranceDelay(0.3)}>
-                            <Typography variant="h6" component="p" color={colors.gray}>
-                                ⚡️ {t("backend_text")}
-                            </Typography>
-                        </FadeInItem>
-                    </Stack>
-
-                    <Stack
-                        direction="row"
-                        spacing={{ xs: spacing.tiny, sm: spacing.small }}
-                        useFlexGap
-                        flexWrap="wrap"
-                        sx={{
-                            "& > div": {
-                                width: { xs: "100%", sm: "auto" },
-                                maxWidth: "100%",
-                            },
-                        }}
-                    >
-                        <RevealItem duration={0.55} distance={10} delay={entranceDelay(0.35)}>
-                            <Button
-                                variant="contained"
-                                sx={{
-                                    backgroundColor: colors.primary,
-                                    color: colors.onPrimary,
-                                    minWidth: { xs: 0, sm: 150 },
-                                    width: "100%",
-                                    minHeight: 40,
-                                    whiteSpace: "normal",
-                                }}
-                                disableElevation
-                                href="#contact"
-                                data-analytics-event="contact_cta_click"
-                                data-analytics-location="hero"
-                            >
-                                {t("cta_button_text")}
-                            </Button>
-                        </RevealItem>
-
-                        <RevealItem duration={0.55} distance={10} delay={entranceDelay(0.35)}>
-                            <Button
-                                variant="contained"
-                                sx={{
-                                    backgroundColor: colors.surface,
-                                    color: colors.header,
-                                    minWidth: { xs: 0, sm: 150 },
-                                    width: "100%",
-                                    minHeight: 40,
-                                    whiteSpace: "normal",
-                                    "&:hover": {
-                                        backgroundColor: colors.border,
-                                    },
-                                }}
-                                disableElevation
-                                href="#about"
-                            >
-                                {t("secondary_button_text")}
-                            </Button>
-                        </RevealItem>
-                    </Stack>
-                </Stack>
-
-                <Stack
+            <Box sx={{ position: "sticky", top: 0, height: "100lvh", minHeight: 640, overflow: "clip" }}>
+                <Box
+                    component={motion.div}
+                    style={reduceMotion ? undefined : {
+                        opacity: textOpacity,
+                        y: textY,
+                        filter: textFilter,
+                        visibility: textVisibility,
+                    }}
                     sx={{
-                        flex: 0.4,
-                        minHeight: {
-                            xs: 600,
-                            md: "auto",
-                        },
-                        mt: {
-                            xs: spacing.big,
-                            md: 0,
-                        },
-                        display: {
-                            sm: "flex",
-                        },
+                        position: "absolute",
+                        zIndex: 3,
+                        top: "var(--text-top)",
+                        left: 24,
+                        right: 24,
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        gap: "14px",
+                        textAlign: "center",
                     }}
                 >
-                    <ProjectsOverview />
-                </Stack>
-            </Container>
+                    <Box
+                        component="h1"
+                        id="hero-heading"
+                        sx={{
+                            m: 0,
+                            color: "#F5F5F7",
+                            fontSize: "var(--title-size)",
+                            fontWeight: 600,
+                            lineHeight: 1.06,
+                            letterSpacing: "-0.035em",
+                            textWrap: "balance",
+                        }}
+                    >
+                        {t("title")}
+                    </Box>
+                    <Box
+                        component="p"
+                        sx={{
+                            m: 0,
+                            maxWidth: 680,
+                            color: "#A1A1A6",
+                            fontSize: 20,
+                            lineHeight: 1.45,
+                            letterSpacing: "-0.012em",
+                        }}
+                    >
+                        {t("description")}
+                    </Box>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            justifyContent: "center",
+                            gap: "4px 26px",
+                            mt: 1,
+                        }}
+                    >
+                        <PillButton
+                            href="#contact"
+                            data-analytics-event="contact_cta_click"
+                            data-analytics-location="hero"
+                        >
+                            {t("cta_button_text")}
+                        </PillButton>
+                        <AnimatedTextLink
+                            href="#works"
+                            icon={<ChevronIcon />}
+                            sx={{
+                                gap: "6px",
+                                color: "#F5F5F7",
+                                fontWeight: 500,
+                                letterSpacing: "-0.01em",
+                            }}
+                        >
+                            {t("secondary_button_text")}
+                        </AnimatedTextLink>
+                    </Box>
+                </Box>
+
+                <Box
+                    component={motion.div}
+                    style={reduceMotion ? undefined : { scale: wallScale }}
+                    sx={{ position: "absolute", inset: 0 }}
+                >
+                    {!reduceMotion && <ProjectWall />}
+
+                    {/* The navbar switches to its light colors while this surface is under it. */}
+                    <Box
+                        component={motion.div}
+                        data-navbar-surface="dark"
+                        style={reduceMotion ? undefined : { borderRadius: heroRadius }}
+                        sx={{
+                            position: "absolute",
+                            inset: 0,
+                            zIndex: 2,
+                            overflow: "clip",
+                            backgroundColor: "#000",
+                            color: "#F5F5F7",
+                        }}
+                    >
+                        <Box
+                            component={motion.div}
+                            style={reduceMotion ? undefined : { y: stageY, scale: stageScale }}
+                            sx={{
+                                position: "absolute",
+                                left: "calc(50% - var(--stage-width) / 2)",
+                                bottom: "var(--stage-bottom)",
+                                width: "var(--stage-width)",
+                                height: "var(--stage-height)",
+                            }}
+                        >
+                            <HeroStage />
+                        </Box>
+                    </Box>
+                </Box>
+            </Box>
         </Box>
     );
 };

@@ -4,17 +4,12 @@
         "description": "İşinize özel web siteleri, iOS ve Android uygulamaları ve sistem entegrasyonları geliştiriyorum. Projelerimi inceleyin, fikrinizi birlikte değerlendirelim."
     },
     "welcome_section": {
-        "top_text": "Merhaba, ben",
-        "title": "Freelance Yazılım Geliştirici.",
-        "description": "Web ve mobil ürünleri tasarlıyor, geliştiriyor, yayına alıyor ve yayından sonra da destek olmaya devam ediyorum.",
-        "websites_text": "İhtiyaçlarınıza özel web siteleri",
-        "mobile_text": "iOS ve Android için mobil uygulamalar",
-        "backend_text": "Backend geliştirme ve sistem entegrasyonları",
+        "title": "Fikrinizden çalışan ürüne.",
+        "description": "Web ve mobil ürünleri tasarlıyor, geliştiriyor ve yayına alıyorum.",
         "cta_button_text": "Projenizi anlatın",
-        "secondary_button_text": "Hakkımda",
+        "secondary_button_text": "Projeleri inceleyin",
         "fitnlit_alt": "Fit&Lit uygulamasının ekran görüntüsü",
         "actio_alt": "Actio uygulamasının ekran görüntüsü",
-        "ihrhaus_alt": "Akıllı kilit erişim portalının ekran görüntüsü",
         "jourlay_alt": "Jourlay villa kiralama sitesinin ekran görüntüsü"
     },
     "who_am_i_section": {
@@ -217,6 +212,9 @@
     },
     "structured_data": {
         "job_title": "Freelance Yazılım Geliştirici",
-        "breadcrumb_home": "Ana sayfa"
+        "breadcrumb_home": "Ana sayfa",
+        "websites_text": "İhtiyaçlarınıza özel web siteleri",
+        "mobile_text": "iOS ve Android için mobil uygulamalar",
+        "backend_text": "Backend geliştirme ve sistem entegrasyonları"
     }
 }

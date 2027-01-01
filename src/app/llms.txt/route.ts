@@ -8,6 +8,7 @@ export const dynamic = "force-static";
 
 const welcome = en.welcome_section;
 const about = en.who_am_i_section;
+const profile = en.structured_data;
 
 function projectLines(): string[] {
     return projectsEn.map((project) => {
@@ -25,15 +26,15 @@ export function GET() {
     const body = [
         "# Erinç Polat",
         "",
-        `> ${welcome.title.replace(/\.$/, "")} based in Ankara, Türkiye. ${welcome.description}`,
+        `> ${profile.job_title} based in Ankara, Türkiye. ${welcome.description}`,
         "",
         "The site is available in English (/en) and Turkish (/tr). Erinç works in Turkish and English.",
         "",
         "## Services",
         "",
-        `- ${welcome.websites_text}`,
-        `- ${welcome.mobile_text}`,
-        `- ${welcome.backend_text}`,
+        `- ${profile.websites_text}`,
+        `- ${profile.mobile_text}`,
+        `- ${profile.backend_text}`,
         `- ${about.development_title}: ${about.development_description}`,
         `- ${about.ai_products_title}: ${about.ai_products_description}`,
         `- ${about.agentic_coding_title}: ${about.agentic_coding_description}`,

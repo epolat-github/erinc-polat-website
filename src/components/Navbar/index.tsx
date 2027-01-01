@@ -15,16 +15,17 @@ import {
 import { alpha } from "@mui/material/styles";
 import { Barlow_Semi_Condensed } from "next/font/google";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useAnimationControls } from "framer-motion";
 import Image from "next/image";
 import logo from "../../../public/logo.webp";
+import logoLight from "../../../public/logo-light.webp";
 import { Link, usePathname } from "@/i18n/routing";
 import { glideToTop } from "@/utils/scroll";
 import { useTranslations } from "next-intl";
 import LanguageSelector from "../LanguageSelector";
 import colors from "@/utils/colors";
-import InteractiveHoverButton from "../InteractiveHoverButton";
+import PillButton from "../PillButton";
 
 const barlowSemiCondensed = Barlow_Semi_Condensed({
     subsets: ["latin", "latin-ext"],
@@ -76,13 +77,75 @@ const pressable = {
 
 const MotionMenuLink = motion.create(Link);
 
+// Colors over a dark surface (the home page hero).
+const LIGHT_TEXT = "rgba(255, 255, 255, 0.78)";
+const LIGHT_HIGHLIGHT = "rgba(160, 175, 200, 0.16)";
+const LIGHT_HIGHLIGHT_BORDER = "rgba(160, 175, 200, 0.24)";
+
+// Share of the window width a dark surface must cover. The hero is about 0.9 wide when its top
+// edge passes the bar and at most 0.54 as a tile.
+const MIN_SURFACE_SPAN = 0.75;
+
+/**
+ * True while an element marked `data-navbar-surface="dark"` is behind the bar. Only the home page
+ * has one, and it is there on load, so the server already renders the light colors.
+ *
+ * The hero shrinks to a small tile while its scene is pinned, and that tile later scrolls past
+ * behind the bar with white page on both sides. So the surface only counts while it still spans
+ * the page; otherwise the bar would turn light a second time.
+ */
+const useOverDarkSurface = (pathname: string) => {
+    const mayBeDark = pathname === "/";
+    const [overDark, setOverDark] = useState(true);
+
+    useEffect(() => {
+        if (!mayBeDark) return;
+        let observer: IntersectionObserver | undefined;
+
+        // Observes a 1px line through the middle of the bar; the surface also moves by transforms.
+        const observe = () => {
+            observer?.disconnect();
+            const surface = document.querySelector<HTMLElement>("[data-navbar-surface='dark']");
+            if (!surface) return;
+            const line = BAR_TOP + BAR_HEIGHT / 2;
+            observer = new IntersectionObserver(
+                (entries) => {
+                    const { isIntersecting, boundingClientRect } = entries[entries.length - 1];
+                    setOverDark(isIntersecting
+                        && boundingClientRect.width > window.innerWidth * MIN_SURFACE_SPAN);
+                },
+                {
+                    rootMargin: `-${line}px 0px -${Math.max(window.innerHeight - line - 1, 0)}px 0px`,
+                    // The second step is the 1px line's share of the surface at the minimum span. It
+                    // reports jumps between the large hero and the tile that never leave the line.
+                    threshold: [0, Math.min(1 / (surface.offsetHeight * MIN_SURFACE_SPAN), 1)],
+                },
+            );
+            observer.observe(surface);
+        };
+
+        observe();
+        window.addEventListener("resize", observe);
+        return () => {
+            observer?.disconnect();
+            window.removeEventListener("resize", observe);
+            setOverDark(true);
+        };
+    }, [mayBeDark]);
+
+    return mayBeDark && overDark;
+};
+
 const Navbar = () => {
     const t = useTranslations("navbar");
     const pathname = usePathname();
-    const isScrolled = useScrollTrigger({
+    const pageScrolled = useScrollTrigger({
         disableHysteresis: true,
         threshold: 48,
     });
+    const light = useOverDarkSurface(pathname);
+    // Over the dark hero the bar stays open; it becomes the capsule once the hero has moved away.
+    const isScrolled = pageScrolled && !light;
 
     const [anchorElNav, setAnchorElNav] = useState<null | HTMLElement>(null);
     const isMenuOpen = Boolean(anchorElNav);
@@ -142,38 +205,70 @@ const Navbar = () => {
     };
 
     const contactButton = (
-        <InteractiveHoverButton
+        <PillButton
+            variant={light ? "light" : "dark"}
             LinkComponent={Link}
             href="/#contact"
             data-analytics-event="contact_cta_click"
             data-analytics-location="navbar_cta"
-            icon={<ArrowDownwardIcon sx={{ fontSize: 18 }} />}
+            icon={<ArrowDownwardIcon sx={{ fontSize: 16 }} />}
             sx={{
+                minHeight: { xs: 44, md: 38 },
+                px: { xs: "14px", md: "18px" },
                 fontFamily: barlowSemiCondensed.style.fontFamily,
-                minHeight: { xs: 44, md: 36 },
+                fontSize: { xs: 13, md: 14 },
+                fontWeight: 600,
+                letterSpacing: "0.02em",
+                // Keeps the button off the logo on the narrowest phones.
+                "@media (max-width: 359.95px)": { "& .pill-button-icon": { display: "none" } },
             }}
         >
             {t("cta_button_text")}
-        </InteractiveHoverButton>
+        </PillButton>
     );
 
-    const homeLink = (logoWidth: number, logoHeight: number, quality?: number) => (
+    const homeLink = (logoWidth: number, logoHeight: number) => (
         <ButtonBase
             component={Link}
             href="/"
             onClick={onHomeClick}
             aria-label={t("home")}
             disableRipple
-            sx={{ flexShrink: 0, minWidth: 44, minHeight: 44 }}
+            sx={{
+                flexShrink: 0,
+                minWidth: 44,
+                minHeight: 44,
+                position: "relative",
+                "& img": {
+                    transition: "opacity 300ms ease",
+                    [reducedMotion]: { transition: "none" },
+                },
+            }}
         >
             <Image
                 src={logo}
                 alt=""
                 width={logoWidth * 2}
                 height={logoHeight * 2}
-                quality={quality}
-                style={{ width: logoWidth, height: logoHeight }}
+                quality={90}
+                style={{ width: logoWidth, height: logoHeight, opacity: light ? 0 : 1 }}
             />
+            {pathname === "/" && (
+                <Image
+                    src={logoLight}
+                    alt=""
+                    width={logoWidth * 2}
+                    height={logoHeight * 2}
+                    quality={90}
+                    loading="eager"
+                    style={{
+                        position: "absolute",
+                        width: logoWidth,
+                        height: logoHeight,
+                        opacity: light ? 1 : 0,
+                    }}
+                />
+            )}
         </ButtonBase>
     );
 
@@ -246,13 +341,13 @@ const Navbar = () => {
                     alignItems="center"
                     sx={{ display: { xs: "none", md: "flex" } }}
                 >
-                    {homeLink(125, 45, 100)}
+                    {homeLink(125, 45)}
                     <Box
                         component="span"
                         aria-hidden
                         sx={{
                             mx: 2,
-                            color: alpha(colors.header, 0.35),
+                            color: light ? "rgba(255, 255, 255, 0.36)" : alpha(colors.header, 0.35),
                             fontSize: 22,
                             fontWeight: 300,
                             userSelect: "none",
@@ -282,8 +377,8 @@ const Navbar = () => {
                                 left: 0,
                                 height: "100%",
                                 borderRadius: "12px",
-                                backgroundColor: colors.surface,
-                                border: `1px solid ${alpha(colors.border, 0.6)}`,
+                                backgroundColor: light ? LIGHT_HIGHLIGHT : colors.surface,
+                                border: `1px solid ${light ? LIGHT_HIGHLIGHT_BORDER : alpha(colors.border, 0.6)}`,
                                 opacity: 0,
                                 pointerEvents: "none",
                                 transition: HIGHLIGHT_TRANSITION,
@@ -311,7 +406,7 @@ const Navbar = () => {
                                     textTransform: "none",
                                     fontFamily:
                                         barlowSemiCondensed.style.fontFamily,
-                                    color: colors.gray,
+                                    color: light ? LIGHT_TEXT : colors.gray,
                                     fontSize: 14,
                                     fontWeight: 600,
                                     letterSpacing: "0.04em",
@@ -342,7 +437,7 @@ const Navbar = () => {
                     gap={1.5}
                     sx={{ display: { xs: "none", md: "flex" } }}
                 >
-                    <LanguageSelector />
+                    <LanguageSelector light={light} />
                     {contactButton}
                 </Stack>
 
@@ -381,18 +476,24 @@ const Navbar = () => {
                                 gap: "4px",
                                 p: "13px",
                                 borderRadius: "12px",
-                                backgroundColor: alpha(colors.surface, 0.8),
-                                border: `1px solid ${alpha(colors.border, 0.6)}`,
+                                backgroundColor: light
+                                    ? "rgba(255, 255, 255, 0.12)"
+                                    : alpha(colors.surface, 0.8),
+                                border: `1px solid ${light
+                                    ? "rgba(255, 255, 255, 0.24)"
+                                    : alpha(colors.border, 0.6)}`,
                                 ...pressable,
                                 "&:hover": {
-                                    backgroundColor: colors.surface,
+                                    backgroundColor: light
+                                        ? "rgba(255, 255, 255, 0.2)"
+                                        : colors.surface,
                                 },
                                 "& > span": {
                                     display: "block",
                                     width: "100%",
                                     height: "1.5px",
                                     borderRadius: "1px",
-                                    backgroundColor: colors.header,
+                                    backgroundColor: light ? "#FFFFFF" : colors.header,
                                     transition:
                                         "transform 250ms ease, opacity 250ms ease",
                                     [reducedMotion]: { transition: "none" },

@@ -4,17 +4,12 @@
         "description": "I design, develop, and launch custom websites, iOS and Android apps, and system integrations. Explore my projects and get in touch about your next product."
     },
     "welcome_section": {
-        "top_text": "Hello, I'm",
-        "title": "Freelance Software Developer.",
-        "description": "I design, build and launch web and mobile products, and keep supporting them after launch.",
-        "websites_text": "Websites tailored to your needs",
-        "mobile_text": "Mobile apps for iOS and Android",
-        "backend_text": "Backend development and system integrations",
+        "title": "From your idea to a working product.",
+        "description": "I design, build and launch web and mobile products.",
         "cta_button_text": "Tell me about your project",
-        "secondary_button_text": "About me",
+        "secondary_button_text": "View projects",
         "fitnlit_alt": "Fit&Lit app screenshot",
         "actio_alt": "Actio app screenshot",
-        "ihrhaus_alt": "Smart lock access portal screenshot",
         "jourlay_alt": "Jourlay villa rental website screenshot"
     },
     "who_am_i_section": {
@@ -217,6 +212,9 @@
     },
     "structured_data": {
         "job_title": "Freelance Software Developer",
-        "breadcrumb_home": "Home"
+        "breadcrumb_home": "Home",
+        "websites_text": "Websites tailored to your needs",
+        "mobile_text": "Mobile apps for iOS and Android",
+        "backend_text": "Backend development and system integrations"
     }
 }

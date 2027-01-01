@@ -6,7 +6,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
 import { semanticColors } from "@/utils/colors";
 
-const LanguageSelector = () => {
+interface LanguageSelectorProps {
+    /** Light colors for a dark surface, such as the home page hero. */
+    light?: boolean;
+}
+
+const LanguageSelector = ({ light = false }: LanguageSelectorProps) => {
     const locale = useLocale();
     const t = useTranslations("accessibility");
     const pathname = usePathname();
@@ -32,11 +37,11 @@ const LanguageSelector = () => {
                 fontFamily: "inherit",
                 fontSize: 14,
                 fontWeight: 600,
-                color: semanticColors.textPrimary,
+                color: light ? "rgba(255, 255, 255, 0.78)" : semanticColors.textPrimary,
                 borderRadius: 1,
                 "&:hover": {
-                    color: semanticColors.textPrimary,
-                    backgroundColor: semanticColors.surface,
+                    color: light ? "#FFFFFF" : semanticColors.textPrimary,
+                    backgroundColor: light ? "rgba(160, 175, 200, 0.16)" : semanticColors.surface,
                 },
             }}
         >
