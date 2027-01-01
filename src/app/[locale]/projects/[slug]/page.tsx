@@ -4,7 +4,6 @@ import colors from "@/utils/colors";
 import spacing from "@/utils/spacing";
 import ChipRow from "@/components/ProjectDetails/ChipRow";
 import ImageGallery from "@/components/ProjectDetails/ImageGallery";
-import { Inter } from "next/font/google";
 import projectsEn from "@/data/projects.en";
 import projectsTr from "@/data/projects.tr";
 import { notFound } from "next/navigation";
@@ -17,13 +16,6 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import StickyColumn from "@/components/StickyColumn";
 import { projectStructuredData } from "@/utils/structuredData";
-
-const inter = Inter({
-    // latin-ext carries Turkish ğ, ş, İ; preloading it avoids a fallback-font flash on TR pages.
-    subsets: ["latin", "latin-ext"],
-    weight: "500",
-    style: "normal",
-});
 
 export async function generateStaticParams() {
     const en = projectsEn.map((project) => ({
@@ -169,7 +161,6 @@ const ProjectDetails = async ({ params }: ProjectDetailsType) => {
                                 variant="h3"
                                 component="h1"
                                 sx={{
-                                    fontFamily: inter.style.fontFamily,
                                     fontSize: {
                                         xs: "2rem",
                                         md: "2.5rem",

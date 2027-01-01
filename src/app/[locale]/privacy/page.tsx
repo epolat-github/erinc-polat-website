@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import Footer from "@/components/Footer";
 import colors, { semanticColors } from "@/utils/colors";
-import { oswald } from "@/utils/fonts";
 import { createPageMetadata } from "@/utils/seo";
 import spacing from "@/utils/spacing";
 
@@ -52,7 +51,6 @@ const Privacy = async ({ params }: PrivacyPageProps) => {
                         <Typography
                             component="h1"
                             sx={{
-                                fontFamily: oswald.style.fontFamily,
                                 fontSize: { xs: "2.5rem", sm: "3.5rem" },
                                 fontWeight: 600,
                                 lineHeight: 1.1,

@@ -1,14 +1,7 @@
 "use client";
-import { Roboto } from "next/font/google";
 import { createTheme, responsiveFontSizes } from "@mui/material/styles";
 import { semanticColors } from "./colors";
-
-const roboto = Roboto({
-    weight: ["300", "400", "500", "700"],
-    // latin-ext carries Turkish ğ, ş, İ; preloading it avoids a fallback-font flash on TR pages.
-    subsets: ["latin", "latin-ext"],
-    display: "swap",
-});
+import { onest } from "./fonts";
 
 let theme = createTheme({
     palette: {
@@ -33,7 +26,7 @@ let theme = createTheme({
         divider: semanticColors.border,
     },
     typography: {
-        fontFamily: roboto.style.fontFamily,
+        fontFamily: onest.style.fontFamily,
     },
     components: {
         MuiButton: {

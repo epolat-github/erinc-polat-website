@@ -15,7 +15,6 @@ import {
     AccordionSummaryProps,
     accordionSummaryClasses,
 } from "@mui/material";
-import { oswald } from "@/utils/fonts";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useState } from "react";
 
@@ -78,7 +77,6 @@ const ProductInformation = () => {
             <Stack>
                 <Typography
                     variant="h4"
-                    fontFamily={oswald.style.fontFamily}
                     fontWeight={400}
                 >
                     0.66 Karat Pırlanta Tektaş Yüzük

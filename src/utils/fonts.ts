@@ -1,7 +1,7 @@
-import { Oswald } from "next/font/google";
+import { Onest } from "next/font/google";
 
-export const oswald = Oswald({
-    weight: ["300", "400", "500", "700"],
+/** The site's font, set through the MUI theme. Variable, so every weight comes from the same files. */
+export const onest = Onest({
     // latin-ext carries Turkish ğ, ş, İ; preloading it avoids a fallback-font flash on TR pages.
     subsets: ["latin", "latin-ext"],
     display: "swap",
